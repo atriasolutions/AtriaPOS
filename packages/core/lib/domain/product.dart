@@ -13,6 +13,7 @@ class Product {
     required this.stock,
     this.barcode,
     this.brand,
+    this.categoryId,
     this.qrPayload,
     this.costClp,
     this.blockWhenOutOfStock = true,
@@ -26,6 +27,7 @@ class Product {
   final int? costClp;
   final String? barcode;
   final String? brand;
+  final String? categoryId;
   final String? qrPayload;
   final int stock;
   final bool blockWhenOutOfStock;
@@ -39,6 +41,7 @@ class Product {
     required int initialStock,
     String? barcode,
     String? brand,
+    String? categoryId,
     int? costClp,
     bool blockWhenOutOfStock = true,
     int? lowStockThreshold,
@@ -70,6 +73,7 @@ class Product {
       stock: initialStock,
       barcode: barcode?.trim().isEmpty == true ? null : barcode?.trim(),
       brand: brand?.trim().isEmpty == true ? null : brand?.trim(),
+      categoryId: categoryId?.trim().isEmpty == true ? null : categoryId?.trim(),
       qrPayload: buildProductQrPayload(storeId, id),
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,
@@ -92,6 +96,7 @@ class Product {
       stock: newStock,
       barcode: barcode,
       brand: brand,
+      categoryId: categoryId,
       qrPayload: qrPayload,
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,

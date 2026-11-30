@@ -45,6 +45,8 @@ class _SaleScreenState extends State<SaleScreen> {
   bool _templateResolved = false;
   List<LowStockAlertItemResponse> _lowStockAlerts = [];
   Set<String> _lowStockProductIds = {};
+  List<StoreProductCategoryItemResponse> _storeCategories = const [];
+  String? _selectedCategoryId;
 
   @override
   void initState() {
@@ -58,6 +60,7 @@ class _SaleScreenState extends State<SaleScreen> {
     setState(() => _templateResolved = true);
     await _ensureCart();
     await _refreshLowStockAlerts();
+    await _loadStoreCategories();
     _scanSub = widget.composition.scannerIngress.scans.listen(_onScan);
     unawaited(widget.composition.scannerIngress.start());
     final ble = _bleIngress;
@@ -337,9 +340,18 @@ class _SaleScreenState extends State<SaleScreen> {
     }
   }
 
+  Future<void> _loadStoreCategories() async {
+    final result = await widget.composition.productService
+        .listStoreProductCategories(widget.composition.requireStoreId);
+    if (!mounted) return;
+    if (result case ApiSuccess<ListStoreProductCategoriesResponse>(data: final data)) {
+      setState(() => _storeCategories = data.items);
+    }
+  }
+
   Future<void> _search() async {
     final query = _searchController.text.trim();
-    if (query.length < 2) {
+    if (query.length < 2 && _selectedCategoryId == null) {
       setState(() => _searchResults = []);
       return;
     }
@@ -347,6 +359,7 @@ class _SaleScreenState extends State<SaleScreen> {
     final result = await widget.composition.productService.searchProducts(
       widget.composition.requireStoreId,
       query,
+      categoryId: _selectedCategoryId,
     );
     if (!mounted) return;
     setState(() => _loading = false);
@@ -611,6 +624,40 @@ class _SaleScreenState extends State<SaleScreen> {
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
+                          if (_storeCategories.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  FilterChip(
+                                    key: const Key('sale_category_filter_all'),
+                                    label: const Text('Todas'),
+                                    selected: _selectedCategoryId == null,
+                                    onSelected: (_) {
+                                      setState(() => _selectedCategoryId = null);
+                                      unawaited(_search());
+                                    },
+                                  ),
+                                  ..._storeCategories.map(
+                                    (c) => Padding(
+                                      padding: const EdgeInsets.only(left: 6),
+                                      child: FilterChip(
+                                        key: Key('sale_category_filter_${c.id}'),
+                                        label: Text(c.name),
+                                        selected: _selectedCategoryId == c.id,
+                                        onSelected: (_) {
+                                          setState(() => _selectedCategoryId = c.id);
+                                          unawaited(_search());
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                          ],
                           TextField(
                             key: const Key('product_search_field'),
                             controller: _searchController,
@@ -659,6 +706,9 @@ class _SaleScreenState extends State<SaleScreen> {
                                     ),
                                     subtitle: Text(
                                       [
+                                        if (p.categoryName != null &&
+                                            p.categoryName!.isNotEmpty)
+                                          p.categoryName!,
                                         if (p.brand != null && p.brand!.isNotEmpty)
                                           p.brand!,
                                         '\$${p.salePriceClp} · stock ${p.stock}',

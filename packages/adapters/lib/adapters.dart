@@ -23,6 +23,8 @@ export 'drift_collaborator_repository.dart';
 export 'drift_store_repository.dart';
 export 'drift_store_config_event_repository.dart';
 export 'drift_product_repository.dart';
+export 'drift_store_product_category_repository.dart';
+export 'drift_store_product_category_repository.dart';
 export 'drift_sale_repository.dart';
 export 'drift_invoice_customer_repository.dart';
 export 'drift_shift_repository.dart';

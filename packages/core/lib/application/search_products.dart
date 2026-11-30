@@ -6,7 +6,11 @@ class SearchProducts {
 
   final ProductRepository _repository;
 
-  Future<List<Product>> call(StoreId storeId, String query) {
-    return _repository.search(storeId, query);
+  Future<List<Product>> call(
+    StoreId storeId,
+    String query, {
+    String? categoryId,
+  }) {
+    return _repository.search(storeId, query, categoryId: categoryId);
   }
 }

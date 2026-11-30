@@ -37,6 +37,7 @@ Crea producto en tienda.
   "costClp": 300,
   "barcode": "7801234567890",
   "brand": "Marca ejemplo",
+  "categoryId": "cat_01",
   "initialStock": 20,
   "blockWhenOutOfStock": true
 }
@@ -61,6 +62,14 @@ Crea producto en tienda.
 - Barcode duplicado con política estricta → `CONFLICTO`.
 
 ---
+
+Parámetro opcional de búsqueda: `categoryId` (SLICE-195). Con categoría y `q` vacío, lista productos de esa categoría.
+
+### Categorías catálogo (SLICE-195, in-process)
+
+- `ProductService.listStoreProductCategories(storeId)` → 200, items `{ id, name }`
+- `ProductService.createStoreProductCategory(storeId, { name })` → 201 (supervisor/dueño)
+- `ProductService.searchProducts(storeId, query, categoryId: …)` filtra por categoría
 
 ### `GET /v0/stores/{storeId}/products/search?q=`
 

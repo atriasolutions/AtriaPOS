@@ -6,6 +6,7 @@ class CreateProductRequest {
     this.costClp,
     this.barcode,
     this.brand,
+    this.categoryId,
     this.initialStock = 0,
     this.blockWhenOutOfStock = true,
   });
@@ -15,6 +16,7 @@ class CreateProductRequest {
   final int? costClp;
   final String? barcode;
   final String? brand;
+  final String? categoryId;
   final int initialStock;
   final bool blockWhenOutOfStock;
 }
@@ -26,6 +28,8 @@ class ProductResponse {
     required this.salePriceClp,
     required this.stock,
     this.brand,
+    this.categoryId,
+    this.categoryName,
     this.qrPayload,
   });
 
@@ -34,6 +38,8 @@ class ProductResponse {
   final int salePriceClp;
   final int stock;
   final String? brand;
+  final String? categoryId;
+  final String? categoryName;
   final String? qrPayload;
 }
 
@@ -44,6 +50,8 @@ class ProductSearchItem {
     required this.salePriceClp,
     required this.stock,
     this.brand,
+    this.categoryId,
+    this.categoryName,
   });
 
   final String id;
@@ -51,12 +59,36 @@ class ProductSearchItem {
   final int salePriceClp;
   final int stock;
   final String? brand;
+  final String? categoryId;
+  final String? categoryName;
 }
 
 class SearchProductsResponse {
   const SearchProductsResponse({required this.items});
 
   final List<ProductSearchItem> items;
+}
+
+class CreateStoreProductCategoryRequest {
+  const CreateStoreProductCategoryRequest({required this.name});
+
+  final String name;
+}
+
+class StoreProductCategoryItemResponse {
+  const StoreProductCategoryItemResponse({
+    required this.id,
+    required this.name,
+  });
+
+  final String id;
+  final String name;
+}
+
+class ListStoreProductCategoriesResponse {
+  const ListStoreProductCategoriesResponse({required this.items});
+
+  final List<StoreProductCategoryItemResponse> items;
 }
 
 class ListStoreProductsResponse {

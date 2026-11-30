@@ -32,6 +32,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
   bool _barcodeRequired = false;
   bool _catalogPolicyLoaded = false;
   String? _createdQrPayload;
+  String? _selectedCategoryId;
+  List<StoreProductCategoryItemResponse> _categories = const [];
   StreamSubscription<String>? _scanSub;
 
   @override
@@ -42,7 +44,17 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       _barcodeController.text = initial;
     }
     unawaited(_loadCatalogPolicy());
+    unawaited(_loadCategories());
     unawaited(widget.composition.scannerIngress.start());
+  }
+
+  Future<void> _loadCategories() async {
+    final result = await widget.composition.productService
+        .listStoreProductCategories(widget.composition.requireStoreId);
+    if (!mounted) return;
+    if (result case ApiSuccess<ListStoreProductCategoriesResponse>(data: final data)) {
+      setState(() => _categories = data.items);
+    }
   }
 
   Future<void> _loadCatalogPolicy() async {
@@ -119,6 +131,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         initialStock: stock,
         barcode: barcode,
         brand: brand,
+        categoryId: _selectedCategoryId,
       ),
     );
     if (!mounted) return;
@@ -141,6 +154,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
           _stockController.text = '0';
           _barcodeController.clear();
           _brandController.clear();
+          _selectedCategoryId = null;
         }
       case ApiFailure<ProductResponse>(error: final e):
         _snack(e.message);
@@ -183,6 +197,30 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         border: OutlineInputBorder(),
       ),
       textCapitalization: TextCapitalization.sentences,
+    );
+  }
+
+  Widget _buildCategoryField() {
+    return DropdownButtonFormField<String?>(
+      key: const Key('product_create_category_field'),
+      value: _selectedCategoryId,
+      decoration: const InputDecoration(
+        labelText: 'Categoría (opcional)',
+        border: OutlineInputBorder(),
+      ),
+      items: [
+        const DropdownMenuItem<String?>(
+          value: null,
+          child: Text('Sin categoría'),
+        ),
+        ..._categories.map(
+          (c) => DropdownMenuItem<String?>(
+            value: c.id,
+            child: Text(c.name),
+          ),
+        ),
+      ],
+      onChanged: (v) => setState(() => _selectedCategoryId = v),
     );
   }
 
@@ -261,6 +299,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         gap,
         _buildBrandField(),
         gap,
+        _buildCategoryField(),
+        gap,
         _buildPriceField(),
         gap,
         _buildStockField(),
@@ -270,6 +310,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       _buildNameField(),
       gap,
       _buildBrandField(),
+      gap,
+      _buildCategoryField(),
       gap,
       _buildPriceField(),
       gap,

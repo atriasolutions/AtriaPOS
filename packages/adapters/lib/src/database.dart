@@ -29,6 +29,16 @@ class StoreConfigEvents extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+@DataClassName('StoreProductCategoryRow')
+class StoreProductCategories extends Table {
+  TextColumn get id => text()();
+  TextColumn get storeId => text().named('store_id')();
+  TextColumn get name => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DataClassName('ProductRow')
 class Products extends Table {
   TextColumn get id => text()();
@@ -38,6 +48,7 @@ class Products extends Table {
   IntColumn get costClp => integer().nullable()();
   TextColumn get barcode => text().nullable()();
   TextColumn get brand => text().nullable()();
+  TextColumn get categoryId => text().named('category_id').nullable()();
   TextColumn get qrPayload => text().nullable()();
   IntColumn get stock => integer()();
   BoolColumn get blockWhenOutOfStock => boolean()();
@@ -359,12 +370,13 @@ class DteFolioCounters extends Table {
   InvoiceCustomers,
   StoreConfigEvents,
   ShiftCashMovements,
+  StoreProductCategories,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 29;
+  int get schemaVersion => 30;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -550,6 +562,14 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
           }
           if (from < 29) {
             await m.addColumn(products, products.brand);
+          }
+          if (from < 30) {
+            await m.createTable(storeProductCategories);
+            await m.addColumn(products, products.categoryId);
+            await customStatement(
+              'CREATE INDEX idx_store_product_categories_store '
+              'ON store_product_categories (store_id, name)',
+            );
           }
         },
       );

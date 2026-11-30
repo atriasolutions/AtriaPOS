@@ -9,30 +9,50 @@ class ProductService {
     ProductRepository? repository,
     SessionProvider? sessionProvider,
     StoreRepository? storeRepository,
+    StoreProductCategoryRepository? categoryRepository,
   }) {
     final repo = repository ?? InMemoryProductRepository();
+    final categories =
+        categoryRepository ?? InMemoryStoreProductCategoryRepository();
     final sessions =
         sessionProvider ?? InMemorySessionProvider.supervisor();
-    return ProductService._(repo, sessions, storeRepository);
+    return ProductService._(
+      repo,
+      categories,
+      sessions,
+      storeRepository,
+    );
   }
 
   ProductService._(
     ProductRepository repository,
+    StoreProductCategoryRepository categories,
     SessionProvider sessions,
     StoreRepository? storeRepository,
   )   : _repository = repository,
+        _categories = categories,
         _sessions = sessions,
-        _create = CreateProduct(repository, sessions, storeRepository),
+        _create = CreateProduct(
+          repository,
+          sessions,
+          storeRepository,
+          categories,
+        ),
         _search = SearchProducts(repository),
         _list = ListStoreProducts(repository, sessions),
-        _listLowStockAlerts = ListLowStockAlerts(repository, sessions);
+        _listLowStockAlerts = ListLowStockAlerts(repository, sessions),
+        _listCategories = ListStoreProductCategories(categories, sessions),
+        _createCategory = CreateStoreProductCategory(categories, sessions);
 
   final ProductRepository _repository;
+  final StoreProductCategoryRepository _categories;
   final SessionProvider _sessions;
   final CreateProduct _create;
   final SearchProducts _search;
   final ListStoreProducts _list;
   final ListLowStockAlerts _listLowStockAlerts;
+  final ListStoreProductCategories _listCategories;
+  final CreateStoreProductCategory _createCategory;
 
   Future<ApiResult<ProductResponse>> createProduct(
     StoreId storeId,
@@ -47,11 +67,16 @@ class ProductService {
           initialStock: request.initialStock,
           barcode: request.barcode,
           brand: request.brand,
+          categoryId: request.categoryId,
           costClp: request.costClp,
           blockWhenOutOfStock: request.blockWhenOutOfStock,
         ),
       );
-      return ApiSuccess(_toResponse(product), statusCode: 201);
+      final names = await _categoryNameMap(storeId);
+      return ApiSuccess(
+        _toResponse(product, names),
+        statusCode: 201,
+      );
     } on ValidationFailure catch (e) {
       return ApiFailure(
         ApiErrorBody(code: e.code, message: e.message),
@@ -82,11 +107,90 @@ class ProductService {
 
   Future<ApiResult<SearchProductsResponse>> searchProducts(
     StoreId storeId,
-    String query,
-  ) async {
-    final products = await _search(storeId, query);
-    final items = products.map(_toSearchItem).toList();
+    String query, {
+    String? categoryId,
+  }) async {
+    final products = await _search(
+      storeId,
+      query,
+      categoryId: categoryId,
+    );
+    final names = await _categoryNameMap(storeId);
+    final items = products.map((p) => _toSearchItem(p, names)).toList();
     return ApiSuccess(SearchProductsResponse(items: items), statusCode: 200);
+  }
+
+  Future<ApiResult<ListStoreProductCategoriesResponse>>
+      listStoreProductCategories(StoreId storeId) async {
+    try {
+      final items = await _listCategories(storeId);
+      return ApiSuccess(
+        ListStoreProductCategoriesResponse(
+          items: items
+              .map(
+                (c) => StoreProductCategoryItemResponse(
+                  id: c.id,
+                  name: c.name,
+                ),
+              )
+              .toList(),
+        ),
+        statusCode: 200,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
+  Future<ApiResult<StoreProductCategoryItemResponse>> createStoreProductCategory(
+    StoreId storeId,
+    CreateStoreProductCategoryRequest request,
+  ) async {
+    try {
+      final created = await _createCategory(
+        CreateStoreProductCategoryInput(
+          storeId: storeId,
+          name: request.name,
+        ),
+      );
+      return ApiSuccess(
+        StoreProductCategoryItemResponse(id: created.id, name: created.name),
+        statusCode: 201,
+      );
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
   }
 
   Future<ApiResult<LowStockAlertsResponse>> listLowStockAlerts(
@@ -136,7 +240,8 @@ class ProductService {
   ) async {
     try {
       final products = await _list(storeId);
-      final items = products.map(_toResponse).toList();
+      final names = await _categoryNameMap(storeId);
+      final items = products.map((p) => _toResponse(p, names)).toList();
       return ApiSuccess(
         ListStoreProductsResponse(items: items),
         statusCode: 200,
@@ -159,23 +264,50 @@ class ProductService {
     }
   }
 
-  ProductResponse _toResponse(Product product) => ProductResponse(
+  Future<Map<String, String>> _categoryNameMap(StoreId storeId) async {
+    try {
+      final cats = await _categories.listByStore(storeId);
+      return {for (final c in cats) c.id: c.name};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  ProductResponse _toResponse(
+    Product product,
+    Map<String, String> categoryNames,
+  ) =>
+      ProductResponse(
         id: product.id,
         name: product.name,
         salePriceClp: product.salePriceClp,
         stock: product.stock,
         brand: product.brand,
+        categoryId: product.categoryId,
+        categoryName: product.categoryId == null
+            ? null
+            : categoryNames[product.categoryId!],
         qrPayload: product.qrPayload,
       );
 
-  ProductSearchItem _toSearchItem(Product product) => ProductSearchItem(
+  ProductSearchItem _toSearchItem(
+    Product product,
+    Map<String, String> categoryNames,
+  ) =>
+      ProductSearchItem(
         id: product.id,
         name: product.name,
         salePriceClp: product.salePriceClp,
         stock: product.stock,
         brand: product.brand,
+        categoryId: product.categoryId,
+        categoryName: product.categoryId == null
+            ? null
+            : categoryNames[product.categoryId!],
       );
 
   /// Expuesto para tests de integración con repositorio compartido.
   ProductRepository get repository => _repository;
+
+  StoreProductCategoryRepository get categoryRepository => _categories;
 }

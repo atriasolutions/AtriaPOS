@@ -9,6 +9,7 @@ import '../export/qr_labels_pdf.dart';
 import '../menu/pos_menu_ui.dart';
 import '../util/api_failure_handler.dart';
 import 'product_create_screen.dart';
+import 'store_product_categories_screen.dart';
 
 class ProductStockListScreen extends StatefulWidget {
   const ProductStockListScreen({super.key, required this.composition});
@@ -135,6 +136,21 @@ class _ProductStockListScreenState extends State<ProductStockListScreen> {
       appBar: AppBar(
         title: const Text('Stock de productos'),
         actions: [
+          if (_showNewProduct)
+            IconButton(
+              key: const Key('product_stock_categories_button'),
+              tooltip: 'Categorías',
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => StoreProductCategoriesScreen(
+                      composition: widget.composition,
+                    ),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.category_outlined),
+            ),
           if (_showNewProduct)
             TextButton.icon(
               key: const Key('product_stock_new_button'),

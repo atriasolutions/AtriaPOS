@@ -2,6 +2,7 @@ import '../domain/domain.dart';
 import 'auth_helpers.dart';
 import 'ports/product_repository.dart';
 import 'ports/session_provider.dart';
+import 'ports/store_product_category_repository.dart';
 import 'ports/store_repository.dart';
 
 class CreateProductInput {
@@ -12,6 +13,7 @@ class CreateProductInput {
     this.initialStock = 0,
     this.barcode,
     this.brand,
+    this.categoryId,
     this.costClp,
     this.blockWhenOutOfStock = true,
   });
@@ -22,6 +24,7 @@ class CreateProductInput {
   final int initialStock;
   final String? barcode;
   final String? brand;
+  final String? categoryId;
   final int? costClp;
   final bool blockWhenOutOfStock;
 }
@@ -31,11 +34,14 @@ class CreateProduct {
     this._repository,
     this._sessions, [
     StoreRepository? stores,
-  ]) : _stores = stores;
+    StoreProductCategoryRepository? categories,
+  ])  : _stores = stores,
+        _categories = categories;
 
   final ProductRepository _repository;
   final SessionProvider _sessions;
   final StoreRepository? _stores;
+  final StoreProductCategoryRepository? _categories;
 
   Future<Product> call(CreateProductInput input) async {
     AuthPolicy.require(
@@ -43,6 +49,7 @@ class CreateProduct {
       Permission.configurarCatalogo,
     );
     await _enforceBarcodePolicy(input);
+    await _validateCategory(input);
     if (input.barcode != null && input.barcode!.trim().isNotEmpty) {
       final existing = await _repository.findByBarcode(
         input.storeId,
@@ -64,12 +71,24 @@ class CreateProduct {
       initialStock: input.initialStock,
       barcode: input.barcode,
       brand: input.brand,
+      categoryId: input.categoryId,
       costClp: input.costClp,
       blockWhenOutOfStock: input.blockWhenOutOfStock,
     );
 
     await _repository.save(product);
     return product;
+  }
+
+  Future<void> _validateCategory(CreateProductInput input) async {
+    final categories = _categories;
+    final id = input.categoryId?.trim();
+    if (id == null || id.isEmpty) return;
+    if (categories == null) return;
+    final cat = await categories.findById(input.storeId, id);
+    if (cat == null) {
+      throw const ValidationFailure('La categoría indicada no existe en esta tienda');
+    }
   }
 
   Future<void> _enforceBarcodePolicy(CreateProductInput input) async {

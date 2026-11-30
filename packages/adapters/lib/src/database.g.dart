@@ -608,6 +608,17 @@ class $ProductsTable extends Products
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _qrPayloadMeta = const VerificationMeta(
     'qrPayload',
   );
@@ -661,6 +672,7 @@ class $ProductsTable extends Products
     costClp,
     barcode,
     brand,
+    categoryId,
     qrPayload,
     stock,
     blockWhenOutOfStock,
@@ -726,6 +738,12 @@ class $ProductsTable extends Products
       context.handle(
         _brandMeta,
         brand.isAcceptableOrUnknown(data['brand']!, _brandMeta),
+      );
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
       );
     }
     if (data.containsKey('qr_payload')) {
@@ -799,6 +817,10 @@ class $ProductsTable extends Products
         DriftSqlType.string,
         data['${effectivePrefix}brand'],
       ),
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      ),
       qrPayload: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}qr_payload'],
@@ -832,6 +854,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
   final int? costClp;
   final String? barcode;
   final String? brand;
+  final String? categoryId;
   final String? qrPayload;
   final int stock;
   final bool blockWhenOutOfStock;
@@ -844,6 +867,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     this.costClp,
     this.barcode,
     this.brand,
+    this.categoryId,
     this.qrPayload,
     required this.stock,
     required this.blockWhenOutOfStock,
@@ -864,6 +888,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     }
     if (!nullToAbsent || brand != null) {
       map['brand'] = Variable<String>(brand);
+    }
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<String>(categoryId);
     }
     if (!nullToAbsent || qrPayload != null) {
       map['qr_payload'] = Variable<String>(qrPayload);
@@ -891,6 +918,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       brand: brand == null && nullToAbsent
           ? const Value.absent()
           : Value(brand),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
       qrPayload: qrPayload == null && nullToAbsent
           ? const Value.absent()
           : Value(qrPayload),
@@ -915,6 +945,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       costClp: serializer.fromJson<int?>(json['costClp']),
       barcode: serializer.fromJson<String?>(json['barcode']),
       brand: serializer.fromJson<String?>(json['brand']),
+      categoryId: serializer.fromJson<String?>(json['categoryId']),
       qrPayload: serializer.fromJson<String?>(json['qrPayload']),
       stock: serializer.fromJson<int>(json['stock']),
       blockWhenOutOfStock: serializer.fromJson<bool>(
@@ -934,6 +965,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       'costClp': serializer.toJson<int?>(costClp),
       'barcode': serializer.toJson<String?>(barcode),
       'brand': serializer.toJson<String?>(brand),
+      'categoryId': serializer.toJson<String?>(categoryId),
       'qrPayload': serializer.toJson<String?>(qrPayload),
       'stock': serializer.toJson<int>(stock),
       'blockWhenOutOfStock': serializer.toJson<bool>(blockWhenOutOfStock),
@@ -949,6 +981,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     Value<int?> costClp = const Value.absent(),
     Value<String?> barcode = const Value.absent(),
     Value<String?> brand = const Value.absent(),
+    Value<String?> categoryId = const Value.absent(),
     Value<String?> qrPayload = const Value.absent(),
     int? stock,
     bool? blockWhenOutOfStock,
@@ -961,6 +994,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     costClp: costClp.present ? costClp.value : this.costClp,
     barcode: barcode.present ? barcode.value : this.barcode,
     brand: brand.present ? brand.value : this.brand,
+    categoryId: categoryId.present ? categoryId.value : this.categoryId,
     qrPayload: qrPayload.present ? qrPayload.value : this.qrPayload,
     stock: stock ?? this.stock,
     blockWhenOutOfStock: blockWhenOutOfStock ?? this.blockWhenOutOfStock,
@@ -979,6 +1013,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       costClp: data.costClp.present ? data.costClp.value : this.costClp,
       barcode: data.barcode.present ? data.barcode.value : this.barcode,
       brand: data.brand.present ? data.brand.value : this.brand,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
       qrPayload: data.qrPayload.present ? data.qrPayload.value : this.qrPayload,
       stock: data.stock.present ? data.stock.value : this.stock,
       blockWhenOutOfStock: data.blockWhenOutOfStock.present
@@ -1000,6 +1037,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           ..write('costClp: $costClp, ')
           ..write('barcode: $barcode, ')
           ..write('brand: $brand, ')
+          ..write('categoryId: $categoryId, ')
           ..write('qrPayload: $qrPayload, ')
           ..write('stock: $stock, ')
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
@@ -1017,6 +1055,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     costClp,
     barcode,
     brand,
+    categoryId,
     qrPayload,
     stock,
     blockWhenOutOfStock,
@@ -1033,6 +1072,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           other.costClp == this.costClp &&
           other.barcode == this.barcode &&
           other.brand == this.brand &&
+          other.categoryId == this.categoryId &&
           other.qrPayload == this.qrPayload &&
           other.stock == this.stock &&
           other.blockWhenOutOfStock == this.blockWhenOutOfStock &&
@@ -1047,6 +1087,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
   final Value<int?> costClp;
   final Value<String?> barcode;
   final Value<String?> brand;
+  final Value<String?> categoryId;
   final Value<String?> qrPayload;
   final Value<int> stock;
   final Value<bool> blockWhenOutOfStock;
@@ -1060,6 +1101,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     this.costClp = const Value.absent(),
     this.barcode = const Value.absent(),
     this.brand = const Value.absent(),
+    this.categoryId = const Value.absent(),
     this.qrPayload = const Value.absent(),
     this.stock = const Value.absent(),
     this.blockWhenOutOfStock = const Value.absent(),
@@ -1074,6 +1116,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     this.costClp = const Value.absent(),
     this.barcode = const Value.absent(),
     this.brand = const Value.absent(),
+    this.categoryId = const Value.absent(),
     this.qrPayload = const Value.absent(),
     required int stock,
     required bool blockWhenOutOfStock,
@@ -1093,6 +1136,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Expression<int>? costClp,
     Expression<String>? barcode,
     Expression<String>? brand,
+    Expression<String>? categoryId,
     Expression<String>? qrPayload,
     Expression<int>? stock,
     Expression<bool>? blockWhenOutOfStock,
@@ -1107,6 +1151,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       if (costClp != null) 'cost_clp': costClp,
       if (barcode != null) 'barcode': barcode,
       if (brand != null) 'brand': brand,
+      if (categoryId != null) 'category_id': categoryId,
       if (qrPayload != null) 'qr_payload': qrPayload,
       if (stock != null) 'stock': stock,
       if (blockWhenOutOfStock != null)
@@ -1124,6 +1169,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Value<int?>? costClp,
     Value<String?>? barcode,
     Value<String?>? brand,
+    Value<String?>? categoryId,
     Value<String?>? qrPayload,
     Value<int>? stock,
     Value<bool>? blockWhenOutOfStock,
@@ -1138,6 +1184,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       costClp: costClp ?? this.costClp,
       barcode: barcode ?? this.barcode,
       brand: brand ?? this.brand,
+      categoryId: categoryId ?? this.categoryId,
       qrPayload: qrPayload ?? this.qrPayload,
       stock: stock ?? this.stock,
       blockWhenOutOfStock: blockWhenOutOfStock ?? this.blockWhenOutOfStock,
@@ -1170,6 +1217,9 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     if (brand.present) {
       map['brand'] = Variable<String>(brand.value);
     }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
     if (qrPayload.present) {
       map['qr_payload'] = Variable<String>(qrPayload.value);
     }
@@ -1200,6 +1250,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
           ..write('costClp: $costClp, ')
           ..write('barcode: $barcode, ')
           ..write('brand: $brand, ')
+          ..write('categoryId: $categoryId, ')
           ..write('qrPayload: $qrPayload, ')
           ..write('stock: $stock, ')
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
@@ -11399,6 +11450,275 @@ class ShiftCashMovementsCompanion
   }
 }
 
+class $StoreProductCategoriesTable extends StoreProductCategories
+    with TableInfo<$StoreProductCategoriesTable, StoreProductCategoryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoreProductCategoriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, storeId, name];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'store_product_categories';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoreProductCategoryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storeIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StoreProductCategoryRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoreProductCategoryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+    );
+  }
+
+  @override
+  $StoreProductCategoriesTable createAlias(String alias) {
+    return $StoreProductCategoriesTable(attachedDatabase, alias);
+  }
+}
+
+class StoreProductCategoryRow extends DataClass
+    implements Insertable<StoreProductCategoryRow> {
+  final String id;
+  final String storeId;
+  final String name;
+  const StoreProductCategoryRow({
+    required this.id,
+    required this.storeId,
+    required this.name,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['store_id'] = Variable<String>(storeId);
+    map['name'] = Variable<String>(name);
+    return map;
+  }
+
+  StoreProductCategoriesCompanion toCompanion(bool nullToAbsent) {
+    return StoreProductCategoriesCompanion(
+      id: Value(id),
+      storeId: Value(storeId),
+      name: Value(name),
+    );
+  }
+
+  factory StoreProductCategoryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoreProductCategoryRow(
+      id: serializer.fromJson<String>(json['id']),
+      storeId: serializer.fromJson<String>(json['storeId']),
+      name: serializer.fromJson<String>(json['name']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'storeId': serializer.toJson<String>(storeId),
+      'name': serializer.toJson<String>(name),
+    };
+  }
+
+  StoreProductCategoryRow copyWith({
+    String? id,
+    String? storeId,
+    String? name,
+  }) => StoreProductCategoryRow(
+    id: id ?? this.id,
+    storeId: storeId ?? this.storeId,
+    name: name ?? this.name,
+  );
+  StoreProductCategoryRow copyWithCompanion(
+    StoreProductCategoriesCompanion data,
+  ) {
+    return StoreProductCategoryRow(
+      id: data.id.present ? data.id.value : this.id,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      name: data.name.present ? data.name.value : this.name,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoreProductCategoryRow(')
+          ..write('id: $id, ')
+          ..write('storeId: $storeId, ')
+          ..write('name: $name')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, storeId, name);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoreProductCategoryRow &&
+          other.id == this.id &&
+          other.storeId == this.storeId &&
+          other.name == this.name);
+}
+
+class StoreProductCategoriesCompanion
+    extends UpdateCompanion<StoreProductCategoryRow> {
+  final Value<String> id;
+  final Value<String> storeId;
+  final Value<String> name;
+  final Value<int> rowid;
+  const StoreProductCategoriesCompanion({
+    this.id = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoreProductCategoriesCompanion.insert({
+    required String id,
+    required String storeId,
+    required String name,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       storeId = Value(storeId),
+       name = Value(name);
+  static Insertable<StoreProductCategoryRow> custom({
+    Expression<String>? id,
+    Expression<String>? storeId,
+    Expression<String>? name,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (storeId != null) 'store_id': storeId,
+      if (name != null) 'name': name,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoreProductCategoriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? storeId,
+    Value<String>? name,
+    Value<int>? rowid,
+  }) {
+    return StoreProductCategoriesCompanion(
+      id: id ?? this.id,
+      storeId: storeId ?? this.storeId,
+      name: name ?? this.name,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoreProductCategoriesCompanion(')
+          ..write('id: $id, ')
+          ..write('storeId: $storeId, ')
+          ..write('name: $name, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -11435,6 +11755,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $StoreConfigEventsTable(this);
   late final $ShiftCashMovementsTable shiftCashMovements =
       $ShiftCashMovementsTable(this);
+  late final $StoreProductCategoriesTable storeProductCategories =
+      $StoreProductCategoriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -11460,6 +11782,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     invoiceCustomers,
     storeConfigEvents,
     shiftCashMovements,
+    storeProductCategories,
   ];
 }
 
@@ -11729,6 +12052,7 @@ typedef $$ProductsTableCreateCompanionBuilder =
       Value<int?> costClp,
       Value<String?> barcode,
       Value<String?> brand,
+      Value<String?> categoryId,
       Value<String?> qrPayload,
       required int stock,
       required bool blockWhenOutOfStock,
@@ -11744,6 +12068,7 @@ typedef $$ProductsTableUpdateCompanionBuilder =
       Value<int?> costClp,
       Value<String?> barcode,
       Value<String?> brand,
+      Value<String?> categoryId,
       Value<String?> qrPayload,
       Value<int> stock,
       Value<bool> blockWhenOutOfStock,
@@ -11792,6 +12117,11 @@ class $$ProductsTableFilterComposer
 
   ColumnFilters<String> get brand => $composableBuilder(
     column: $table.brand,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11860,6 +12190,11 @@ class $$ProductsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get qrPayload => $composableBuilder(
     column: $table.qrPayload,
     builder: (column) => ColumnOrderings(column),
@@ -11912,6 +12247,11 @@ class $$ProductsTableAnnotationComposer
 
   GeneratedColumn<String> get brand =>
       $composableBuilder(column: $table.brand, builder: (column) => column);
+
+  GeneratedColumn<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get qrPayload =>
       $composableBuilder(column: $table.qrPayload, builder: (column) => column);
@@ -11968,6 +12308,7 @@ class $$ProductsTableTableManager
                 Value<int?> costClp = const Value.absent(),
                 Value<String?> barcode = const Value.absent(),
                 Value<String?> brand = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
                 Value<String?> qrPayload = const Value.absent(),
                 Value<int> stock = const Value.absent(),
                 Value<bool> blockWhenOutOfStock = const Value.absent(),
@@ -11981,6 +12322,7 @@ class $$ProductsTableTableManager
                 costClp: costClp,
                 barcode: barcode,
                 brand: brand,
+                categoryId: categoryId,
                 qrPayload: qrPayload,
                 stock: stock,
                 blockWhenOutOfStock: blockWhenOutOfStock,
@@ -11996,6 +12338,7 @@ class $$ProductsTableTableManager
                 Value<int?> costClp = const Value.absent(),
                 Value<String?> barcode = const Value.absent(),
                 Value<String?> brand = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
                 Value<String?> qrPayload = const Value.absent(),
                 required int stock,
                 required bool blockWhenOutOfStock,
@@ -12009,6 +12352,7 @@ class $$ProductsTableTableManager
                 costClp: costClp,
                 barcode: barcode,
                 brand: brand,
+                categoryId: categoryId,
                 qrPayload: qrPayload,
                 stock: stock,
                 blockWhenOutOfStock: blockWhenOutOfStock,
@@ -17095,6 +17439,187 @@ typedef $$ShiftCashMovementsTableProcessedTableManager =
       ShiftCashMovementRow,
       PrefetchHooks Function()
     >;
+typedef $$StoreProductCategoriesTableCreateCompanionBuilder =
+    StoreProductCategoriesCompanion Function({
+      required String id,
+      required String storeId,
+      required String name,
+      Value<int> rowid,
+    });
+typedef $$StoreProductCategoriesTableUpdateCompanionBuilder =
+    StoreProductCategoriesCompanion Function({
+      Value<String> id,
+      Value<String> storeId,
+      Value<String> name,
+      Value<int> rowid,
+    });
+
+class $$StoreProductCategoriesTableFilterComposer
+    extends Composer<_$AppDatabase, $StoreProductCategoriesTable> {
+  $$StoreProductCategoriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StoreProductCategoriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $StoreProductCategoriesTable> {
+  $$StoreProductCategoriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StoreProductCategoriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StoreProductCategoriesTable> {
+  $$StoreProductCategoriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get storeId =>
+      $composableBuilder(column: $table.storeId, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+}
+
+class $$StoreProductCategoriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StoreProductCategoriesTable,
+          StoreProductCategoryRow,
+          $$StoreProductCategoriesTableFilterComposer,
+          $$StoreProductCategoriesTableOrderingComposer,
+          $$StoreProductCategoriesTableAnnotationComposer,
+          $$StoreProductCategoriesTableCreateCompanionBuilder,
+          $$StoreProductCategoriesTableUpdateCompanionBuilder,
+          (
+            StoreProductCategoryRow,
+            BaseReferences<
+              _$AppDatabase,
+              $StoreProductCategoriesTable,
+              StoreProductCategoryRow
+            >,
+          ),
+          StoreProductCategoryRow,
+          PrefetchHooks Function()
+        > {
+  $$StoreProductCategoriesTableTableManager(
+    _$AppDatabase db,
+    $StoreProductCategoriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoreProductCategoriesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoreProductCategoriesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoreProductCategoriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> storeId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoreProductCategoriesCompanion(
+                id: id,
+                storeId: storeId,
+                name: name,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String storeId,
+                required String name,
+                Value<int> rowid = const Value.absent(),
+              }) => StoreProductCategoriesCompanion.insert(
+                id: id,
+                storeId: storeId,
+                name: name,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StoreProductCategoriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StoreProductCategoriesTable,
+      StoreProductCategoryRow,
+      $$StoreProductCategoriesTableFilterComposer,
+      $$StoreProductCategoriesTableOrderingComposer,
+      $$StoreProductCategoriesTableAnnotationComposer,
+      $$StoreProductCategoriesTableCreateCompanionBuilder,
+      $$StoreProductCategoriesTableUpdateCompanionBuilder,
+      (
+        StoreProductCategoryRow,
+        BaseReferences<
+          _$AppDatabase,
+          $StoreProductCategoriesTable,
+          StoreProductCategoryRow
+        >,
+      ),
+      StoreProductCategoryRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -17139,4 +17664,9 @@ class $AppDatabaseManager {
       $$StoreConfigEventsTableTableManager(_db, _db.storeConfigEvents);
   $$ShiftCashMovementsTableTableManager get shiftCashMovements =>
       $$ShiftCashMovementsTableTableManager(_db, _db.shiftCashMovements);
+  $$StoreProductCategoriesTableTableManager get storeProductCategories =>
+      $$StoreProductCategoriesTableTableManager(
+        _db,
+        _db.storeProductCategories,
+      );
 }

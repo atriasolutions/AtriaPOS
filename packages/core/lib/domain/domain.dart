@@ -68,6 +68,8 @@ export 'store.dart';
 export 'store_operational_overrides.dart';
 export 'store_operational_preset.dart';
 export 'store_operational_config_resolver.dart';
+export 'store_product_category.dart';
+export 'store_product_category_id.dart';
 export 'pos_template_id.dart';
 export 'pos_feature.dart';
 export 'pos_template_definition.dart';

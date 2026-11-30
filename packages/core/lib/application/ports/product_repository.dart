@@ -7,7 +7,11 @@ abstract class ProductRepository {
 
   Future<Product?> findByBarcode(StoreId storeId, String barcode);
 
-  Future<List<Product>> search(StoreId storeId, String query);
+  Future<List<Product>> search(
+    StoreId storeId,
+    String query, {
+    String? categoryId,
+  });
 
   Future<List<Product>> listByStore(StoreId storeId);
 }

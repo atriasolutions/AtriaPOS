@@ -25,25 +25,64 @@ class InMemoryProductRepository implements ProductRepository {
   }
 
   @override
-  Future<List<Product>> search(StoreId storeId, String query) async {
+  Future<List<Product>> search(
+    StoreId storeId,
+    String query, {
+    String? categoryId,
+  }) async {
     final q = query.trim();
-    if (q.isEmpty) return [];
+    final catFilter = categoryId?.trim();
+
+    if (q.isEmpty) {
+      if (catFilter == null || catFilter.isEmpty) return [];
+      final list = _byId.values
+          .where((p) => p.storeId == storeId && p.categoryId == catFilter)
+          .toList();
+      list.sort((a, b) => a.name.compareTo(b.name));
+      return list;
+    }
 
     final byBarcode = await findByBarcode(storeId, q);
-    if (byBarcode != null) return [byBarcode];
+    if (byBarcode != null) {
+      if (catFilter != null &&
+          catFilter.isNotEmpty &&
+          byBarcode.categoryId != catFilter) {
+        return [];
+      }
+      return [byBarcode];
+    }
 
     for (final p in _byId.values) {
-      if (p.storeId == storeId && p.qrPayload == q) return [p];
+      if (p.storeId == storeId && p.qrPayload == q) {
+        if (catFilter != null &&
+            catFilter.isNotEmpty &&
+            p.categoryId != catFilter) {
+          return [];
+        }
+        return [p];
+      }
     }
     final productId = parseProductIdFromScan(q);
     if (productId != null) {
       final byId = await findById(storeId, productId);
-      if (byId != null) return [byId];
+      if (byId != null) {
+        if (catFilter != null &&
+            catFilter.isNotEmpty &&
+            byId.categoryId != catFilter) {
+          return [];
+        }
+        return [byId];
+      }
     }
 
     final lower = q.toLowerCase();
     final matches = _byId.values.where((p) {
       if (p.storeId != storeId) return false;
+      if (catFilter != null &&
+          catFilter.isNotEmpty &&
+          p.categoryId != catFilter) {
+        return false;
+      }
       if (p.name.toLowerCase().contains(lower)) return true;
       final brand = p.brand?.toLowerCase() ?? '';
       return brand.isNotEmpty && brand.contains(lower);

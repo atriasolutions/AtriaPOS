@@ -19,6 +19,7 @@ class DriftProductRepository implements ProductRepository {
             costClp: Value(product.costClp),
             barcode: Value(product.barcode),
             brand: Value(product.brand),
+            categoryId: Value(product.categoryId),
             qrPayload: Value(product.qrPayload),
             stock: Value(product.stock),
             blockWhenOutOfStock: Value(product.blockWhenOutOfStock),
@@ -46,22 +47,59 @@ class DriftProductRepository implements ProductRepository {
   }
 
   @override
-  Future<List<Product>> search(StoreId storeId, String query) async {
+  Future<List<Product>> search(
+    StoreId storeId,
+    String query, {
+    String? categoryId,
+  }) async {
     final q = query.trim();
-    if (q.isEmpty) return [];
+    final catFilter = categoryId?.trim();
+
+    if (q.isEmpty) {
+      if (catFilter == null || catFilter.isEmpty) return [];
+      final rows = await (_db.select(_db.products)
+            ..where(
+              (t) => t.storeId.equals(storeId) & t.categoryId.equals(catFilter),
+            )
+            ..orderBy([(t) => OrderingTerm.asc(t.name)]))
+          .get();
+      return rows.map(_map).toList();
+    }
 
     final byBarcode = await findByBarcode(storeId, q);
-    if (byBarcode != null) return [byBarcode];
+    if (byBarcode != null) {
+      if (catFilter != null &&
+          catFilter.isNotEmpty &&
+          byBarcode.categoryId != catFilter) {
+        return [];
+      }
+      return [byBarcode];
+    }
 
     final byQr = await (_db.select(_db.products)
           ..where((t) => t.storeId.equals(storeId) & t.qrPayload.equals(q)))
         .getSingleOrNull();
-    if (byQr != null) return [_map(byQr)];
+    if (byQr != null) {
+      final mapped = _map(byQr);
+      if (catFilter != null &&
+          catFilter.isNotEmpty &&
+          mapped.categoryId != catFilter) {
+        return [];
+      }
+      return [mapped];
+    }
 
     final productId = parseProductIdFromScan(q);
     if (productId != null) {
       final byId = await findById(storeId, productId);
-      if (byId != null) return [byId];
+      if (byId != null) {
+        if (catFilter != null &&
+            catFilter.isNotEmpty &&
+            byId.categoryId != catFilter) {
+          return [];
+        }
+        return [byId];
+      }
     }
 
     final lower = q.toLowerCase();
@@ -71,6 +109,11 @@ class DriftProductRepository implements ProductRepository {
         .get();
     return rows
         .where((r) {
+          if (catFilter != null &&
+              catFilter.isNotEmpty &&
+              r.categoryId != catFilter) {
+            return false;
+          }
           if (r.name.toLowerCase().contains(lower)) return true;
           final brand = r.brand?.toLowerCase() ?? '';
           return brand.isNotEmpty && brand.contains(lower);
@@ -96,6 +139,7 @@ class DriftProductRepository implements ProductRepository {
         costClp: row.costClp,
         barcode: row.barcode,
         brand: row.brand,
+        categoryId: row.categoryId,
         qrPayload: row.qrPayload,
         stock: row.stock,
         blockWhenOutOfStock: row.blockWhenOutOfStock,
