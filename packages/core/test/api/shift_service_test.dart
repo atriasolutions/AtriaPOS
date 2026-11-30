@@ -95,4 +95,38 @@ void main() {
     expect(success.data.expectedCashClp, 51000);
     expect(success.data.differenceClp, 0);
   });
+
+  test('SC-174-03 closeShift paymentTotalsClp en respuesta API', () async {
+    final opened = await shiftService.openShift(
+      storeId,
+      const OpenShiftRequest(openingCashClp: 0),
+    );
+    final shiftId = (opened as ApiSuccess<OpenShiftResponse>).data.shiftId;
+    await sales.save(
+      Sale(
+        id: 'sale_mixed',
+        storeId: storeId,
+        shiftId: shiftId,
+        cartId: 'cart1',
+        lines: const [],
+        payments: [
+          Payment(method: PaymentMethod.efectivo, amountClp: 6000),
+          Payment(method: PaymentMethod.debito, amountClp: 4000),
+        ],
+        totalClp: 10000,
+        changeClp: 0,
+        createdAt: DateTime.utc(2026, 1, 1),
+      ),
+    );
+    final result = await shiftService.closeShift(
+      storeId,
+      shiftId,
+      const CloseShiftRequest(countedCashClp: 6000),
+    );
+    expect(result, isA<ApiSuccess<CloseShiftResponse>>());
+    final success = result as ApiSuccess<CloseShiftResponse>;
+    expect(success.data.paymentTotalsClp['EFECTIVO'], 6000);
+    expect(success.data.paymentTotalsClp['DEBITO'], 4000);
+    expect(success.data.paymentTotalsClp['OTRO'], 0);
+  });
 }

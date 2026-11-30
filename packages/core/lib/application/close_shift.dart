@@ -12,6 +12,7 @@ class ShiftCloseReport {
     required this.countedCashClp,
     required this.differenceClp,
     required this.salesTotalClp,
+    required this.paymentTotalsClp,
     required this.openedAt,
     required this.closedAt,
   });
@@ -20,6 +21,7 @@ class ShiftCloseReport {
   final int countedCashClp;
   final int differenceClp;
   final int salesTotalClp;
+  final Map<PaymentMethod, int> paymentTotalsClp;
   final DateTime openedAt;
   final DateTime closedAt;
 }
@@ -62,6 +64,7 @@ class CloseShift {
     final sales = await _sales.listByShift(storeId, shiftId);
     final cashMovements = await _movements.listByShift(storeId, shiftId);
     final salesTotalClp = shiftSalesTotalClp(sales);
+    final paymentTotalsClp = shiftPaymentTotalsClp(sales);
     final expectedCashClp = shiftExpectedCashClp(
       shift.openingCashClp,
       sales,
@@ -81,6 +84,7 @@ class CloseShift {
       countedCashClp: countedCashClp,
       differenceClp: differenceClp,
       salesTotalClp: salesTotalClp,
+      paymentTotalsClp: paymentTotalsClp,
       openedAt: shift.openedAt,
       closedAt: closedAt,
     );

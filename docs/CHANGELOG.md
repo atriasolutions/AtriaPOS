@@ -10,7 +10,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 - SLICE-171: Modo **Combinado** en checkout (efectivo + una tarjeta o vuelto); e2e SC-171-UI-01…06; `CheckoutResponse` con `payments` y `changeClp` para diálogo post-venta.
 - SLICE-172: Movimientos de caja en turno (API-012, Drift v27); ingreso/retiro con validación de efectivo esperado; `CloseShift` considera movimientos (sin totales por medio — 174).
 - SLICE-173: Pantalla y menú Opciones para ingresos/retiros de caja; e2e SC-173-UI-01…04.
-- SLICE-174–175 (Ola 1, pendiente commit): cierre con totales por medio y resumen post-venta.
+- SLICE-174: Cierre de turno con `paymentTotalsClp` en reporte y API (SC-174-01…03).
+- SLICE-175 (Ola 1, pendiente commit): UI cierre con desglose de medios y cierre demo Ola 1.
 - UI post-R5: franja reloj/fecha, barra Vender unificada (Opciones + reloj), configuración tienda por secciones, íconos de cobro con color, cambiar sesión en Opciones.
 - SLICE-168: Pantalla Opciones agrupada por categoría (ventas, fiscal, inventario, administración).
 - R5 / SLICE-161–167: Perfil operativo por tienda (GET/PATCH), UI dueño, menú/checkout/ingreso por flags; Transbank tarjetas si flag; caducidad en ingreso.

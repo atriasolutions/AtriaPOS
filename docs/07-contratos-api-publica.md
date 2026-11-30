@@ -441,7 +441,7 @@ Sin turno → `NO_ENCONTRADO`.
 }
 ```
 
-`paymentTotalsClp` y efectivo esperado con movimientos RF-042: **SLICE-174** (borrador contrato).
+`paymentTotalsClp` agrega montos por venta (no anulada) por línea de pago; el efectivo esperado sigue incluyendo movimientos de caja (RF-042, SLICE-172).
 
 **Tests comportamiento (RF-040, RF-041)**
 

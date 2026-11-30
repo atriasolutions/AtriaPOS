@@ -80,6 +80,68 @@ void main() {
     expect(report.expectedCashClp, 51000);
   });
 
+  test('SC-174-01 totales por medio con venta combinada', () async {
+    final shift = await openShift(storeId, 0);
+    await sales.save(
+      Sale(
+        id: 'sale_mixed',
+        storeId: storeId,
+        shiftId: shift.id,
+        cartId: 'cart1',
+        lines: const [],
+        payments: [
+          Payment(method: PaymentMethod.efectivo, amountClp: 6000),
+          Payment(method: PaymentMethod.debito, amountClp: 4000),
+        ],
+        totalClp: 10000,
+        changeClp: 0,
+        createdAt: DateTime.utc(2026, 1, 1),
+      ),
+    );
+    final report = await closeShift(storeId, shift.id, 6000);
+    expect(report.paymentTotalsClp[PaymentMethod.efectivo], 6000);
+    expect(report.paymentTotalsClp[PaymentMethod.debito], 4000);
+    expect(report.expectedCashClp, 6000);
+  });
+
+  test('SC-174-02 totales excluyen venta anulada', () async {
+    final shift = await openShift(storeId, 0);
+    await sales.save(
+      Sale(
+        id: 'sale_ok',
+        storeId: storeId,
+        shiftId: shift.id,
+        cartId: 'cart1',
+        lines: const [],
+        payments: [
+          Payment(method: PaymentMethod.efectivo, amountClp: 1000),
+        ],
+        totalClp: 1000,
+        changeClp: 0,
+        createdAt: DateTime.utc(2026, 1, 1),
+      ),
+    );
+    await sales.save(
+      Sale(
+        id: 'sale_void',
+        storeId: storeId,
+        shiftId: shift.id,
+        cartId: 'cart2',
+        lines: const [],
+        payments: [
+          Payment(method: PaymentMethod.debito, amountClp: 9000),
+        ],
+        totalClp: 9000,
+        changeClp: 0,
+        createdAt: DateTime.utc(2026, 1, 1),
+        status: SaleStatus.anulada,
+      ),
+    );
+    final report = await closeShift(storeId, shift.id, 1000);
+    expect(report.paymentTotalsClp[PaymentMethod.efectivo], 1000);
+    expect(report.paymentTotalsClp[PaymentMethod.debito], 0);
+  });
+
   test('SC-172-05 ingreso de caja aumenta efectivo esperado', () async {
     final shift = await openShift(storeId, 1000);
     await movements.save(

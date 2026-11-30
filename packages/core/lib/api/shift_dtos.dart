@@ -78,6 +78,7 @@ class CloseShiftResponse {
     required this.countedCashClp,
     required this.differenceClp,
     required this.salesTotalClp,
+    required this.paymentTotalsClp,
     required this.openedAt,
     required this.closedAt,
   });
@@ -86,6 +87,7 @@ class CloseShiftResponse {
   final int countedCashClp;
   final int differenceClp;
   final int salesTotalClp;
+  final Map<String, int> paymentTotalsClp;
   final String openedAt;
   final String closedAt;
 }

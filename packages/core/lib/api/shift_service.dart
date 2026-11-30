@@ -115,6 +115,10 @@ class ShiftService {
           countedCashClp: report.countedCashClp,
           differenceClp: report.differenceClp,
           salesTotalClp: report.salesTotalClp,
+          paymentTotalsClp: {
+            for (final e in report.paymentTotalsClp.entries)
+              e.key.apiValue: e.value,
+          },
           openedAt: report.openedAt.toUtc().toIso8601String(),
           closedAt: report.closedAt.toUtc().toIso8601String(),
         ),
