@@ -232,4 +232,18 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-042-00 | — | — | — | — | Docs — merge PR #1 + acta `19-revision-progreso-20251119.md` |
 | SC-043-00 | — | — | — | ✅ | Docs — main `6032997`; `slice_43_main_alineado.md` |
 
+## R6 operación comercial (planificado)
+
+| SC | RF | Core | API | UI | Notas |
+|----|-----|------|-----|-----|-------|
+| SC-169-01…07 | — | — | — | — | Gate doc 25; DEC-069…072 |
+| SC-170-01…08 | RF-031 | ✅ | — | — | Pago combinado |
+| SC-171-UI-* | RF-031 | — | — | ✅ | checkout combinado |
+| SC-172-* | RF-042 | ✅ | API-012 | — | Movimientos caja |
+| SC-173-UI-* | RF-042 | — | API-012 | ✅ | UI movimientos |
+| SC-174-* | RF-041 | ✅ | API-003 | — | Totales por medio |
+| SC-175-UI-* | RF-041 | — | API-003 | ✅ | Resumen venta/cierre |
+| SC-176-01…06 | — | — | — | — | Gate Ola 2; DEC-071; RF-033/062/022; pack doc R6 bundle |
+| SC-177-* | RF-033 | ⬜ | — | — | Motor promos (post-gate) |
+
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

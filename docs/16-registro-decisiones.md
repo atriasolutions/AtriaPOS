@@ -73,6 +73,10 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-066 | P0 | Pausa código vendedor en checkout Atria | ✅ | [Pausa vendedor](decisiones/DEC-066-pausa-codigo-vendedor.md) | SLICE-144 |
 | DEC-067 | P0 | Perfil operativo por tienda (R5) | ✅ | [Perfil tienda](decisiones/DEC-067-perfil-operativo-tienda.md) | SLICE-161+ |
 | DEC-068 | P1 | Fiado y promos fuera de R5 | ✅ | [Fiado fuera](decisiones/DEC-068-fiado-fuera-r5.md) | SLICE-161 |
+| DEC-069 | P0 | Pago combinado R6 | ✅ | [Pago combinado](decisiones/DEC-069-pago-combinado-r6.md) | SLICE-169 |
+| DEC-070 | P1 | Retiros/ingresos caja R6 | ✅ | [Retiros caja](decisiones/DEC-070-retiros-caja-r6.md) | SLICE-169 |
+| DEC-071 | P1 | Promos en R6 Ola 2 | ✅ | [Promos R6](decisiones/DEC-071-promos-r6.md) | SLICE-176 |
+| DEC-072 | P1 | Terminal Transbank R6 | ✅ | [Transbank R6](decisiones/DEC-072-transbank-r6.md) | SLICE-183 |
 
 ---
 

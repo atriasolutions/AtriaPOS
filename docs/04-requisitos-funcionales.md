@@ -107,9 +107,12 @@ Complementa inventario barrio: recepción trazable sin crear SKU en el acto. Pan
 
 ### RF-022 [S] Alerta stock bajo
 
-Umbral por producto o global.
+Umbral por producto o global (`lowStockThreshold` por producto o default tienda).
 
-Materializado en consulta reporte **RF-087** (SLICE-67); alertas push fuera de MVP.
+- **RF-087 (SLICE-67):** consulta supervisor/dueño — listado bajo umbral y ranking; sin alerta persistente al cajero.
+- **R6 Ola 2 (DEC-071, SLICE-181/182):** estado **visible al operador** en venta u operación (badge o lista); mismo umbral efectivo que RF-087; sin duplicar ranking ni push omnicanal.
+
+Materializado hoy solo en RF-087; alertas push fuera de MVP.
 
 ---
 
@@ -151,14 +154,22 @@ UI (SLICE-72): antes de confirmar cobro, el operador elige vendedor desde colabo
 ### RF-031 [M] Confirmar venta
 
 - Descuenta stock (si aplica).
-- Registra pagos (MVP: efectivo y “otro”; integración terminal en slice posterior).
-- Dispara emisión DTE.
+- Registra **uno o más** pagos (`EFECTIVO`, `DEBITO`, `CREDITO`, `OTRO`); suma de montos ≥ total; `changeClp` coherente (DEC-069, SLICE-170).
+- **Pago combinado (R6):** válido en boleta y factura; solo tramos efectivo y vuelto afectan arqueo de caja.
+- Dispara emisión DTE sobre total de venta (con promos post-Ola-2: total post-descuento).
 
 ### RF-032 [M] Anular venta del día
 
 Solo rol supervisor/dueño, dentro de ventana configurable (ej. mismo turno).
 
 ### RF-033 [S] Promoción pack / descuento línea
+
+Fuera de R5 (DEC-068); **R6 Ola 2** (DEC-071, SLICE-177/178, gate SLICE-176).
+
+- Descuento **% por línea** (1–50 % sobre subtotal línea; redondeo CLP DEC-008).
+- **Pack N×M** mismo SKU: N unidades pagadas, M gratis en carrito (mismas unidades, mismo producto).
+- Promos aplican **antes** de `saleTotalClp`, pagos y emisión DTE (total post-descuento).
+- **Fuera v1:** cupones con código, promos cross-SKU, fiado (RF-034), tope diario opcional (retrasa impl. si aplica).
 
 ### RF-034 [S] Fiado
 
@@ -176,7 +187,15 @@ Saldo inicial en efectivo.
 
 Reporte: ventas por medio, efectivo esperado vs contado, diferencia.
 
+- Dado turno con ventas en varios medios, cuando supervisor cierra caja, entonces el reporte incluye **totales agregados por medio de pago** (ventas no anuladas, SLICE-174).
+- Dado movimientos de caja en el turno (RF-042), cuando calcula efectivo esperado, entonces incluye ingresos y retiros registrados (DEC-070).
+
 ### RF-042 [S] Retiros / ingresos de efectivo en turno
+
+- Dado turno abierto y supervisor o dueño autenticado, cuando registra retiro o ingreso con monto positivo, entonces persiste movimiento ligado al turno y usuario.
+- Dado cajero sin permiso, cuando intenta registrar movimiento, entonces `PROHIBIDO`.
+- Dado retiro que dejaría efectivo esperado negativo, cuando confirma, entonces `VALIDACION`.
+- Dado turno cerrado, cuando intenta registrar, entonces `VALIDACION`.
 
 ---
 
@@ -208,6 +227,14 @@ Requiere costo cargado.
 
 ### RF-062 [C] Export CSV para contador
 
+Supervisor o dueño exporta ventas en rango de fechas locales (SLICE-179/180, gate SLICE-176).
+
+- Dado rango **fromDate–toDate** inclusive, cuando la diferencia supera **31 días**, entonces rechaza con `VALIDACION` (mismo tope que RF-086).
+- Dado rango válido, cuando exporta, entonces CSV **UTF-8** con columnas mínimas: `fecha_local`, `sale_id`, `total_clp`, `change_clp`, `document_type`, `dte_status`, `folio`, `status_venta`, `payment_summary` (texto p. ej. `EFECTIVO:6000;DEBITO:4000`, coherente con SLICE-174), `seller_code`.
+- Dado flag `includeInvoiceRut` en request, entonces columna opcional `rut_receptor` solo para ventas factura (PII mínima).
+
+Contrato borrador: **API-013** en doc 07; implementación SLICE-179.
+
 ---
 
 ## Trazabilidad
@@ -237,7 +264,7 @@ Cada tienda tiene `posTemplateId`; en bootstrap solo **ATRIA_POS** es asignable.
 - Dado supervisor o cajero, cuando intenta `PATCH`, entonces `PROHIBIDO`.
 - Overrides v1: `sellerCodeRequired`, `invoiceCheckoutEnabled`, `transbankEnabled`, `receiptRequiresGuiaLote`, `trackExpiryOnReceipt`, `inventoryCloseEnabled`, `dteEnabled` (ver DEC-067).
 - Sin override: se mantiene el default de plantilla.
-- RF-033 y RF-034 quedan **fuera** (DEC-068).
+- RF-034 fiado queda **fuera** (DEC-068); RF-033 promos en **R6** Ola 2 (DEC-071).
 
 ### RF-088 [M] Cierre inventario (SLICE-68)
 

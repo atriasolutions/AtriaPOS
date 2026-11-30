@@ -8,9 +8,9 @@
 
 Un binario **Atria POS** adaptable a distintos rubros en Chile mediante **perfil operativo por tienda**, editable por el **dueño del local** (fase 1, sin consola multi-cadena).
 
-## Fuera de alcance (fase 1)
+## Fuera de alcance (fase 1 R5)
 
-- RF-033 promociones y RF-034 **fiado** ([DEC-068](decisiones/DEC-068-fiado-fuera-r5.md)).
+- RF-033 promociones y RF-034 **fiado** en configuración multi-rubro v1 ([DEC-068](decisiones/DEC-068-fiado-fuera-r5.md)). **RF-033** vuelve en **R6 Ola 2** ([DEC-071](decisiones/DEC-071-promos-r6.md), SLICE-177/178); RF-034 sigue fuera.
 - Administrador de sistema / cadena multi-tienda.
 - Presets empaquetados «rubro botillería» (solo flags sueltos v1).
 - Integración Transbank en vivo (flag + stub; slice 166).
@@ -61,8 +61,12 @@ Atajos de overrides; no sustituyen `posTemplateId` en fase 1 (solo flags sueltos
 | Servicios | Sin recepción masiva | Factura/cobro ON; inventario liviano OFF donde aplique |
 | Mayorista | B2B | Factura, guía/lote; vendedor en cobro según operación |
 
+## Siguiente revisión
+
+Operación comercial sin SII: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md) (R6, slices 169+).
+
 ## Notas de producto (config dueño)
 
 - **`cardPaymentCheckout`**: hoy viene de plantilla; el switch «Pago integrado con tarjeta» no debe ocultar débito/crédito manual (features separados en dominio).
 - **`collaboratorPlanilla`**: no es override v1; activar «Código vendedor en cobro» asume planilla operativa.
-- **Promos y fiado**: fuera R5 ([DEC-068](decisiones/DEC-068-fiado-fuera-r5.md)); no prometer en pantalla.
+- **Promos y fiado**: fuera **R5** ([DEC-068](decisiones/DEC-068-fiado-fuera-r5.md)); no prometer en pantalla de configuración R5. Promos básicas en **R6 Ola 2** (DEC-071); fiado sin fecha.

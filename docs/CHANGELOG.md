@@ -6,7 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
-- SLICE-169: Revisión R6 — plan maestro doc 25, olas 1–3, Gate R6, DEC-069…072, API-012 borrador, slices 168–188 en doc 10.
+- SLICE-169: Revisión R6 — plan maestro doc 25, olas 1–3, Gate R6, DEC-069…072, API-012 borrador, slices 168–188 en doc 10 (registrado en commit bundle SLICE-176).
+- SLICE-176: Gate Ola 2 — DEC-071; RF-033/062/022 en doc 04; borrador API-013; acceptance SC-176-01…06; pack documental R6 pendiente en un mismo commit.
 - SLICE-171: Modo **Combinado** en checkout (efectivo + una tarjeta o vuelto); e2e SC-171-UI-01…06; `CheckoutResponse` con `payments` y `changeClp` para diálogo post-venta.
 - SLICE-172: Movimientos de caja en turno (API-012, Drift v27); ingreso/retiro con validación de efectivo esperado; `CloseShift` considera movimientos (sin totales por medio — 174).
 - SLICE-173: Pantalla y menú Opciones para ingresos/retiros de caja; e2e SC-173-UI-01…04.

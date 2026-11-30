@@ -211,6 +211,29 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 165 | SLICE-165 | POS | UI configuración tienda | RF-099 | SC-165-UI ✅ |
 | 166 | SLICE-166 | Core/POS | Flag Transbank y stub | RF-099 | SC-166-* ✅ |
 | 167 | SLICE-167 | Core/POS | Caducidad en ingreso | RF-099 | SC-167-* ✅ |
+| 168 | SLICE-168 | POS | Shell Opciones y UX cobro | — | SC-168-UI ✅ |
+| 169 | SLICE-169 | Docs | Gate R6 operación comercial | — | SC-169-* ✅ |
+| 170 | SLICE-170 | Core | Pago combinado (tests) | RF-031 | SC-170-* ✅ |
+| 171 | SLICE-171 | POS | UI cobro combinado | RF-031 | SC-171-UI-* ✅ |
+| 172 | SLICE-172 | Core | Movimientos caja turno | RF-042 | SC-172-* ✅ |
+| 173 | SLICE-173 | POS | UI retiros/ingresos | RF-042 | SC-173-UI-* ✅ |
+| 174 | SLICE-174 | Core | Cierre: medios y efectivo | RF-041 | SC-174-* ✅ |
+| 175 | SLICE-175 | POS | UI cierre y resumen venta | RF-041 | SC-175-UI-* ✅ |
+| 176 | SLICE-176 | Docs | Gate Ola 2 promos | — | SC-176-* ✅ |
+| 177 | SLICE-177 | Core | Motor promociones | RF-033 | SC-177-* |
+| 178 | SLICE-178 | POS | UI promociones | RF-033 | SC-178-UI-* |
+| 179 | SLICE-179 | Core | Export CSV ventas | RF-062 | SC-179-* |
+| 180 | SLICE-180 | POS | UI export contador | RF-062 | SC-180-UI-* |
+| 181 | SLICE-181 | Core | Alertas stock bajo | RF-022 | SC-181-* |
+| 182 | SLICE-182 | POS | UI alertas stock | RF-022 | SC-182-UI-* |
+| 183 | SLICE-183 | Docs/Ops | Gate Transbank + runbook | — | SC-183-DOC-* |
+| 184 | SLICE-184 | Core | Puerto terminal pago | RF-099 | SC-184-* |
+| 185 | SLICE-185 | Adapters | Driver Transbank sandbox | RF-099 | SC-185-* |
+| 186 | SLICE-186 | POS | UI cobro con terminal | RF-099 | SC-186-UI-* |
+| 187 | SLICE-187 | Core/Docs | Presets rubro fase 2 | RF-099 | SC-187-* |
+| 188 | SLICE-188 | POS | UI aplicar preset dueño | RF-099 | SC-188-UI-* |
+
+Detalle: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gate R6** (169) y **Gate Ola 2** (176) cerrados en documentación; Ola 1 en código; Ola 2 desde 177.
 
 ## Orden TDD sugerido (semana orientativa)
 
