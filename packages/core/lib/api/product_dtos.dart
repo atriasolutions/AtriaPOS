@@ -9,6 +9,7 @@ class CreateProductRequest {
     this.categoryId,
     this.initialStock = 0,
     this.blockWhenOutOfStock = true,
+    this.lowStockThreshold,
   });
 
   final String name;
@@ -19,6 +20,7 @@ class CreateProductRequest {
   final String? categoryId;
   final int initialStock;
   final bool blockWhenOutOfStock;
+  final int? lowStockThreshold;
 }
 
 class ProductResponse {

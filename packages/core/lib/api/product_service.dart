@@ -70,6 +70,7 @@ class ProductService {
           categoryId: request.categoryId,
           costClp: request.costClp,
           blockWhenOutOfStock: request.blockWhenOutOfStock,
+          lowStockThreshold: request.lowStockThreshold,
         ),
       );
       final names = await _categoryNameMap(storeId);

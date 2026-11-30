@@ -39,7 +39,8 @@ Crea producto en tienda.
   "brand": "Marca ejemplo",
   "categoryId": "cat_01",
   "initialStock": 20,
-  "blockWhenOutOfStock": true
+  "blockWhenOutOfStock": true,
+  "lowStockThreshold": 8
 }
 ```
 
@@ -60,6 +61,10 @@ Crea producto en tienda.
 - Crear producto válido → 201 y stock inicial.
 - Precio ≤ 0 → `VALIDACION`.
 - Barcode duplicado con política estricta → `CONFLICTO`.
+
+`lowStockThreshold` opcional (SLICE-197): entero ≥ 0; si se omite, las alertas RF-022 usan default **5** (`LowStockPolicy`).
+
+**SLICE-197 (UI):** campo «Umbral stock bajo» en `ProductCreateScreen`; tests `SC-197-UI-01` en `product_create_ui_e2e_test.dart`.
 
 ---
 

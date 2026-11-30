@@ -258,4 +258,58 @@ void main() {
     expect(find.text('7800998877665'), findsOneWidget);
     expect(find.byKey(const Key('product_create_scan_snackbar')), findsOneWidget);
   });
+
+  testWidgets('SC-197-UI-01 alta con umbral stock bajo', (tester) async {
+    final composition = PosComposition.memory();
+    addTearDown(composition.close);
+    await composition.ensureDemoStore();
+    await composition.ensureDemoUsers();
+    await composition.authService.login(
+      kDemoStoreId,
+      const LoginRequest(username: 'usr_supervisor', pin: PosComposition.demoPin),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProductCreateScreen(composition: composition),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byKey(const Key('product_create_name_field')),
+      'Arroz 1kg',
+    );
+    await tester.enterText(
+      find.byKey(const Key('product_create_price_field')),
+      '1800',
+    );
+    await tester.enterText(
+      find.byKey(const Key('product_create_stock_field')),
+      '3',
+    );
+    await tester.enterText(
+      find.byKey(const Key('product_create_low_stock_threshold_field')),
+      '15',
+    );
+    await tester.ensureVisible(
+      find.byKey(const Key('product_create_submit_button')),
+    );
+    await tester.tap(find.byKey(const Key('product_create_submit_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('product_create_success_snackbar')), findsOneWidget);
+
+    await composition.authService.login(
+      kDemoStoreId,
+      const LoginRequest(username: 'usr_cajero', pin: PosComposition.demoPin),
+    );
+    final alerts = await composition.productService.listLowStockAlerts(kDemoStoreId);
+    expect(alerts, isA<ApiSuccess<LowStockAlertsResponse>>());
+    final match = (alerts as ApiSuccess<LowStockAlertsResponse>).data.items
+        .where((i) => i.name == 'Arroz 1kg');
+    expect(match, hasLength(1));
+    expect(match.single.lowStockThreshold, 15);
+    expect(match.single.stock, 3);
+  });
 }

@@ -28,6 +28,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
   final _stockController = TextEditingController(text: '0');
   final _barcodeController = TextEditingController();
   final _brandController = TextEditingController();
+  final _lowStockThresholdController = TextEditingController();
   bool _submitting = false;
   bool _barcodeRequired = false;
   bool _catalogPolicyLoaded = false;
@@ -94,6 +95,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     _stockController.dispose();
     _barcodeController.dispose();
     _brandController.dispose();
+    _lowStockThresholdController.dispose();
     super.dispose();
   }
 
@@ -121,6 +123,18 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       _snack('El código de barras es obligatorio en esta tienda.');
       return;
     }
+    final thresholdRaw = _lowStockThresholdController.text.trim();
+    final int? lowStockThreshold;
+    if (thresholdRaw.isEmpty) {
+      lowStockThreshold = null;
+    } else {
+      final parsed = int.tryParse(thresholdRaw);
+      if (parsed == null || parsed < 0) {
+        _snack('El umbral de stock bajo debe ser un número entero ≥ 0.');
+        return;
+      }
+      lowStockThreshold = parsed;
+    }
 
     setState(() => _submitting = true);
     final result = await widget.composition.productService.createProduct(
@@ -132,6 +146,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         barcode: barcode,
         brand: brand,
         categoryId: _selectedCategoryId,
+        lowStockThreshold: lowStockThreshold,
       ),
     );
     if (!mounted) return;
@@ -154,6 +169,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
           _stockController.text = '0';
           _barcodeController.clear();
           _brandController.clear();
+          _lowStockThresholdController.clear();
           _selectedCategoryId = null;
         }
       case ApiFailure<ProductResponse>(error: final e):
@@ -263,6 +279,20 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     );
   }
 
+  Widget _buildLowStockThresholdField() {
+    return TextField(
+      key: const Key('product_create_low_stock_threshold_field'),
+      controller: _lowStockThresholdController,
+      decoration: const InputDecoration(
+        labelText: 'Umbral stock bajo (opcional)',
+        helperText: 'Vacío = default 5 unidades para alertas RF-022',
+        border: OutlineInputBorder(),
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    );
+  }
+
   Widget? _buildBarrioBanner(BuildContext context) {
     if (!_barcodeRequired) return null;
     final scheme = Theme.of(context).colorScheme;
@@ -304,6 +334,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         _buildPriceField(),
         gap,
         _buildStockField(),
+        gap,
+        _buildLowStockThresholdField(),
       ];
     }
     return [
@@ -316,6 +348,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       _buildPriceField(),
       gap,
       _buildStockField(),
+      gap,
+      _buildLowStockThresholdField(),
       gap,
       _buildBarcodeField(),
     ];

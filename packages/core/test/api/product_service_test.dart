@@ -1,4 +1,5 @@
 import 'package:core/api/api.dart';
+import 'package:core/application/application.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -56,6 +57,34 @@ void main() {
     final failure = result as ApiFailure<ProductResponse>;
     expect(failure.statusCode, 409);
     expect(failure.error.code, 'CONFLICTO');
+  });
+
+  test('SC-197-API-01 create persiste lowStockThreshold en alertas', () async {
+    final repo = InMemoryProductRepository();
+    final createService = ProductService(
+      repository: repo,
+      sessionProvider: InMemorySessionProvider.supervisor(),
+    );
+    final created = await createService.createProduct(
+      storeId,
+      const CreateProductRequest(
+        name: 'Galletas',
+        salePriceClp: 600,
+        initialStock: 4,
+        lowStockThreshold: 12,
+      ),
+    );
+    expect(created, isA<ApiSuccess<ProductResponse>>());
+    final alertsService = ProductService(
+      repository: repo,
+      sessionProvider: InMemorySessionProvider.cajero(),
+    );
+    final alerts = await alertsService.listLowStockAlerts(storeId);
+    expect(alerts, isA<ApiSuccess<LowStockAlertsResponse>>());
+    final item =
+        (alerts as ApiSuccess<LowStockAlertsResponse>).data.items.single;
+    expect(item.lowStockThreshold, 12);
+    expect(item.stock, 4);
   });
 
   test('SC-194-API-01 create y search exponen marca', () async {

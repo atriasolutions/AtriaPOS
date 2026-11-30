@@ -24,6 +24,20 @@ void main() {
     expect(product.barcode, isNull);
   });
 
+  test('SC-197-01 crea producto con umbral stock bajo opcional', () async {
+    final product = await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Atún',
+        salePriceClp: 1200,
+        lowStockThreshold: 8,
+      ),
+    );
+    expect(product.lowStockThreshold, 8);
+    final loaded = await repository.findById(storeId, product.id);
+    expect(loaded?.lowStockThreshold, 8);
+  });
+
   test('SC-194-01 crea producto con marca opcional', () async {
     final product = await createProduct(
       const CreateProductInput(

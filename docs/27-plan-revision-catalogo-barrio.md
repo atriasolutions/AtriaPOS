@@ -1,6 +1,6 @@
 # 27 — Revisión R7 · Catálogo negocio de barrio
 
-**Estado:** Gate SLICE-190 ✅ (documentación); código desde SLICE-191.  
+**Estado:** Gate SLICE-190 ✅; slices código **191–197** ✅ (ola R7 catálogo barrio cerrada en repo).  
 **Prerrequisito:** R6 Ola 3 cerrada en código (SLICE-188); discovery [`26-discovery-negocio-barrio.md`](26-discovery-negocio-barrio.md).  
 **No sustituye:** multi-rubro R5 [`24-plan-revision-multi-rubro.md`](24-plan-revision-multi-rubro.md).
 
@@ -29,7 +29,7 @@ Orientar catálogo y alta de producto a **negocios de barrio**: barcode obligato
 | 194 | SLICE-194 | Core/POS | Marca en SKU + búsqueda | RF-100 | SC-194-* ✅ |
 | 195 | SLICE-195 | Core/POS | Categorías por tienda | RF-100 | SC-195-* ✅ |
 | 196 | SLICE-196 | Core/POS | Últimas recepciones (lote/vencimiento) | RF-085 | SC-196-* ✅ |
-| 197 | SLICE-197 | POS | Umbral stock bajo en alta | RF-022 | SC-197-UI-* |
+| 197 | SLICE-197 | Core/POS | Umbral stock bajo en alta | RF-022 | SC-197-* ✅ |
 
 ## Fuera de R7 (P2 discovery)
 

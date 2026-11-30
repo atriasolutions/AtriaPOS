@@ -270,6 +270,7 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-194-01…02, SC-194-API-01 | RF-010, RF-100 | ✅ | marca SKU + búsqueda | ✅ SC-194-UI-01 | `create_product_test`, `search_products_test`, `product_service_test`, `product_create_ui_e2e_test` |
 | SC-195-01…02, SC-195-API-01…02 | RF-100 | ✅ | categorías tienda | ✅ SC-195-UI-01 | `store_product_category_test`, `product_category_api_test`, `product_category_ui_e2e_test` |
 | SC-196-01…02, SC-196-API-01 | RF-085 | ✅ | historial recepciones SKU | ✅ SC-196-UI-01 | `list_product_receipt_history_test`, `product_receipt_history_api_test`, `product_receipt_history_ui_e2e_test` |
+| SC-197-01, SC-197-API-01 | RF-022 | ✅ | umbral en alta | ✅ SC-197-UI-01 | `create_product_test`, `product_service_test`, `product_create_ui_e2e_test` |
 | SC-188-01 | RF-070 | ✅ | auditoría CONFIG | — | `get_audit_trail_config_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

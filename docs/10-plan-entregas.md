@@ -240,6 +240,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 194 | SLICE-194 | Core/POS | Marca en SKU y búsqueda | RF-100 | SC-194-* ✅ |
 | 195 | SLICE-195 | Core/POS | Categorías tienda + filtro Vender | RF-100 | SC-195-* ✅ |
 | 196 | SLICE-196 | Core/POS | Ficha producto: últimas recepciones | RF-085 | SC-196-* ✅ |
+| 197 | SLICE-197 | Core/POS | Umbral stock bajo en alta | RF-022 | SC-197-* ✅ |
 
 Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183 y **190 (R7)** cerrados en documentación; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191.
 

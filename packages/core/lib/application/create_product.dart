@@ -16,6 +16,7 @@ class CreateProductInput {
     this.categoryId,
     this.costClp,
     this.blockWhenOutOfStock = true,
+    this.lowStockThreshold,
   });
 
   final StoreId storeId;
@@ -27,6 +28,7 @@ class CreateProductInput {
   final String? categoryId;
   final int? costClp;
   final bool blockWhenOutOfStock;
+  final int? lowStockThreshold;
 }
 
 class CreateProduct {
@@ -74,6 +76,7 @@ class CreateProduct {
       categoryId: input.categoryId,
       costClp: input.costClp,
       blockWhenOutOfStock: input.blockWhenOutOfStock,
+      lowStockThreshold: input.lowStockThreshold,
     );
 
     await _repository.save(product);
