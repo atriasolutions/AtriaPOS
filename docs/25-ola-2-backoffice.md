@@ -76,4 +76,6 @@ Implementación: tabla `stock_alerts` o derivado en memoria al abrir turno + inv
 
 ## Cierre Ola 2
 
+Entregado en `main` (commits `feat(slice-177)` … `feat(slice-182)`). Gate documental SLICE-176. Siguiente: gate Ola 3 SLICE-183.
+
 Commit sugerido: `feat(slice-182): cierre R6 ola 2 promos export alertas`.

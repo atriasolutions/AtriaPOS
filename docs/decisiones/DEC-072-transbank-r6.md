@@ -27,3 +27,5 @@ R5 entregó flag `transbankEnabled` y stub. Ola 3 conecta terminal real sin elim
 
 - [x] docs/25-ola-3
 - [x] runbooks/transbank-piloto-sandbox.md
+- [x] docs/07 API-015 (borrador, SLICE-183)
+- [x] test/acceptance/slice_183_gate_ola3.md

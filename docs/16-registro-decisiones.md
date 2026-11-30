@@ -35,7 +35,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-026 | P1 | Android primero vs Win paralelo | ⬜ | ADR | F6 |
 | DEC-027 | P1 | Escáner: cámara / HID / ambos | ⬜ | ADR | F6 |
 | DEC-028 | P1 | Impresión ticket/boleta en MVP | ⬜ | ADR | F6 |
-| DEC-029 | P2 | `PaymentTerminalPort` diseño | ⬜ | 07 | F7 |
+| DEC-029 | P2 | `PaymentTerminalPort` diseño | ✅ | 07 API-015, [DEC-072](decisiones/DEC-072-transbank-r6.md) | SLICE-183 |
 | DEC-030 | P2 | Orden cobro vs DTE | ⬜ | ADR | F7 |
 | DEC-031 | P2 | Eventos sync Kora (complemento) | ⬜ | 14 + ADR | F7 |
 | DEC-032 | P2 | Backend sync (sí/no/cuándo) | ⏸ | 06 | F7 |

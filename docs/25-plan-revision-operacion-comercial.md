@@ -1,6 +1,6 @@
 # 25 — Revisión R6 · Operación comercial (3 olas)
 
-**Estado:** Ola 1 entregada en `main` (170–175); Gate Ola 2 (SLICE-176) cerrado en documentación; código Ola 2 desde SLICE-177  
+**Estado:** Ola 1 y Ola 2 entregadas en `main` (170–175, 177–182); Gate Ola 3 (SLICE-183) cerrado en documentación; código Ola 3 desde SLICE-184  
 **Prerrequisito:** R5 multi-rubro entregado ([`24-plan-revision-multi-rubro.md`](24-plan-revision-multi-rubro.md), SLICE-161–167); UX shell SLICE-168 en `main`.  
 **No sustituye:** revisión 3 SII/Kora ([`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md)).
 
@@ -49,7 +49,7 @@ Decisiones cerradas en gate:
 | RF-042 dominio/persistencia | ✅ SLICE-172 |
 | Cierre caja desglose por medio | ✅ SLICE-174/175 |
 | UI combinado y movimientos caja | ✅ SLICE-171/173 |
-| RF-033, RF-062, RF-022 (alertas) | ⬜ Ola 2 (177–182) |
+| RF-033, RF-062, RF-022 (alertas) | ✅ Ola 2 (177–182) |
 
 ## Orden de slices (resumen)
 

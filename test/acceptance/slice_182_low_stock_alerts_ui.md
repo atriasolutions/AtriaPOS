@@ -13,3 +13,7 @@
 
 - Barra Vender: `sale_low_stock_alerts_button` + `listLowStockAlerts`.
 - Tras cobrar: `CheckoutResponse.lowStockAlertsAfterSale` en diálogo.
+
+## Handoff SLICE-183
+
+Cerrado: gate Ola 3 en `slice_183_gate_ola3.md`.

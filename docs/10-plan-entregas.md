@@ -226,14 +226,14 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 180 | SLICE-180 | POS | UI export contador | RF-062 | SC-180-UI-* ✅ |
 | 181 | SLICE-181 | Core | Alertas stock bajo | RF-022 | SC-181-* ✅ |
 | 182 | SLICE-182 | POS | UI alertas stock | RF-022 | SC-182-UI-* ✅ |
-| 183 | SLICE-183 | Docs/Ops | Gate Transbank + runbook | — | SC-183-DOC-* |
+| 183 | SLICE-183 | Docs/Ops | Gate Transbank + runbook | — | SC-183-DOC-* ✅ |
 | 184 | SLICE-184 | Core | Puerto terminal pago | RF-099 | SC-184-* |
 | 185 | SLICE-185 | Adapters | Driver Transbank sandbox | RF-099 | SC-185-* |
 | 186 | SLICE-186 | POS | UI cobro con terminal | RF-099 | SC-186-UI-* |
 | 187 | SLICE-187 | Core/Docs | Presets rubro fase 2 | RF-099 | SC-187-* |
 | 188 | SLICE-188 | POS | UI aplicar preset dueño | RF-099 | SC-188-UI-* |
 
-Detalle: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gate R6** (169) y **Gate Ola 2** (176) cerrados en documentación; Ola 1 en código; Ola 2 desde 177.
+Detalle: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176 y 183 cerrados en documentación; Olas 1–2 en código; **Ola 3** desde 184.
 
 ## Orden TDD sugerido (semana orientativa)
 

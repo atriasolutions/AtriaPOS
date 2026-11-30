@@ -1288,6 +1288,49 @@ Tras **checkout** exitoso, `CheckoutResponse.lowStockAlertsAfterSale` incluye al
 
 ---
 
+## API-015 — Terminal de pago (RF-099, SLICE-184+) [borrador Gate 183]
+
+Contrato **in-process** (DEC-005). Feature efectiva: `transbankIntegration` del perfil tienda (DEC-067). Si OFF, no se invoca.
+
+### `PaymentTerminalGateway.charge`
+
+**Input**
+
+```json
+{
+  "storeId": "store_demo",
+  "saleDraftId": "cart_abc",
+  "amountClp": 15000,
+  "paymentMethodHint": "DEBITO"
+}
+```
+
+`paymentMethodHint` opcional (`DEBITO` | `CREDITO`).
+
+**Output aprobado**
+
+```json
+{
+  "status": "APROBADO",
+  "voucherRef": "VCH-…",
+  "authorizedAmountClp": 15000,
+  "cardBrand": "VISA"
+}
+```
+
+**Errores:** `RECHAZADO`, `TIMEOUT`, `PROHIBIDO` (sin permiso o flag), `VALIDACION` (monto ≤ 0).
+
+**Reglas (DEC-072):**
+
+- Idempotencia: misma pareja `storeId` + `saleDraftId` no duplica cargo en reintento.
+- Tras `APROBADO`, `SaleService` confirma checkout con pago tarjeta por `authorizedAmountClp`.
+- `voucherRef` en auditoría categoría **PAGOS** (conciliación v1 manual).
+- No sustituye medios manuales `cardPaymentCheckout`.
+
+**Tests planificados:** SC-184-01…02 (`payment_terminal_gateway_test`), SC-185-01 adapter sandbox mockeado.
+
+---
+
 ### Companion LAN (RF-098, SLICE-96+)
 
 Servidor embebido en `pos_app`; **HTTPS** en producción (DEC-059, SLICE-109), puerto **8765**; prefijo API `/v0/`.
@@ -1411,3 +1454,4 @@ Mismo mensaje WS `scan` para los tres modos; la pantalla o sesión activa define
 | RF-083 | API-011 |
 | RF-062 | API-013 |
 | RF-022 | API-014 |
+| RF-099 (terminal) | API-015 (borrador) |
