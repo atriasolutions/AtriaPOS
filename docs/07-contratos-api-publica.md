@@ -893,6 +893,23 @@ Solo **DUENO** (`gestionarConfigTienda`). Body parcial con flags v1. Persiste me
 
 **Tests:** `SC-099-02`
 
+### Presets rubro fase 2 (RF-099, SLICE-187)
+
+Catálogo fijo (`GET` in-process `StoreService.listStoreOperationalPresets`):
+
+| `presetId` | Bundle (merge PATCH) |
+|------------|----------------------|
+| `retail_alimentos` | guía/lote, caducidad, cierre inventario, DTE |
+| `farmacia` | caducidad, cierre inventario, DTE |
+| `servicios` | factura; sin cierre inventario |
+| `mayorista` | factura, guía/lote, código vendedor |
+
+### `POST` apply preset (in-process)
+
+`StoreService.applyStoreOperationalPreset(storeId, { "presetId": "retail_alimentos" })` — solo **DUENO**; no cambia `templateId`; evento config `Preset … aplicado`.
+
+**Tests:** SC-187-01…04 (`apply_store_operational_preset_test`, `store_operational_preset_api_test`).
+
 ---
 
 ## API-006 — Autenticación (MVP local)

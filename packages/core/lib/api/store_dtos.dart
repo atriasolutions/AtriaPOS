@@ -117,3 +117,27 @@ class PatchStoreOperationalConfigRequest {
   final bool? inventoryCloseEnabled;
   final bool? dteEnabled;
 }
+
+class StoreOperationalPresetItemResponse {
+  const StoreOperationalPresetItemResponse({
+    required this.presetId,
+    required this.displayName,
+    required this.description,
+  });
+
+  final String presetId;
+  final String displayName;
+  final String description;
+}
+
+class ListStoreOperationalPresetsResponse {
+  const ListStoreOperationalPresetsResponse({required this.items});
+
+  final List<StoreOperationalPresetItemResponse> items;
+}
+
+class ApplyStoreOperationalPresetRequest {
+  const ApplyStoreOperationalPresetRequest({required this.presetId});
+
+  final String presetId;
+}

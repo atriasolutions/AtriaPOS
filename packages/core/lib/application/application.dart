@@ -31,6 +31,8 @@ export 'get_active_store.dart';
 export 'get_pos_template.dart';
 export 'get_store_operational_config.dart';
 export 'update_store_operational_config.dart';
+export 'list_store_operational_presets.dart';
+export 'apply_store_operational_preset.dart';
 export 'in_memory_store_repository.dart';
 export 'in_memory_store_config_event_repository.dart';
 export 'ports/store_repository.dart';

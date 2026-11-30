@@ -10,10 +10,12 @@ class UpdateStoreOperationalConfigInput {
   const UpdateStoreOperationalConfigInput({
     required this.storeId,
     required this.patch,
+    this.eventSummary,
   });
 
   final StoreId storeId;
   final StoreOperationalOverrides patch;
+  final String? eventSummary;
 }
 
 class UpdateStoreOperationalConfig {
@@ -63,7 +65,7 @@ class UpdateStoreOperationalConfig {
       storeId: input.storeId,
       actorUserId: session.userId,
       occurredAt: DateTime.now().toUtc(),
-      summary: 'Configuración operativa actualizada',
+      summary: input.eventSummary ?? 'Configuración operativa actualizada',
     );
     await _configEvents.append(event);
 

@@ -18,6 +18,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 - SLICE-184: `PaymentTerminalGateway`, fake, `ChargePaymentTerminal`, `PaymentTerminalService`; fallos `PAGO_RECHAZADO`/`TIMEOUT`; SC-184-*.
 - SLICE-185: Adapter `TransbankSandboxPaymentTerminalGateway`, transporte HTTP/fake y factory `TRANSBANK_GATEWAY`; SC-185-*.
 - SLICE-186: UI cobro terminal en Vender, `PaymentTerminalService` en composición; voucher en diálogo; SC-186-UI-*.
+- SLICE-187: Presets rubro `StoreOperationalPresetRegistry`, `ApplyStoreOperationalPreset`, API list/apply; SC-187-*.
 - SLICE-171: Modo **Combinado** en checkout (efectivo + una tarjeta o vuelto); e2e SC-171-UI-01…06; `CheckoutResponse` con `payments` y `changeClp` para diálogo post-venta.
 - SLICE-172: Movimientos de caja en turno (API-012, Drift v27); ingreso/retiro con validación de efectivo esperado; `CloseShift` considera movimientos (sin totales por medio — 174).
 - SLICE-173: Pantalla y menú Opciones para ingresos/retiros de caja; e2e SC-173-UI-01…04.

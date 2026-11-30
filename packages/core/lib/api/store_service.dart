@@ -47,6 +47,15 @@ class StoreService {
           dteQueue,
           configEvents,
         ),
+        _listOperationalPresets = ListStoreOperationalPresets(),
+        _applyOperationalPreset = ApplyStoreOperationalPreset(
+          UpdateStoreOperationalConfig(
+            stores,
+            sessions,
+            dteQueue,
+            configEvents,
+          ),
+        ),
         _stores = stores;
 
   final BootstrapStore _bootstrap;
@@ -54,6 +63,8 @@ class StoreService {
   final GetPosTemplate _getPosTemplate;
   final GetStoreOperationalConfig _getOperationalConfig;
   final UpdateStoreOperationalConfig _updateOperationalConfig;
+  final ListStoreOperationalPresets _listOperationalPresets;
+  final ApplyStoreOperationalPreset _applyOperationalPreset;
   final StoreRepository _stores;
 
   Future<ApiResult<BootstrapStoreResponse>> bootstrap(
@@ -157,6 +168,62 @@ class StoreService {
       return ApiFailure(
         ApiErrorBody(code: e.code, message: e.message, details: e.details),
         statusCode: 404,
+      );
+    }
+  }
+
+  Future<ApiResult<ListStoreOperationalPresetsResponse>>
+      listStoreOperationalPresets() async {
+    final items = _listOperationalPresets()
+        .map(
+          (p) => StoreOperationalPresetItemResponse(
+            presetId: p.id.apiValue,
+            displayName: p.displayName,
+            description: p.description,
+          ),
+        )
+        .toList();
+    return ApiSuccess(
+      ListStoreOperationalPresetsResponse(items: items),
+      statusCode: 200,
+    );
+  }
+
+  Future<ApiResult<StoreOperationalConfigResponse>> applyStoreOperationalPreset(
+    StoreId storeId,
+    ApplyStoreOperationalPresetRequest request,
+  ) async {
+    try {
+      final presetId = StoreOperationalPresetId.parse(request.presetId);
+      final result = await _applyOperationalPreset(
+        ApplyStoreOperationalPresetInput(
+          storeId: storeId,
+          presetId: presetId,
+        ),
+      );
+      return ApiSuccess(
+        _mapOperationalConfig(result),
+        statusCode: 200,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
       );
     }
   }

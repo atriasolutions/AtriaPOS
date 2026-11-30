@@ -53,13 +53,15 @@ Pantalla dueño (fase 1): solo los overrides RF-099. Las filas siguientes orient
 
 Atajos de overrides; no sustituyen `posTemplateId` en fase 1 (solo flags sueltos).
 
-| Preset | Orientación | Overrides típicos |
-|--------|-------------|-------------------|
-| Barrio mínimo | Referencia test | `barrioMinTest` en registry |
-| Retail alimentos | Supermercado / botillería | Guía/lote, caducidad, cierre inventario, DTE ON |
-| Farmacia / regulado | Trazabilidad estricta | Caducidad, auditoría, DTE ON |
-| Servicios | Sin recepción masiva | Factura/cobro ON; inventario liviano OFF donde aplique |
-| Mayorista | B2B | Factura, guía/lote; vendedor en cobro según operación |
+| Preset | Orientación | Overrides típicos (SLICE-187) |
+|--------|-------------|-----------------------------|
+| Barrio mínimo | Referencia test | `barrioMinTest` en registry (no preset override) |
+| `retail_alimentos` | Supermercado / botillería | guía/lote, caducidad, cierre inventario, DTE |
+| `farmacia` | Trazabilidad estricta | caducidad, cierre inventario, DTE |
+| `servicios` | Sin recepción masiva | factura ON; `inventoryCloseEnabled: false` |
+| `mayorista` | B2B | factura, guía/lote, `sellerCodeRequired` |
+
+API in-process: `StoreService.listStoreOperationalPresets`, `applyStoreOperationalPreset`. Tests `store_operational_preset_*`.
 
 ## Siguiente revisión
 
