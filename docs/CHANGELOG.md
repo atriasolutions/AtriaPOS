@@ -16,6 +16,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 - SLICE-182: Badge y lista stock bajo en Vender; chip en búsqueda; aviso post-checkout; SC-182-UI-*.
 - SLICE-183: Gate Ola 3 — DEC-072/API-015, runbook Transbank, cierre Ola 2 en maestro R6; SC-183-DOC-*.
 - SLICE-184: `PaymentTerminalGateway`, fake, `ChargePaymentTerminal`, `PaymentTerminalService`; fallos `PAGO_RECHAZADO`/`TIMEOUT`; SC-184-*.
+- SLICE-185: Adapter `TransbankSandboxPaymentTerminalGateway`, transporte HTTP/fake y factory `TRANSBANK_GATEWAY`; SC-185-*.
 - SLICE-171: Modo **Combinado** en checkout (efectivo + una tarjeta o vuelto); e2e SC-171-UI-01…06; `CheckoutResponse` con `payments` y `changeClp` para diálogo post-venta.
 - SLICE-172: Movimientos de caja en turno (API-012, Drift v27); ingreso/retiro con validación de efectivo esperado; `CloseShift` considera movimientos (sin totales por medio — 174).
 - SLICE-173: Pantalla y menú Opciones para ingresos/retiros de caja; e2e SC-173-UI-01…04.

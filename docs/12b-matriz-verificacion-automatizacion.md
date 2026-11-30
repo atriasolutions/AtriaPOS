@@ -258,5 +258,6 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-184-01…02 | RF-099 | ✅ | API-015 | — | `payment_terminal_gateway_test` |
 | SC-184-03 | RF-099 | ✅ | API-015 | — | `charge_payment_terminal_test` |
 | SC-184-API-01…02 | RF-099 | ✅ | API-015 | — | `payment_terminal_api_test` |
+| SC-185-01…04 | RF-099 | ✅ | API-015 agente HTTP | — | `transbank_sandbox_payment_terminal_gateway_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

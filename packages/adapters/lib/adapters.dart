@@ -37,6 +37,11 @@ export 'companion_lan_live_registry.dart';
 export 'companion_lan_server.dart';
 export 'companion_lan_tls.dart';
 export 'companion_lan_cert_store.dart';
+export 'fake_transbank_terminal_transport.dart';
+export 'http_transbank_terminal_transport.dart';
+export 'payment_terminal_gateway_factory.dart';
+export 'transbank_sandbox_payment_terminal_gateway.dart';
+export 'transbank_terminal_transport.dart';
 export 'src/database.dart';
 
 /// Placeholder SLICE-0: valida enlace con [core].

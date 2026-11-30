@@ -1345,9 +1345,23 @@ Implementación: `ChargePaymentTerminal` → `PaymentTerminalGateway`.
 - `voucherRef` en auditoría categoría **PAGOS** (conciliación v1 manual).
 - No sustituye medios manuales `cardPaymentCheckout`.
 
-**Tests:** SC-184-01…03 (`payment_terminal_gateway_test`, `charge_payment_terminal_test`), SC-184-API-01/02 (`payment_terminal_api_test`). SLICE-185: adapter sandbox mockeado (`SC-185-01`).
+**Tests:** SC-184-01…03 (`payment_terminal_gateway_test`, `charge_payment_terminal_test`), SC-184-API-01/02 (`payment_terminal_api_test`).
 
 **Fuera de alcance SLICE-184:** confirmar checkout tras `APROBADO` (SLICE-186+); integración UI terminal.
+
+### Agente sandbox Transbank (SLICE-185, adapters)
+
+Contrato HTTP hacia driver/agente local documentado en [`runbooks/transbank-piloto-sandbox.md`](../runbooks/transbank-piloto-sandbox.md). Variables: `TRANSBANK_GATEWAY` (`fake` | `sandbox`, default `fake`), `TRANSBANK_SANDBOX_URL` (default `http://127.0.0.1:8091`).
+
+#### `POST /v1/charges`
+
+Mismo JSON que input de `PaymentTerminalGateway.charge` (incluye `storeId`).
+
+**Response 200** (mismo shape que output aprobado del gateway). `status` también puede ser `RECHAZADO` o `TIMEOUT` con `message`.
+
+Implementación: `TransbankSandboxPaymentTerminalGateway` + `HttpTransbankTerminalTransport`; factory `createPaymentTerminalGateway()`.
+
+**Tests:** SC-185-01…04 (`transbank_sandbox_payment_terminal_gateway_test`).
 
 ---
 

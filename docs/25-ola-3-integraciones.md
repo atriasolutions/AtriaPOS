@@ -64,7 +64,7 @@ Implementación: `PATCH` atajo que aplica bundle conocido sin nuevo `posTemplate
 |----|----------------|
 | SC-184-01 | Gateway fake aprueba cargo y devuelve voucher |
 | SC-184-02 | Cargo rechazado → no confirma venta |
-| SC-185-01 | Adapter sandbox mockeado en CI |
+| SC-185-01 | Adapter sandbox mockeado en CI (`transbank_sandbox_payment_terminal_gateway_test`) |
 | SC-186-UI-01 | Flag OFF oculta botón terminal |
 | SC-188-UI-01 | Dueño aplica preset y auditoría CONFIG |
 

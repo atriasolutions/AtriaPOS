@@ -1,6 +1,6 @@
 # Piloto Transbank — sandbox R6 Ola 3
 
-**Estado:** ✅ Gate SLICE-183 cerrado 2026-11-30 (piloto pendiente hasta SLICE-185/186)  
+**Estado:** Driver HTTP SLICE-185 en `packages/adapters`; piloto hardware pendiente SLICE-186  
 **Relacionado:** DEC-072, SLICE-185/186
 
 ## Objetivo
@@ -12,6 +12,16 @@ Validar flujo POS → terminal sandbox → confirmación venta con voucher en au
 - Ola 1 cerrada (medios manuales estables).
 - Perfil tienda con `transbankEnabled: true` (dueno).
 - Credenciales sandbox en variables locales (**no** en repo ni chat).
+- Agente/driver escuchando en URL sandbox (default `http://127.0.0.1:8091`).
+- App compilada con `--dart-define=TRANSBANK_GATEWAY=sandbox` y opcional `TRANSBANK_SANDBOX_URL=…`.
+
+## Agente HTTP (contrato v1)
+
+| Método | Ruta | Notas |
+|--------|------|--------|
+| POST | `/v1/charges` | Body JSON alineado a API-015 (`storeId`, `saleDraftId`, `amountClp`, `paymentMethodHint` opcional) |
+
+Respuesta: `status` `APROBADO` \| `RECHAZADO` \| `TIMEOUT`, más `voucherRef` / `message` según doc 07.
 
 ## Checklist piloto
 
