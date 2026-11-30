@@ -58,3 +58,34 @@ class ListStoreProductsResponse {
 
   final List<ProductResponse> items;
 }
+
+/// RF-022 / API-014 — alerta operativa stock bajo (sin ranking).
+class LowStockAlertItemResponse {
+  const LowStockAlertItemResponse({
+    required this.productId,
+    required this.name,
+    required this.stock,
+    required this.lowStockThreshold,
+    required this.salePriceClp,
+  });
+
+  final String productId;
+  final String name;
+  final int stock;
+  final int lowStockThreshold;
+  final int salePriceClp;
+}
+
+class LowStockAlertsResponse {
+  const LowStockAlertsResponse({
+    required this.asOf,
+    required this.defaultLowStockThreshold,
+    required this.alertCount,
+    required this.items,
+  });
+
+  final String asOf;
+  final int defaultLowStockThreshold;
+  final int alertCount;
+  final List<LowStockAlertItemResponse> items;
+}

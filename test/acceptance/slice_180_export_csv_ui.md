@@ -14,4 +14,4 @@
 
 ## Handoff SLICE-181
 
-Alertas stock mínimo en core.
+Cerrado: API-014 en `slice_181_low_stock_alerts.md`.

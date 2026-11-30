@@ -224,7 +224,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 178 | SLICE-178 | POS | UI promociones | RF-033 | SC-178-UI-* ✅ |
 | 179 | SLICE-179 | Core | Export CSV ventas | RF-062 | SC-179-* ✅ |
 | 180 | SLICE-180 | POS | UI export contador | RF-062 | SC-180-UI-* ✅ |
-| 181 | SLICE-181 | Core | Alertas stock bajo | RF-022 | SC-181-* |
+| 181 | SLICE-181 | Core | Alertas stock bajo | RF-022 | SC-181-* ✅ |
 | 182 | SLICE-182 | POS | UI alertas stock | RF-022 | SC-182-UI-* |
 | 183 | SLICE-183 | Docs/Ops | Gate Transbank + runbook | — | SC-183-DOC-* |
 | 184 | SLICE-184 | Core | Puerto terminal pago | RF-099 | SC-184-* |

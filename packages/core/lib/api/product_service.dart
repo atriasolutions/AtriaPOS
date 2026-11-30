@@ -20,13 +20,15 @@ class ProductService {
         _sessions = sessions,
         _create = CreateProduct(repository, sessions),
         _search = SearchProducts(repository),
-        _list = ListStoreProducts(repository, sessions);
+        _list = ListStoreProducts(repository, sessions),
+        _listLowStockAlerts = ListLowStockAlerts(repository, sessions);
 
   final ProductRepository _repository;
   final SessionProvider _sessions;
   final CreateProduct _create;
   final SearchProducts _search;
   final ListStoreProducts _list;
+  final ListLowStockAlerts _listLowStockAlerts;
 
   Future<ApiResult<ProductResponse>> createProduct(
     StoreId storeId,
@@ -80,6 +82,48 @@ class ProductService {
     final products = await _search(storeId, query);
     final items = products.map(_toSearchItem).toList();
     return ApiSuccess(SearchProductsResponse(items: items), statusCode: 200);
+  }
+
+  Future<ApiResult<LowStockAlertsResponse>> listLowStockAlerts(
+    StoreId storeId,
+  ) async {
+    try {
+      final snapshot = await _listLowStockAlerts(storeId);
+      return ApiSuccess(
+        LowStockAlertsResponse(
+          asOf: snapshot.asOfUtc.toIso8601String(),
+          defaultLowStockThreshold: snapshot.defaultLowStockThreshold,
+          alertCount: snapshot.alertCount,
+          items: snapshot.items
+              .map(
+                (i) => LowStockAlertItemResponse(
+                  productId: i.productId,
+                  name: i.name,
+                  stock: i.stock,
+                  lowStockThreshold: i.lowStockThreshold,
+                  salePriceClp: i.salePriceClp,
+                ),
+              )
+              .toList(),
+        ),
+        statusCode: 200,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
   }
 
   Future<ApiResult<ListStoreProductsResponse>> listStoreProducts(

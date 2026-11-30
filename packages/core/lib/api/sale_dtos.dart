@@ -1,3 +1,5 @@
+import 'product_dtos.dart';
+
 class CreateCartResponse {
   const CreateCartResponse({required this.cartId});
 
@@ -174,6 +176,7 @@ class CheckoutResponse {
     this.folio,
     this.pdfUrl,
     this.documentType,
+    this.lowStockAlertsAfterSale = const [],
   });
 
   final String saleId;
@@ -186,6 +189,7 @@ class CheckoutResponse {
   final int? folio;
   final String? pdfUrl;
   final int? documentType;
+  final List<LowStockAlertItemResponse> lowStockAlertsAfterSale;
 }
 
 class ActiveCollaboratorResponse {

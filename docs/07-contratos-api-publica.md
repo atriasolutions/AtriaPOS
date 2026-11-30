@@ -1252,6 +1252,40 @@ Columnas y encoding: RF-062. **Tests:** SC-179-01…05 (`export_sales_csv_test`)
 
 ---
 
+## API-014 — Alertas stock bajo (RF-022, SLICE-181)
+
+Listado operativo **sin ranking** (distinto de RF-087 / API stock-insights). Umbral efectivo: `lowStockThreshold` por producto o default **5** (`LowStockPolicy`).
+
+### `GET /v0/stores/{storeId}/products/low-stock-alerts`
+
+**Response 200**
+
+```json
+{
+  "asOf": "2026-11-30T18:00:00.000Z",
+  "defaultLowStockThreshold": 5,
+  "alertCount": 2,
+  "items": [
+    {
+      "productId": "p1",
+      "name": "Pan",
+      "stock": 2,
+      "lowStockThreshold": 5,
+      "salePriceClp": 500
+    }
+  ]
+```
+
+Orden: stock ascendente, luego nombre. Permiso `consultarStock` (cajero y superiores).
+
+In-process: `ProductService.listLowStockAlerts`.
+
+Tras **checkout** exitoso, `CheckoutResponse.lowStockAlertsAfterSale` incluye alertas solo de los productos de la venta que quedaron bajo umbral (mismo shape que ítem anterior).
+
+**Tests:** SC-181-01…05 (`list_low_stock_alerts_test`), SC-181-API-01/02 (`low_stock_alerts_api_test`), SC-181-05 (`sale_service_test`).
+
+---
+
 ### Companion LAN (RF-098, SLICE-96+)
 
 Servidor embebido en `pos_app`; **HTTPS** en producción (DEC-059, SLICE-109), puerto **8765**; prefijo API `/v0/`.
@@ -1374,3 +1408,4 @@ Mismo mensaje WS `scan` para los tres modos; la pantalla o sesión activa define
 | RF-003 | API-010 |
 | RF-083 | API-011 |
 | RF-062 | API-013 |
+| RF-022 | API-014 |

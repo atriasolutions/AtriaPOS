@@ -182,6 +182,43 @@ void main() {
     expect(stock, 8);
   });
 
+  test('SC-181-05 checkout incluye alertas RF-022 si queda bajo umbral', () async {
+    await openTurn();
+    await productService.createProduct(
+      storeId,
+      const CreateProductRequest(
+        name: 'Margarina',
+        salePriceClp: 900,
+        initialStock: 6,
+      ),
+    );
+    final create = await saleService.createCart(storeId);
+    final cartId = (create as ApiSuccess<CreateCartResponse>).data.cartId;
+    final search = await productService.searchProducts(storeId, 'Margarina');
+    final productId =
+        (search as ApiSuccess<SearchProductsResponse>).data.items.first.id;
+    await saleService.addLine(
+      storeId,
+      cartId,
+      AddCartLineRequest(productId: productId, quantity: 2),
+    );
+    final result = await saleService.checkout(
+      storeId,
+      cartId,
+      const CheckoutRequest(
+        sellerCode: 'V01',
+        payments: [CheckoutPaymentDto(method: 'EFECTIVO', amountClp: 1800)],
+        changeClp: 0,
+      ),
+    );
+    expect(result, isA<ApiSuccess<CheckoutResponse>>());
+    final alerts =
+        (result as ApiSuccess<CheckoutResponse>).data.lowStockAlertsAfterSale;
+    expect(alerts, hasLength(1));
+    expect(alerts.single.productId, productId);
+    expect(alerts.single.stock, 4);
+  });
+
   test('SC-178-API-01 applyPromotion descuento en carrito', () async {
     final cartId = await setupPanCart();
     final cartView =

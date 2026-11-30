@@ -2,6 +2,7 @@ import '../application/application.dart';
 import '../domain/domain.dart';
 import 'api_error.dart';
 import 'api_result.dart';
+import 'product_dtos.dart';
 import 'sale_dtos.dart';
 
 class SaleService {
@@ -78,6 +79,7 @@ class SaleService {
         _removeLine = RemoveCartLine(carts, sessions),
         _getCart = GetCart(carts, sessions),
         _applyPromotions = ApplyPromotions(carts, sessions),
+        _listLowStockAlerts = ListLowStockAlerts(products, sessions),
         invoiceCustomers = invoiceCustomerRepository,
         _checkout = ConfirmCheckout(
           carts,
@@ -138,6 +140,7 @@ class SaleService {
   final RemoveCartLine _removeLine;
   final GetCart _getCart;
   final ApplyPromotions _applyPromotions;
+  final ListLowStockAlerts _listLowStockAlerts;
   final ConfirmCheckout _checkout;
   final VoidSale _voidSale;
   final ListShiftSales _listShiftSales;
@@ -446,6 +449,11 @@ class SaleService {
                 ),
               )
               .toList();
+      final lineProductIds =
+          stored?.lines.map((l) => l.productId).toList() ?? const <String>[];
+      final lowStockTriggered = lineProductIds.isEmpty
+          ? const <LowStockAlertItem>[]
+          : await _listLowStockAlerts.forProductIds(storeId, lineProductIds);
       return ApiSuccess(
         CheckoutResponse(
           saleId: result.saleId,
@@ -458,6 +466,17 @@ class SaleService {
           folio: result.folio,
           pdfUrl: result.pdfUrl,
           documentType: result.dteDocumentType,
+          lowStockAlertsAfterSale: lowStockTriggered
+              .map(
+                (i) => LowStockAlertItemResponse(
+                  productId: i.productId,
+                  name: i.name,
+                  stock: i.stock,
+                  lowStockThreshold: i.lowStockThreshold,
+                  salePriceClp: i.salePriceClp,
+                ),
+              )
+              .toList(),
         ),
         statusCode: 201,
       );
