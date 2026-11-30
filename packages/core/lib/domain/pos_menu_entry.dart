@@ -14,6 +14,10 @@ enum PosMenuEntry {
     feature: PosFeature.closeShift,
     permission: Permission.cerrarCaja,
   ),
+  shiftCashMovement(
+    feature: PosFeature.closeShift,
+    permission: Permission.cerrarCaja,
+  ),
   dteQueue(
     feature: PosFeature.dteQueue,
     permission: Permission.consultarCertificado,

@@ -5,6 +5,7 @@ import '../di/pos_composition.dart';
 import '../screens/audit_trail_screen.dart';
 import '../screens/certificate_status_screen.dart';
 import '../screens/close_shift_screen.dart';
+import '../screens/shift_cash_movement_screen.dart';
 import '../screens/daily_sales_screen.dart';
 import '../screens/dte_queue_screen.dart';
 import '../screens/inventory_close_screen.dart';
@@ -32,6 +33,7 @@ PosMenuCategory categoryFor(PosMenuEntry entry) {
     PosMenuEntry.shiftSales ||
     PosMenuEntry.productExchange ||
     PosMenuEntry.closeShift ||
+    PosMenuEntry.shiftCashMovement ||
     PosMenuEntry.dailySales =>
       PosMenuCategory.ventas,
     PosMenuEntry.dteQueue ||
@@ -106,6 +108,7 @@ IconData menuIconFor(PosMenuEntry entry) {
     PosMenuEntry.shiftSales => Icons.receipt_long_outlined,
     PosMenuEntry.productExchange => Icons.swap_horiz,
     PosMenuEntry.closeShift => Icons.point_of_sale,
+    PosMenuEntry.shiftCashMovement => Icons.sync_alt,
     PosMenuEntry.dteQueue => Icons.cloud_queue,
     PosMenuEntry.fiscalCertificate => Icons.verified_user_outlined,
     PosMenuEntry.dailySales => Icons.calendar_today,
@@ -125,6 +128,7 @@ const posMenuDisplayOrder = <PosMenuEntry>[
   PosMenuEntry.shiftSales,
   PosMenuEntry.productExchange,
   PosMenuEntry.closeShift,
+  PosMenuEntry.shiftCashMovement,
   PosMenuEntry.dteQueue,
   PosMenuEntry.fiscalCertificate,
   PosMenuEntry.dailySales,
@@ -154,6 +158,7 @@ String popupValueFor(PosMenuEntry entry) {
     PosMenuEntry.shiftSales => 'sales',
     PosMenuEntry.productExchange => 'product_exchange',
     PosMenuEntry.closeShift => 'close',
+    PosMenuEntry.shiftCashMovement => 'shift_cash',
     PosMenuEntry.dteQueue => 'dte',
     PosMenuEntry.fiscalCertificate => 'certificate',
     PosMenuEntry.dailySales => 'daily',
@@ -173,6 +178,7 @@ String menuLabelFor(PosMenuEntry entry) {
     PosMenuEntry.shiftSales => 'Ventas del turno',
     PosMenuEntry.productExchange => 'Cambio mostrador',
     PosMenuEntry.closeShift => 'Cerrar caja',
+    PosMenuEntry.shiftCashMovement => 'Movimientos de caja',
     PosMenuEntry.dteQueue => 'Cola DTE',
     PosMenuEntry.fiscalCertificate => 'Certificado SII',
     PosMenuEntry.dailySales => 'Ventas del día',
@@ -193,6 +199,7 @@ Key menuItemKeyFor(PosMenuEntry entry) {
     PosMenuEntry.productExchange =>
       const Key('operation_menu_product_exchange'),
     PosMenuEntry.closeShift => const Key('operation_menu_close'),
+    PosMenuEntry.shiftCashMovement => const Key('operation_menu_shift_cash'),
     PosMenuEntry.dteQueue => const Key('operation_menu_dte'),
     PosMenuEntry.fiscalCertificate => const Key('operation_menu_certificate'),
     PosMenuEntry.dailySales => const Key('operation_menu_daily_report'),
@@ -217,6 +224,8 @@ Future<void> navigateForMenuEntry(
     PosMenuEntry.productExchange =>
       ProductExchangeScreen(composition: composition),
     PosMenuEntry.closeShift => CloseShiftScreen(composition: composition),
+    PosMenuEntry.shiftCashMovement =>
+      ShiftCashMovementScreen(composition: composition),
     PosMenuEntry.dteQueue => DteQueueScreen(composition: composition),
     PosMenuEntry.fiscalCertificate =>
       CertificateStatusScreen(composition: composition),

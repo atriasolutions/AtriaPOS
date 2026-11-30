@@ -126,7 +126,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('operation_menu_button')), findsNothing);
+    expect(find.byKey(const Key('operation_menu_button')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('operation_menu_button')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('operation_menu_close')), findsNothing);
+    expect(find.byKey(const Key('operation_menu_shift_cash')), findsNothing);
   });
 }

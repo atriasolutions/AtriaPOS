@@ -77,13 +77,19 @@ class _CloseShiftScreenState extends State<CloseShiftScreen> {
           builder: (ctx) => AlertDialog(
             key: const Key('close_shift_report_dialog'),
             title: const Text('Cierre de caja'),
-            content: Text(
-              'Apertura: ${formatChileDateTime(DateTime.parse(report.openedAt))}\n'
-              'Cierre: ${formatChileDateTime(DateTime.parse(report.closedAt))}\n'
-              'Efectivo esperado: \$${report.expectedCashClp}\n'
-              'Efectivo contado: \$${report.countedCashClp}\n'
-              'Diferencia: \$${report.differenceClp}\n'
-              'Total ventas: \$${report.salesTotalClp}',
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Apertura: ${formatChileDateTime(DateTime.parse(report.openedAt))}\n'
+                  'Cierre: ${formatChileDateTime(DateTime.parse(report.closedAt))}\n'
+                  'Efectivo esperado: \$${report.expectedCashClp}\n'
+                  'Efectivo contado: \$${report.countedCashClp}\n'
+                  'Diferencia: \$${report.differenceClp}\n'
+                  'Total ventas: \$${report.salesTotalClp}',
+                ),
+              ],
             ),
             actions: [
               TextButton(
