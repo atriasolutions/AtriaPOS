@@ -13,4 +13,4 @@
 
 ## Handoff SLICE-180
 
-Pantalla export en app: elegir rango, guardar archivo (Windows).
+Cerrado: pantalla export en app (`slice_180_export_csv_ui.md`).

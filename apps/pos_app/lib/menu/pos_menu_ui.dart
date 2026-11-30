@@ -7,6 +7,7 @@ import '../screens/certificate_status_screen.dart';
 import '../screens/close_shift_screen.dart';
 import '../screens/shift_cash_movement_screen.dart';
 import '../screens/daily_sales_screen.dart';
+import '../screens/sales_export_screen.dart';
 import '../screens/dte_queue_screen.dart';
 import '../screens/inventory_close_screen.dart';
 import '../screens/product_create_screen.dart';
@@ -34,7 +35,8 @@ PosMenuCategory categoryFor(PosMenuEntry entry) {
     PosMenuEntry.productExchange ||
     PosMenuEntry.closeShift ||
     PosMenuEntry.shiftCashMovement ||
-    PosMenuEntry.dailySales =>
+    PosMenuEntry.dailySales ||
+    PosMenuEntry.salesExport =>
       PosMenuCategory.ventas,
     PosMenuEntry.dteQueue ||
     PosMenuEntry.fiscalCertificate ||
@@ -112,6 +114,7 @@ IconData menuIconFor(PosMenuEntry entry) {
     PosMenuEntry.dteQueue => Icons.cloud_queue,
     PosMenuEntry.fiscalCertificate => Icons.verified_user_outlined,
     PosMenuEntry.dailySales => Icons.calendar_today,
+    PosMenuEntry.salesExport => Icons.file_download_outlined,
     PosMenuEntry.auditTrail => Icons.fact_check_outlined,
     PosMenuEntry.stockAdjust => Icons.tune,
     PosMenuEntry.stockReceipt => Icons.move_to_inbox_outlined,
@@ -132,6 +135,7 @@ const posMenuDisplayOrder = <PosMenuEntry>[
   PosMenuEntry.dteQueue,
   PosMenuEntry.fiscalCertificate,
   PosMenuEntry.dailySales,
+  PosMenuEntry.salesExport,
   PosMenuEntry.auditTrail,
   PosMenuEntry.stockAdjust,
   PosMenuEntry.stockReceipt,
@@ -162,6 +166,7 @@ String popupValueFor(PosMenuEntry entry) {
     PosMenuEntry.dteQueue => 'dte',
     PosMenuEntry.fiscalCertificate => 'certificate',
     PosMenuEntry.dailySales => 'daily',
+    PosMenuEntry.salesExport => 'sales_export',
     PosMenuEntry.auditTrail => 'audit',
     PosMenuEntry.stockAdjust => 'stock',
     PosMenuEntry.stockReceipt => 'stock_receipt',
@@ -182,6 +187,7 @@ String menuLabelFor(PosMenuEntry entry) {
     PosMenuEntry.dteQueue => 'Cola DTE',
     PosMenuEntry.fiscalCertificate => 'Certificado SII',
     PosMenuEntry.dailySales => 'Ventas del día',
+    PosMenuEntry.salesExport => 'Exportar ventas CSV',
     PosMenuEntry.auditTrail => 'Auditoría del día',
     PosMenuEntry.stockAdjust => 'Ajuste de stock',
     PosMenuEntry.stockReceipt => 'Ingreso existencias',
@@ -203,6 +209,7 @@ Key menuItemKeyFor(PosMenuEntry entry) {
     PosMenuEntry.dteQueue => const Key('operation_menu_dte'),
     PosMenuEntry.fiscalCertificate => const Key('operation_menu_certificate'),
     PosMenuEntry.dailySales => const Key('operation_menu_daily_report'),
+    PosMenuEntry.salesExport => const Key('operation_menu_sales_export'),
     PosMenuEntry.auditTrail => const Key('operation_menu_audit'),
     PosMenuEntry.stockAdjust => const Key('operation_menu_stock'),
     PosMenuEntry.stockReceipt => const Key('operation_menu_stock_receipt'),
@@ -230,6 +237,7 @@ Future<void> navigateForMenuEntry(
     PosMenuEntry.fiscalCertificate =>
       CertificateStatusScreen(composition: composition),
     PosMenuEntry.dailySales => DailySalesScreen(composition: composition),
+    PosMenuEntry.salesExport => SalesExportScreen(composition: composition),
     PosMenuEntry.auditTrail => AuditTrailScreen(composition: composition),
     PosMenuEntry.stockAdjust => StockAdjustScreen(composition: composition),
     PosMenuEntry.stockReceipt => StockReceiptScreen(composition: composition),

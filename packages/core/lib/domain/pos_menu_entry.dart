@@ -30,6 +30,10 @@ enum PosMenuEntry {
     feature: PosFeature.dailySalesReport,
     permission: Permission.consultarReportes,
   ),
+  salesExport(
+    feature: PosFeature.dailySalesReport,
+    permission: Permission.consultarReportes,
+  ),
   auditTrail(
     feature: PosFeature.auditTrail,
     permission: Permission.consultarAuditoria,
