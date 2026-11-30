@@ -1220,7 +1220,7 @@ Errores: turno cerrado → `VALIDACION`; retiro dejaría efectivo esperado negat
 
 ---
 
-## API-013 — Export CSV ventas (RF-062, SLICE-179) — borrador gate 176
+## API-013 — Export CSV ventas (RF-062, SLICE-179)
 
 Solo **supervisor** o **dueño**. Rango máximo **31 días** inclusive (alineado RF-086).
 
@@ -1248,7 +1248,7 @@ Solo **supervisor** o **dueño**. Rango máximo **31 días** inclusive (alineado
 
 Errores: rango > 31 días → `VALIDACION`; sin permiso → `PROHIBIDO`; fechas invertidas → `VALIDACION`.
 
-Columnas y encoding: RF-062. Contrato completo y tests SC-179-* en SLICE-179.
+Columnas y encoding: RF-062. **Tests:** SC-179-01…05 (`export_sales_csv_test`), SC-179-API-01 (`report_service_test`). Permiso `consultarReportes`.
 
 ---
 
@@ -1373,4 +1373,4 @@ Mismo mensaje WS `scan` para los tres modos; la pantalla o sesión activa define
 | RF-070, RF-086 | API-009 |
 | RF-003 | API-010 |
 | RF-083 | API-011 |
-| RF-062 | API-013 (borrador) |
+| RF-062 | API-013 |

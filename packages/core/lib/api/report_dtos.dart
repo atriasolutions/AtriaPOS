@@ -75,6 +75,30 @@ class StockInsightsResponse {
   final List<StockInsightsTopSellerItemResponse> topSellers;
 }
 
+class SalesExportRequest {
+  const SalesExportRequest({
+    required this.fromDate,
+    required this.toDate,
+    this.includeInvoiceRut = false,
+  });
+
+  final String fromDate;
+  final String toDate;
+  final bool includeInvoiceRut;
+}
+
+class SalesExportResponse {
+  const SalesExportResponse({
+    required this.fileName,
+    required this.csvBase64,
+    required this.rowCount,
+  });
+
+  final String fileName;
+  final String csvBase64;
+  final int rowCount;
+}
+
 class DailySalesReportResponse {
   const DailySalesReportResponse({
     required this.date,

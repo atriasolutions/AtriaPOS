@@ -46,14 +46,21 @@ class ReportService {
       GetDailySalesReport(sales, sessions),
       GetAuditTrail(sales, movements, products, users, sessions),
       GetStockInsights(products, sales, sessions),
+      ExportSalesCsv(sales, sessions),
     );
   }
 
-  ReportService._(this._getDaily, this._getAudit, this._getStockInsights);
+  ReportService._(
+    this._getDaily,
+    this._getAudit,
+    this._getStockInsights,
+    this._exportSales,
+  );
 
   final GetDailySalesReport _getDaily;
   final GetAuditTrail _getAudit;
   final GetStockInsights _getStockInsights;
+  final ExportSalesCsv _exportSales;
 
   Future<ApiResult<DailySalesReportResponse>> getDailySales(
     StoreId storeId, {
@@ -198,6 +205,47 @@ class ReportService {
                 unitsSold: item.unitsSold,
               ),
           ],
+        ),
+        statusCode: 200,
+      );
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
+  Future<ApiResult<SalesExportResponse>> exportSales(
+    StoreId storeId,
+    SalesExportRequest request,
+  ) async {
+    try {
+      final fromLocal = parseCalendarDateYmd(request.fromDate.trim());
+      final toLocal = parseCalendarDateYmd(request.toDate.trim());
+      final result = await _exportSales(
+        ExportSalesCsvInput(
+          storeId: storeId,
+          fromLocal: fromLocal,
+          toLocalInclusive: toLocal,
+          includeInvoiceRut: request.includeInvoiceRut,
+        ),
+      );
+      return ApiSuccess(
+        SalesExportResponse(
+          fileName: result.fileName,
+          csvBase64: result.csvBase64,
+          rowCount: result.rowCount,
         ),
         statusCode: 200,
       );

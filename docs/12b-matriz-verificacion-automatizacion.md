@@ -247,5 +247,7 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-177-01…05 | RF-033 | ✅ | — | — | `apply_promotions_test`, `promotion_checkout_test` |
 | SC-178-API-01 | RF-033 | ✅ | API-002 | — | `sale_service_test` |
 | SC-178-UI-01…02 | RF-033 | — | — | ✅ | `promotion_ui_e2e_test` |
+| SC-179-01…05 | RF-062 | ✅ | API-013 | — | `export_sales_csv_test` |
+| SC-179-API-01 | RF-062 | ✅ | API-013 | — | `report_service_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

@@ -48,6 +48,7 @@ export 'sale_id.dart';
 export 'sale_status.dart';
 export 'sale_line.dart';
 export 'sale_totals.dart';
+export 'sales_export_csv.dart';
 export 'shift.dart';
 export 'shift_cash_math.dart';
 export 'shift_cash_movement.dart';

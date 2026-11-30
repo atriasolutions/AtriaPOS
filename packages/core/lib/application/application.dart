@@ -76,6 +76,7 @@ export 'in_memory_product_exchange_repository.dart';
 export 'ports/product_exchange_repository.dart';
 export 'list_shift_sales.dart';
 export 'get_daily_sales_report.dart';
+export 'export_sales_csv.dart';
 export 'get_audit_trail.dart';
 export 'get_stock_insights.dart';
 export 'collaborator_planilla_auth.dart';

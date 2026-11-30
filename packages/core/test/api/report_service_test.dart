@@ -135,6 +135,48 @@ void main() {
     );
   });
 
+  test('SC-179-API-01 export ventas CSV', () async {
+    final sales = InMemorySaleRepository();
+    await sales.save(
+      Sale(
+        id: 's-export',
+        storeId: storeId,
+        shiftId: 'sh1',
+        cartId: 'c1',
+        lines: [
+          SaleLine(
+            productId: 'p1',
+            productName: 'X',
+            quantity: 1,
+            unitPriceClp: 5000,
+          ),
+        ],
+        payments: [
+          Payment.create(method: PaymentMethod.debito, amountClp: 5000),
+        ],
+        totalClp: 5000,
+        changeClp: 0,
+        createdAt: DateTime.utc(2026, 3, 18, 15),
+      ),
+    );
+    final service = ReportService(
+      saleRepository: sales,
+      sessionProvider: InMemorySessionProvider.supervisor(),
+    );
+    final result = await service.exportSales(
+      storeId,
+      const SalesExportRequest(
+        fromDate: '2026-03-18',
+        toDate: '2026-03-18',
+      ),
+    );
+    expect(result, isA<ApiSuccess<SalesExportResponse>>());
+    final data = (result as ApiSuccess<SalesExportResponse>).data;
+    expect(data.rowCount, 1);
+    expect(data.fileName, 'ventas_2026-03-18_2026-03-18.csv');
+    expect(data.csvBase64, isNotEmpty);
+  });
+
   test('fecha inválida', () async {
     final service = ReportService(
       sessionProvider: InMemorySessionProvider.supervisor(),
