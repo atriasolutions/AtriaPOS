@@ -41,6 +41,7 @@ class PosComposition {
     required this.collaboratorService,
     required this.certificateStore,
     required this.reportService,
+    required this.paymentTerminalService,
     required this.trustedClock,
     required this.scannerIngress,
     required this.companionService,
@@ -73,6 +74,7 @@ class PosComposition {
   final CollaboratorService collaboratorService;
   final CertificateStore certificateStore;
   final ReportService reportService;
+  final PaymentTerminalService paymentTerminalService;
   final NtpShoaTrustedClock trustedClock;
   final ScannerIngress scannerIngress;
   final CompanionService companionService;
@@ -118,6 +120,7 @@ class PosComposition {
     CertificateStore? certificateStore,
     ScannerIngress? scannerIngress,
     NtpShoaTrustedClock? trustedClock,
+    PaymentTerminalGateway? paymentTerminalGateway,
   }) {
     final db = openPosDatabaseMemory();
     return PosComposition._fromDatabase(
@@ -126,6 +129,7 @@ class PosComposition {
       certificateStoreOverride: certificateStore,
       scannerIngressOverride: scannerIngress,
       trustedClockOverride: trustedClock,
+      paymentTerminalGatewayOverride: paymentTerminalGateway,
     );
   }
 
@@ -146,6 +150,7 @@ class PosComposition {
     CertificateStore? certificateStoreOverride,
     ScannerIngress? scannerIngressOverride,
     NtpShoaTrustedClock? trustedClockOverride,
+    PaymentTerminalGateway? paymentTerminalGatewayOverride,
     String? companionDataDir,
   }) {
     final storeRepo = DriftStoreRepository(db);
@@ -207,6 +212,13 @@ class PosComposition {
       scannerIngress = _defaultScannerIngress();
     }
     final scanSessions = InMemoryScanSessionRepository();
+    final paymentTerminalGateway = paymentTerminalGatewayOverride ??
+        createPaymentTerminalGateway();
+    final paymentTerminalService = PaymentTerminalService(
+      gateway: paymentTerminalGateway,
+      storeRepository: storeRepo,
+      sessionProvider: sessions,
+    );
 
     return PosComposition._(
       database: db,
@@ -289,6 +301,7 @@ class PosComposition {
         productRepository: products,
         sessionProvider: sessions,
       ),
+      paymentTerminalService: paymentTerminalService,
       trustedClock: trustedClock,
       scannerIngress: scannerIngress,
       companionService: companionService,

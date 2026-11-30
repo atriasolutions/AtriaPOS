@@ -1347,7 +1347,7 @@ Implementación: `ChargePaymentTerminal` → `PaymentTerminalGateway`.
 
 **Tests:** SC-184-01…03 (`payment_terminal_gateway_test`, `charge_payment_terminal_test`), SC-184-API-01/02 (`payment_terminal_api_test`).
 
-**Fuera de alcance SLICE-184:** confirmar checkout tras `APROBADO` (SLICE-186+); integración UI terminal.
+**SLICE-186 (UI):** `CheckoutPanel` — `checkout_pay_terminal`, cargo previo vía `PaymentTerminalService`, voucher en diálogo (`checkout_result_voucher`). Tests `terminal_checkout_ui_e2e_test`.
 
 ### Agente sandbox Transbank (SLICE-185, adapters)
 

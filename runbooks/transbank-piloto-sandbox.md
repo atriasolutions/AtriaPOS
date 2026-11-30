@@ -1,6 +1,6 @@
 # Piloto Transbank — sandbox R6 Ola 3
 
-**Estado:** Driver HTTP SLICE-185 en `packages/adapters`; piloto hardware pendiente SLICE-186  
+**Estado:** Driver HTTP (185) y UI cobro terminal (186) en repo; piloto hardware con agente local  
 **Relacionado:** DEC-072, SLICE-185/186
 
 ## Objetivo

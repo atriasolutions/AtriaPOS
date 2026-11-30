@@ -438,7 +438,10 @@ class _SaleScreenState extends State<SaleScreen> {
     }
   }
 
-  Future<void> _onCheckoutSuccess(CheckoutResponse response) async {
+  Future<void> _onCheckoutSuccess(
+    CheckoutResponse response, {
+    String? terminalVoucherRef,
+  }) async {
     final folioLine =
         response.folio != null ? 'Folio: ${response.folio}' : null;
     final paymentLines = response.payments
@@ -471,6 +474,11 @@ class _SaleScreenState extends State<SaleScreen> {
               key: const Key('checkout_sale_id_label'),
               'Venta (sale_id): ${response.saleId}',
             ),
+            if (terminalVoucherRef != null && terminalVoucherRef.isNotEmpty)
+              Text(
+                key: const Key('checkout_result_voucher'),
+                'Voucher terminal: $terminalVoucherRef',
+              ),
             if (response.lowStockAlertsAfterSale.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
@@ -541,6 +549,8 @@ class _SaleScreenState extends State<SaleScreen> {
         CheckoutTemplatePolicy.allowsInvoiceCheckoutTemplate(tpl);
     final allowsCardPayments =
         tpl.hasFeature(PosFeature.cardPaymentCheckout);
+    final allowsTransbankTerminal =
+        tpl.hasFeature(PosFeature.transbankIntegration);
     final showProductStock = role != null &&
         AuthPolicy.allows(role, Permission.consultarStock);
     final canApplyPromos = _canApplyPromotions(role);
@@ -805,6 +815,7 @@ class _SaleScreenState extends State<SaleScreen> {
                         requiresSellerCode: requiresSellerCode,
                         allowsInvoiceCheckout: allowsInvoiceCheckout,
                         allowsCardPayments: allowsCardPayments,
+                        allowsTransbankTerminal: allowsTransbankTerminal,
                         onSuccess: _onCheckoutSuccess,
                       ),
                     ),

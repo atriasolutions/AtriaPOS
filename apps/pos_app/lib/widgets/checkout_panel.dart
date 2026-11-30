@@ -5,6 +5,7 @@ import 'package:core/domain/domain.dart';
 import 'package:flutter/material.dart';
 
 import '../di/pos_composition.dart';
+import '../util/api_failure_handler.dart';
 
 class CheckoutPanel extends StatefulWidget {
   const CheckoutPanel({
@@ -16,6 +17,7 @@ class CheckoutPanel extends StatefulWidget {
     required this.requiresSellerCode,
     required this.allowsInvoiceCheckout,
     this.allowsCardPayments = true,
+    this.allowsTransbankTerminal = false,
     required this.onSuccess,
   });
 
@@ -26,7 +28,11 @@ class CheckoutPanel extends StatefulWidget {
   final bool requiresSellerCode;
   final bool allowsInvoiceCheckout;
   final bool allowsCardPayments;
-  final Future<void> Function(CheckoutResponse response) onSuccess;
+  final bool allowsTransbankTerminal;
+  final Future<void> Function(
+    CheckoutResponse response, {
+    String? terminalVoucherRef,
+  }) onSuccess;
 
   @override
   State<CheckoutPanel> createState() => _CheckoutPanelState();
@@ -52,6 +58,9 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
   PaymentMethod? _paymentMethod;
   bool _combinedPayment = false;
   PaymentMethod? _combinedCardMethod;
+  bool _terminalPayment = false;
+  bool _combinedUseTerminal = false;
+  PaymentMethod _terminalCardHint = PaymentMethod.debito;
   final _cashReceivedController = TextEditingController();
 
   @override
@@ -211,8 +220,10 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
       final received = _cashReceivedClp;
       if (received == null || received <= 0) return false;
       if (received >= widget.totalClp) return true;
+      if (widget.allowsTransbankTerminal && _combinedUseTerminal) return true;
       return _combinedCardMethod != null;
     }
+    if (_terminalPayment) return true;
     final method = _paymentMethod;
     if (method == null) return false;
     if (method == PaymentMethod.efectivo) {
@@ -220,6 +231,37 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
       if (received == null || received < widget.totalClp) return false;
     }
     return true;
+  }
+
+  Future<String?> _chargeTerminal({
+    required String cartId,
+    required int amountClp,
+    required PaymentMethod hint,
+  }) async {
+    final result = await widget.composition.paymentTerminalService.chargeTerminal(
+      widget.composition.requireStoreId,
+      ChargeTerminalRequest(
+        saleDraftId: cartId,
+        amountClp: amountClp,
+        paymentMethodHint: hint.apiValue,
+      ),
+    );
+    if (!mounted) return null;
+    switch (result) {
+      case ApiSuccess<PaymentTerminalChargeResponse>(data: final data):
+        return data.voucherRef;
+      case ApiFailure<PaymentTerminalChargeResponse>(error: final e):
+        if (handleApiFailure(context, widget.composition, e)) {
+          return null;
+        }
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            key: const Key('checkout_terminal_error_snackbar'),
+            content: Text(_userMessage(e)),
+          ),
+        );
+        return null;
+    }
   }
 
   Future<void> _confirm() async {
@@ -235,7 +277,8 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
     setState(() => _confirming = true);
 
     final List<CheckoutPaymentDto> paymentDtos;
-  var changeClp = 0;
+    var changeClp = 0;
+    String? terminalVoucherRef;
 
     if (_combinedPayment) {
       final received = _cashReceivedClp;
@@ -252,12 +295,26 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
         ];
         changeClp = received - widget.totalClp;
       } else {
-        final card = _combinedCardMethod;
+        final balance = widget.totalClp - received;
+        PaymentMethod? card = _combinedCardMethod;
+        if (widget.allowsTransbankTerminal && _combinedUseTerminal) {
+          terminalVoucherRef = await _chargeTerminal(
+            cartId: cartId,
+            amountClp: balance,
+            hint: _terminalCardHint,
+          );
+          if (terminalVoucherRef == null) {
+            setState(() => _confirming = false);
+            return;
+          }
+          card = _terminalCardHint;
+        } else {
+          card = _combinedCardMethod;
+        }
         if (card == null) {
           setState(() => _confirming = false);
           return;
         }
-        final balance = widget.totalClp - received;
         paymentDtos = [
           CheckoutPaymentDto(
             method: PaymentMethod.efectivo.apiValue,
@@ -269,6 +326,22 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
           ),
         ];
       }
+    } else if (_terminalPayment) {
+      terminalVoucherRef = await _chargeTerminal(
+        cartId: cartId,
+        amountClp: widget.totalClp,
+        hint: _terminalCardHint,
+      );
+      if (terminalVoucherRef == null) {
+        setState(() => _confirming = false);
+        return;
+      }
+      paymentDtos = [
+        CheckoutPaymentDto(
+          method: _terminalCardHint.apiValue,
+          amountClp: widget.totalClp,
+        ),
+      ];
     } else {
       final method = _paymentMethod;
       if (method == null) {
@@ -319,7 +392,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
     setState(() => _confirming = false);
     switch (result) {
       case ApiSuccess<CheckoutResponse>(data: final data):
-        await widget.onSuccess(data);
+        await widget.onSuccess(data, terminalVoucherRef: terminalVoucherRef);
       case ApiFailure<CheckoutResponse>(error: final e):
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -335,6 +408,8 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
       'TURNO_CERRADO' => 'No hay turno abierto. Abra turno antes de vender.',
       'STOCK_INSUFICIENTE' => e.message,
       'VALIDACION' => e.message,
+      'PAGO_RECHAZADO' => e.message,
+      'TIMEOUT' => e.message,
       _ => e.message,
     };
   }
@@ -513,6 +588,8 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
                     _combinedPayment = selection.first;
                     _paymentMethod = null;
                     _combinedCardMethod = null;
+                    _terminalPayment = false;
+                    _combinedUseTerminal = false;
                     _cashReceivedController.clear();
                   });
                 }
@@ -529,6 +606,23 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
               ],
             ],
           ),
+          if (widget.allowsTransbankTerminal) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                _terminalPaymentButton(),
+              ],
+            ),
+            if (_terminalPayment) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  _terminalHintButton('Débito', PaymentMethod.debito, const Key('checkout_terminal_debito')),
+                  _terminalHintButton('Crédito', PaymentMethod.credito, const Key('checkout_terminal_credito')),
+                ],
+              ),
+            ],
+          ],
           if (_paymentMethod == PaymentMethod.efectivo) ...[
             const SizedBox(height: 12),
             TextField(
@@ -572,6 +666,31 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
                 _combinedCardButton('Débito', PaymentMethod.debito, const Key('checkout_card_debito')),
                 _combinedCardButton('Crédito', PaymentMethod.credito, const Key('checkout_card_credito')),
               ],
+            ),
+          ],
+          if (_combinedPendingClp > 0 && widget.allowsTransbankTerminal) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.tonal(
+                key: const Key('checkout_combined_terminal'),
+                onPressed: _paymentsEnabled
+                    ? () => setState(() {
+                          _combinedUseTerminal = true;
+                          _combinedCardMethod = null;
+                        })
+                    : null,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                  backgroundColor: _combinedUseTerminal
+                      ? Theme.of(context).colorScheme.primary
+                      : null,
+                  foregroundColor: _combinedUseTerminal
+                      ? Theme.of(context).colorScheme.onPrimary
+                      : null,
+                ),
+                child: const Text('Saldo con terminal'),
+              ),
             ),
           ],
         ],
@@ -700,7 +819,54 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
       method,
       key,
       selected: selected,
-      onSelect: () => setState(() => _combinedCardMethod = method),
+      onSelect: () => setState(() {
+        _combinedCardMethod = method;
+        _combinedUseTerminal = false;
+      }),
+    );
+  }
+
+  Widget _terminalPaymentButton() {
+    final cs = Theme.of(context).colorScheme;
+    final selected = _terminalPayment;
+    return Expanded(
+      child: FilledButton.tonal(
+        key: const Key('checkout_pay_terminal'),
+        onPressed: _paymentsEnabled
+            ? () => setState(() {
+                  _terminalPayment = true;
+                  _paymentMethod = null;
+                })
+            : null,
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(56),
+          backgroundColor: selected ? cs.primary : cs.surfaceContainerHighest,
+          foregroundColor: selected ? cs.onPrimary : cs.onSurfaceVariant,
+        ),
+        child: const Text('Terminal'),
+      ),
+    );
+  }
+
+  Widget _terminalHintButton(String label, PaymentMethod method, Key key) {
+    final selected = _terminalCardHint == method;
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: OutlinedButton(
+          key: key,
+          onPressed: _paymentsEnabled
+              ? () => setState(() => _terminalCardHint = method)
+              : null,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(0, 44),
+            backgroundColor: selected
+                ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.12)
+                : null,
+          ),
+          child: Text(label),
+        ),
+      ),
     );
   }
 
@@ -741,7 +907,10 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
                   if (onSelect != null) {
                     onSelect();
                   } else {
-                    setState(() => _paymentMethod = method);
+                    setState(() {
+                      _paymentMethod = method;
+                      _terminalPayment = false;
+                    });
                   }
                 }
               : null,
