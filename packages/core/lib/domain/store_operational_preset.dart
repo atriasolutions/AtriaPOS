@@ -6,7 +6,8 @@ enum StoreOperationalPresetId {
   retailAlimentos('retail_alimentos'),
   farmacia('farmacia'),
   servicios('servicios'),
-  mayorista('mayorista');
+  mayorista('mayorista'),
+  negocioBarrio('negocio_barrio');
 
   const StoreOperationalPresetId(this.apiValue);
 
@@ -76,6 +77,19 @@ class StoreOperationalPresetRegistry {
         sellerCodeRequired: true,
         invoiceCheckoutEnabled: true,
         receiptRequiresGuiaLote: true,
+      ),
+    ),
+    StoreOperationalPresetDefinition(
+      id: StoreOperationalPresetId.negocioBarrio,
+      displayName: 'Negocio de barrio',
+      description:
+          'Almacén de barrio: barcode obligatorio, guía/lote, caducidad en ingreso y DTE; cierre inventario OFF.',
+      overrides: const StoreOperationalOverrides(
+        barcodeRequired: true,
+        receiptRequiresGuiaLote: true,
+        trackExpiryOnReceipt: true,
+        inventoryCloseEnabled: false,
+        dteEnabled: true,
       ),
     ),
   ];

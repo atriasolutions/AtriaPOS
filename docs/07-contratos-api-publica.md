@@ -904,6 +904,7 @@ Catálogo fijo (`GET` in-process `StoreService.listStoreOperationalPresets`):
 | `farmacia` | caducidad, cierre inventario, DTE |
 | `servicios` | factura; sin cierre inventario |
 | `mayorista` | factura, guía/lote, código vendedor |
+| `negocio_barrio` | barcode obligatorio, guía/lote, caducidad ingreso, DTE; cierre inventario OFF (SLICE-192) |
 
 ### `POST` apply preset (in-process)
 

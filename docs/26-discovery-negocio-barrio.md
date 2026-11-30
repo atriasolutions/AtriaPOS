@@ -146,7 +146,7 @@ Overrides vigentes v1 ([`StoreOperationalOverrides`](packages/core/lib/domain/st
 
 **Preset nuevo propuesto (solo doc):** `negocio_barrio` — descripción «Almacén de barrio: guía/lote recomendados, caducidad solo si perecibles, DTE ON, cierre inventario opcional». Diff vs `retail_alimentos`: caducidad y cierre inventario **configurables por dueño** (A1 vs A2), no siempre forzados.
 
-**Hoy en código:** presets `retail_alimentos`, `farmacia`, `servicios`, `mayorista` — sin `negocio_barrio`.
+**Hoy en código:** presets `retail_alimentos`, `farmacia`, `servicios`, `mayorista`, `negocio_barrio` (SLICE-192).
 
 **Cobertura Hoy:** 7/7 filas overrides (100 %).
 

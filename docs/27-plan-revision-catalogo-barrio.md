@@ -24,7 +24,7 @@ Orientar catálogo y alta de producto a **negocios de barrio**: barcode obligato
 |---|-------|------|------------|-----|-----|
 | 190 | SLICE-190 | Docs | Gate R7 | RF-100 borrador | SC-190-DOC-* ✅ |
 | 191 | SLICE-191 | Core | Override `barcodeRequired` + validación create | RF-010, RF-099 | SC-191-* ✅ |
-| 192 | SLICE-192 | Core | Preset `negocio_barrio` | RF-099 | SC-192-* |
+| 192 | SLICE-192 | Core | Preset `negocio_barrio` | RF-099 | SC-192-* ✅ |
 | 193 | SLICE-193 | POS | UI alta producto barrio | RF-010 | SC-193-UI-* |
 | 194 | SLICE-194 | Core/POS | Marca en SKU + búsqueda | RF-100 | SC-194-* |
 | 195 | SLICE-195 | Core/POS | Categorías por tienda | RF-100 | SC-195-* |

@@ -11,7 +11,8 @@ void main() {
     final items =
         (result as ApiSuccess<ListStoreOperationalPresetsResponse>).data.items;
     expect(items.map((i) => i.presetId), contains('retail_alimentos'));
-    expect(items.length, 4);
+    expect(items.map((i) => i.presetId), contains('negocio_barrio'));
+    expect(items.length, 5);
   });
 
   test('SC-187-API-02 apply retail_alimentos', () async {
@@ -36,6 +37,31 @@ void main() {
     final data = (result as ApiSuccess<StoreOperationalConfigResponse>).data;
     expect(data.templateId, 'ATRIA_POS');
     expect(data.effectiveFeatures, contains('trackExpiryOnReceipt'));
+  });
+
+  test('SC-192-API-01 apply negocio_barrio', () async {
+    final stores = InMemoryStoreRepository();
+    await stores.save(
+      Store.create(
+        id: 't1',
+        rutRaw: '12.345.678-5',
+        legalName: 'Demo',
+        businessLine: 'Retail',
+      ),
+    );
+    final service = StoreService(
+      storeRepository: stores,
+      sessionProvider: InMemorySessionProvider.dueno(),
+    );
+    final result = await service.applyStoreOperationalPreset(
+      't1',
+      const ApplyStoreOperationalPresetRequest(presetId: 'negocio_barrio'),
+    );
+    expect(result, isA<ApiSuccess<StoreOperationalConfigResponse>>());
+    final data = (result as ApiSuccess<StoreOperationalConfigResponse>).data;
+    expect(data.overrides.barcodeRequired, isTrue);
+    expect(data.effectiveFeatures, contains('barcodeRequiredCatalog'));
+    expect(data.effectiveFeatures, isNot(contains('inventoryClose')));
   });
 
   test('SC-187-API-03 preset inválido 400', () async {
