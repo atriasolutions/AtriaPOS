@@ -127,9 +127,11 @@ class SaleService {
           dteQueue,
           sessions,
           clock,
-        );
+        ),
+        _sales = sales;
 
   final CreateCart _createCart;
+  final SaleRepository _sales;
   final AddCartLine _addLine;
   final UpdateCartLineQuantity _updateLine;
   final RemoveCartLine _removeLine;
@@ -360,6 +362,17 @@ class SaleService {
                 ),
         ),
       );
+      final stored = await _sales.findById(storeId, result.saleId);
+      final paymentDtos = stored == null
+          ? request.payments
+          : stored.payments
+              .map(
+                (p) => CheckoutPaymentDto(
+                  method: p.method.apiValue,
+                  amountClp: p.amountClp,
+                ),
+              )
+              .toList();
       return ApiSuccess(
         CheckoutResponse(
           saleId: result.saleId,
@@ -367,6 +380,8 @@ class SaleService {
           sellerCode: result.sellerCode,
           dteStatus: result.dteStatus.apiValue,
           createdAt: result.createdAt.toUtc().toIso8601String(),
+          payments: paymentDtos,
+          changeClp: stored?.changeClp ?? request.changeClp,
           folio: result.folio,
           pdfUrl: result.pdfUrl,
           documentType: result.dteDocumentType,

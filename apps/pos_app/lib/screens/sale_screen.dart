@@ -379,6 +379,9 @@ class _SaleScreenState extends State<SaleScreen> {
   Future<void> _onCheckoutSuccess(CheckoutResponse response) async {
     final folioLine =
         response.folio != null ? 'Folio: ${response.folio}' : null;
+    final paymentLines = response.payments
+        .map((p) => '${p.method}: \$${p.amountClp}')
+        .join('\n');
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -389,6 +392,14 @@ class _SaleScreenState extends State<SaleScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Total: \$${response.totalClp}'),
+            if (response.payments.length > 1) ...[
+              Text(
+                paymentLines,
+                key: const Key('checkout_result_payments'),
+              ),
+            ],
+            if (response.changeClp > 0)
+              Text('Vuelto: \$${response.changeClp}'),
             Text(
               'Fecha: ${formatChileDateTime(DateTime.parse(response.createdAt))}',
             ),

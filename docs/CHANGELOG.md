@@ -6,6 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-169: Revisión R6 — plan maestro doc 25, olas 1–3, Gate R6, DEC-069…072, API-012 borrador, slices 168–188 en doc 10.
+- SLICE-171: Modo **Combinado** en checkout (efectivo + una tarjeta o vuelto); e2e SC-171-UI-01…06; `CheckoutResponse` con `payments` y `changeClp` para diálogo post-venta.
+- SLICE-172–175 (Ola 1, pendiente commit): movimientos de caja RF-042, cierre con totales por medio.
 - UI post-R5: franja reloj/fecha, barra Vender unificada (Opciones + reloj), configuración tienda por secciones, íconos de cobro con color, cambiar sesión en Opciones.
 - SLICE-168: Pantalla Opciones agrupada por categoría (ventas, fiscal, inventario, administración).
 - R5 / SLICE-161–167: Perfil operativo por tienda (GET/PATCH), UI dueño, menú/checkout/ingreso por flags; Transbank tarjetas si flag; caducidad en ingreso.

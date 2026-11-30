@@ -137,6 +137,8 @@ class CheckoutResponse {
     required this.sellerCode,
     required this.dteStatus,
     required this.createdAt,
+    required this.payments,
+    required this.changeClp,
     this.folio,
     this.pdfUrl,
     this.documentType,
@@ -147,6 +149,8 @@ class CheckoutResponse {
   final String sellerCode;
   final String dteStatus;
   final String createdAt;
+  final List<CheckoutPaymentDto> payments;
+  final int changeClp;
   final int? folio;
   final String? pdfUrl;
   final int? documentType;

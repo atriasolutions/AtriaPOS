@@ -50,6 +50,8 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
   final _invoicePhoneController = TextEditingController();
   final _rutFocus = FocusNode();
   PaymentMethod? _paymentMethod;
+  bool _combinedPayment = false;
+  PaymentMethod? _combinedCardMethod;
   final _cashReceivedController = TextEditingController();
 
   @override
@@ -189,6 +191,13 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
     return int.tryParse(digits);
   }
 
+  int get _combinedPendingClp {
+    final cash = _cashReceivedClp;
+    if (cash == null) return widget.totalClp;
+    if (cash >= widget.totalClp) return 0;
+    return widget.totalClp - cash;
+  }
+
   bool get _canConfirm {
     if (!widget.enabled || widget.cartId == null || _confirming) {
       return false;
@@ -198,6 +207,12 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
       if ((_effectiveSellerCode ?? '').isEmpty) return false;
     }
     if (!_invoiceReady) return false;
+    if (_combinedPayment) {
+      final received = _cashReceivedClp;
+      if (received == null || received <= 0) return false;
+      if (received >= widget.totalClp) return true;
+      return _combinedCardMethod != null;
+    }
     final method = _paymentMethod;
     if (method == null) return false;
     if (method == PaymentMethod.efectivo) {
@@ -217,18 +232,65 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
         (sellerCode == null || sellerCode.isEmpty)) {
       return;
     }
-    final method = _paymentMethod;
-    if (method == null) return;
-    final received = _cashReceivedClp;
-    if (method == PaymentMethod.efectivo &&
-        (received == null || received < widget.totalClp)) {
-      return;
-    }
-
     setState(() => _confirming = true);
-    final isCash = method == PaymentMethod.efectivo;
-    final amountClp = isCash ? received! : widget.totalClp;
-    final changeClp = isCash ? amountClp - widget.totalClp : 0;
+
+    final List<CheckoutPaymentDto> paymentDtos;
+  var changeClp = 0;
+
+    if (_combinedPayment) {
+      final received = _cashReceivedClp;
+      if (received == null || received <= 0) {
+        setState(() => _confirming = false);
+        return;
+      }
+      if (received >= widget.totalClp) {
+        paymentDtos = [
+          CheckoutPaymentDto(
+            method: PaymentMethod.efectivo.apiValue,
+            amountClp: received,
+          ),
+        ];
+        changeClp = received - widget.totalClp;
+      } else {
+        final card = _combinedCardMethod;
+        if (card == null) {
+          setState(() => _confirming = false);
+          return;
+        }
+        final balance = widget.totalClp - received;
+        paymentDtos = [
+          CheckoutPaymentDto(
+            method: PaymentMethod.efectivo.apiValue,
+            amountClp: received,
+          ),
+          CheckoutPaymentDto(
+            method: card.apiValue,
+            amountClp: balance,
+          ),
+        ];
+      }
+    } else {
+      final method = _paymentMethod;
+      if (method == null) {
+        setState(() => _confirming = false);
+        return;
+      }
+      final received = _cashReceivedClp;
+      if (method == PaymentMethod.efectivo &&
+          (received == null || received < widget.totalClp)) {
+        setState(() => _confirming = false);
+        return;
+      }
+      final isCash = method == PaymentMethod.efectivo;
+      final amountClp = isCash ? received! : widget.totalClp;
+      changeClp = isCash ? amountClp - widget.totalClp : 0;
+      paymentDtos = [
+        CheckoutPaymentDto(
+          method: method.apiValue,
+          amountClp: amountClp,
+        ),
+      ];
+    }
     final documentType = _invoiceSelected ? 'FACTURA' : 'BOLETA';
     final invoiceReceiver = _invoiceSelected
         ? CheckoutInvoiceReceiverDto(
@@ -247,12 +309,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
       cartId,
       CheckoutRequest(
         sellerCode: sellerCode ?? '',
-        payments: [
-          CheckoutPaymentDto(
-            method: method.apiValue,
-            amountClp: amountClp,
-          ),
-        ],
+        payments: paymentDtos,
         changeClp: changeClp,
         documentType: documentType,
         invoiceReceiver: invoiceReceiver,
@@ -435,32 +492,88 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
         const SizedBox(height: 16),
         Text('Medio de pago', style: theme.textTheme.titleSmall),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            _paymentButton('Efectivo', PaymentMethod.efectivo, const Key('checkout_pay_efectivo')),
-            if (widget.allowsCardPayments) ...[
-              _paymentButton('Débito', PaymentMethod.debito, const Key('checkout_pay_debito')),
-              _paymentButton('Crédito', PaymentMethod.credito, const Key('checkout_pay_credito')),
-            ],
+        SegmentedButton<bool>(
+          key: _combinedPayment
+              ? const Key('checkout_mode_combined')
+              : const Key('checkout_mode_single'),
+          segments: const [
+            ButtonSegment<bool>(
+              value: false,
+              label: Text('Un medio'),
+            ),
+            ButtonSegment<bool>(
+              value: true,
+              label: Text('Combinado'),
+            ),
           ],
+          selected: {_combinedPayment},
+          onSelectionChanged: _paymentsEnabled
+              ? (selection) {
+                  setState(() {
+                    _combinedPayment = selection.first;
+                    _paymentMethod = null;
+                    _combinedCardMethod = null;
+                    _cashReceivedController.clear();
+                  });
+                }
+              : null,
         ),
-        if (_paymentMethod == PaymentMethod.efectivo) ...[
+        if (!_combinedPayment) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              _paymentButton('Efectivo', PaymentMethod.efectivo, const Key('checkout_pay_efectivo')),
+              if (widget.allowsCardPayments) ...[
+                _paymentButton('Débito', PaymentMethod.debito, const Key('checkout_pay_debito')),
+                _paymentButton('Crédito', PaymentMethod.credito, const Key('checkout_pay_credito')),
+              ],
+            ],
+          ),
+          if (_paymentMethod == PaymentMethod.efectivo) ...[
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('checkout_cash_received'),
+              controller: _cashReceivedController,
+              enabled: _paymentsEnabled,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Monto recibido',
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              _cashStatusLabel,
+              key: const Key('checkout_change_label'),
+              style: theme.textTheme.titleMedium,
+            ),
+          ],
+        ] else ...[
           const SizedBox(height: 12),
           TextField(
-            key: const Key('checkout_cash_received'),
+            key: const Key('checkout_combined_cash_field'),
             controller: _cashReceivedController,
             enabled: _paymentsEnabled,
             keyboardType: TextInputType.number,
+            onChanged: (_) => setState(() {}),
             decoration: const InputDecoration(
-              labelText: 'Monto recibido',
+              labelText: 'Efectivo entregado',
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            _cashStatusLabel,
-            key: const Key('checkout_change_label'),
+            _combinedStatusLabel,
+            key: const Key('checkout_pending_clp_label'),
             style: theme.textTheme.titleMedium,
           ),
+          if (_combinedPendingClp > 0 && widget.allowsCardPayments) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                _combinedCardButton('Débito', PaymentMethod.debito, const Key('checkout_card_debito')),
+                _combinedCardButton('Crédito', PaymentMethod.credito, const Key('checkout_card_credito')),
+              ],
+            ),
+          ],
         ],
         if (widget.requiresSellerCode) ...[
           const SizedBox(height: 16),
@@ -543,6 +656,15 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
     return 'Vuelto: \$$delta';
   }
 
+  String get _combinedStatusLabel {
+    final received = _cashReceivedClp;
+    if (received == null) return 'Saldo pendiente: \$${widget.totalClp}';
+    if (received >= widget.totalClp) {
+      return 'Vuelto: \$${received - widget.totalClp}';
+    }
+    return 'Saldo pendiente: \$${_combinedPendingClp}';
+  }
+
   IconData _paymentIcon(PaymentMethod method) {
     return switch (method) {
       PaymentMethod.efectivo => Icons.payments_outlined,
@@ -570,15 +692,33 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
     return _paymentAccentColor(cs, method);
   }
 
-  Widget _paymentButton(String label, PaymentMethod method, Key key) {
-    final selected = _paymentMethod == method;
+  Widget _combinedCardButton(String label, PaymentMethod method, Key key) {
+    final selected = _combinedCardMethod == method;
     final cs = Theme.of(context).colorScheme;
-    final iconColor = _paymentIconColor(cs, method, selected);
-    final labelColor = selected ? cs.onPrimary : cs.onSurfaceVariant;
+  return _paymentButton(
+      label,
+      method,
+      key,
+      selected: selected,
+      onSelect: () => setState(() => _combinedCardMethod = method),
+    );
+  }
+
+  Widget _paymentButton(
+    String label,
+    PaymentMethod method,
+    Key key, {
+    bool? selected,
+    VoidCallback? onSelect,
+  }) {
+    final isSelected = selected ?? _paymentMethod == method;
+    final cs = Theme.of(context).colorScheme;
+    final iconColor = _paymentIconColor(cs, method, isSelected);
+    final labelColor = isSelected ? cs.onPrimary : cs.onSurfaceVariant;
     final accent = _paymentAccentColor(cs, method);
 
     Widget iconChild = Icon(_paymentIcon(method), size: 22, color: iconColor);
-    if (!selected) {
+    if (!isSelected) {
       iconChild = DecoratedBox(
         decoration: BoxDecoration(
           color: accent.withValues(alpha: 0.12),
@@ -597,13 +737,19 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
         child: FilledButton(
           key: key,
           onPressed: _paymentsEnabled
-              ? () => setState(() => _paymentMethod = method)
+              ? () {
+                  if (onSelect != null) {
+                    onSelect();
+                  } else {
+                    setState(() => _paymentMethod = method);
+                  }
+                }
               : null,
           style: FilledButton.styleFrom(
             minimumSize: const Size(0, 56),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
             backgroundColor:
-                selected ? cs.primary : cs.surfaceContainerHighest,
+                isSelected ? cs.primary : cs.surfaceContainerHighest,
             foregroundColor: labelColor,
           ),
           child: Column(
