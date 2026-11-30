@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-193: `ProductCreateScreen` perfil barrio — banner, orden barcode primero, validación y escáner; SC-193-UI-*.
 - SLICE-192: Preset `negocio_barrio` en `StoreOperationalPresetRegistry` (barcode, guía/lote, caducidad, DTE; cierre inventario OFF); SC-192-*.
 - SLICE-191: Override `barcodeRequired`, feature `barcodeRequiredCatalog`, validación `CreateProduct`; UI toggle config tienda; SC-191-*.
 - SLICE-190: Gate R7 catálogo barrio — doc 27, DEC-073, RF-100 borrador, amend RF-010/099, acceptance SC-190-DOC-*.

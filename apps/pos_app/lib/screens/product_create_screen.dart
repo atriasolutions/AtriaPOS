@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:core/api/api.dart';
+import 'package:core/domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -25,7 +28,10 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
   final _stockController = TextEditingController(text: '0');
   final _barcodeController = TextEditingController();
   bool _submitting = false;
+  bool _barcodeRequired = false;
+  bool _catalogPolicyLoaded = false;
   String? _createdQrPayload;
+  StreamSubscription<String>? _scanSub;
 
   @override
   void initState() {
@@ -34,10 +40,42 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     if (initial != null && initial.isNotEmpty) {
       _barcodeController.text = initial;
     }
+    unawaited(_loadCatalogPolicy());
+    unawaited(widget.composition.scannerIngress.start());
+  }
+
+  Future<void> _loadCatalogPolicy() async {
+    final store = await widget.composition.resolveActiveStore();
+    if (store == null || !mounted) return;
+    final tpl = widget.composition.effectiveTemplateForStore(store);
+    final required = tpl.hasFeature(PosFeature.barcodeRequiredCatalog);
+    setState(() {
+      _barcodeRequired = required;
+      _catalogPolicyLoaded = true;
+    });
+    if (required) {
+      _scanSub ??=
+          widget.composition.scannerIngress.scans.listen(_onProductScan);
+    }
+  }
+
+  void _onProductScan(String raw) {
+    final code = raw.trim();
+    if (code.isEmpty || code.startsWith('atria:product:')) return;
+    if (!mounted) return;
+    setState(() => _barcodeController.text = code);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        key: const Key('product_create_scan_snackbar'),
+        content: Text('Código leído: $code'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
   @override
   void dispose() {
+    _scanSub?.cancel();
     _nameController.dispose();
     _priceController.dispose();
     _stockController.dispose();
@@ -63,6 +101,10 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     }
     final barcodeRaw = _barcodeController.text.trim();
     final barcode = barcodeRaw.isEmpty ? null : barcodeRaw;
+    if (_barcodeRequired && barcode == null) {
+      _snack('El código de barras es obligatorio en esta tienda.');
+      return;
+    }
 
     setState(() => _submitting = true);
     final result = await widget.composition.productService.createProduct(
@@ -105,8 +147,118 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     );
   }
 
+  Widget _buildBarcodeField() {
+    final label = _barcodeRequired
+        ? 'Código de barras (obligatorio)'
+        : 'Código de barras (opcional)';
+    return TextField(
+      key: const Key('product_create_barcode_field'),
+      controller: _barcodeController,
+      autofocus: _barcodeRequired &&
+          _barcodeController.text.trim().isEmpty &&
+          _catalogPolicyLoaded,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText:
+            _barcodeRequired ? 'Escanee o escriba el código de la etiqueta' : null,
+        border: const OutlineInputBorder(),
+      ),
+      textInputAction: _barcodeRequired ? TextInputAction.next : TextInputAction.done,
+    );
+  }
+
+  Widget _buildNameField() {
+    return TextField(
+      key: const Key('product_create_name_field'),
+      controller: _nameController,
+      decoration: const InputDecoration(
+        labelText: 'Nombre',
+        helperText: 'Como aparece en el ticket y en la búsqueda',
+        border: OutlineInputBorder(),
+      ),
+      textCapitalization: TextCapitalization.sentences,
+    );
+  }
+
+  Widget _buildPriceField() {
+    return TextField(
+      key: const Key('product_create_price_field'),
+      controller: _priceController,
+      decoration: const InputDecoration(
+        labelText: 'Precio venta (CLP, IVA incluido)',
+        border: OutlineInputBorder(),
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    );
+  }
+
+  Widget _buildStockField() {
+    return TextField(
+      key: const Key('product_create_stock_field'),
+      controller: _stockController,
+      decoration: const InputDecoration(
+        labelText: 'Stock inicial',
+        border: OutlineInputBorder(),
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    );
+  }
+
+  Widget? _buildBarrioBanner(BuildContext context) {
+    if (!_barcodeRequired) return null;
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      key: const Key('product_create_barcode_banner'),
+      color: scheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.qr_code_scanner_outlined, color: scheme.onSecondaryContainer),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'Perfil almacén de barrio: el código de barras va primero. '
+                'Use el escáner o escríbalo antes del nombre.',
+                style: TextStyle(color: scheme.onSecondaryContainer),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _formFields() {
+    final gap = const SizedBox(height: 12);
+    if (_barcodeRequired) {
+      return [
+        _buildBarcodeField(),
+        gap,
+        _buildNameField(),
+        gap,
+        _buildPriceField(),
+        gap,
+        _buildStockField(),
+      ];
+    }
+    return [
+      _buildNameField(),
+      gap,
+      _buildPriceField(),
+      gap,
+      _buildStockField(),
+      gap,
+      _buildBarcodeField(),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final banner = _buildBarrioBanner(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Nuevo producto')),
       body: SingleChildScrollView(
@@ -114,46 +266,11 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TextField(
-              key: const Key('product_create_name_field'),
-              controller: _nameController,
-              decoration: const InputDecoration(
-                labelText: 'Nombre',
-                border: OutlineInputBorder(),
-              ),
-              textCapitalization: TextCapitalization.sentences,
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('product_create_price_field'),
-              controller: _priceController,
-              decoration: const InputDecoration(
-                labelText: 'Precio venta (CLP, IVA incluido)',
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('product_create_stock_field'),
-              controller: _stockController,
-              decoration: const InputDecoration(
-                labelText: 'Stock inicial',
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('product_create_barcode_field'),
-              controller: _barcodeController,
-              decoration: const InputDecoration(
-                labelText: 'Código de barras (opcional)',
-                border: OutlineInputBorder(),
-              ),
-            ),
+            if (banner != null) ...[
+              banner,
+              const SizedBox(height: 12),
+            ],
+            ..._formFields(),
             const SizedBox(height: 24),
             FilledButton(
               key: const Key('product_create_submit_button'),
