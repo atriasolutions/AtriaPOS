@@ -49,6 +49,27 @@ void main() {
     await openShift(storeId, 0);
   });
 
+  Future<({String cartId, String productId})> cartTotalClp(int totalClp) async {
+    final product = await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Item',
+        salePriceClp: 1000,
+        initialStock: 100,
+      ),
+    );
+    final cart = await createCart(storeId);
+    await addCartLine(
+      AddCartLineInput(
+        storeId: storeId,
+        cartId: cart.id,
+        productId: product.id,
+        quantity: totalClp ~/ 1000,
+      ),
+    );
+    return (cartId: cart.id, productId: product.id);
+  }
+
   Future<({String cartId, String productId})> panCart() async {
     final product = await createProduct(
       const CreateProductInput(
@@ -267,6 +288,150 @@ void main() {
       ),
       throwsA(isA<TurnClosedFailure>()),
     );
+  });
+
+  test('SC-170-01 pago combinado efectivo y débito', () async {
+    final ctx = await cartTotalClp(10000);
+    final result = await confirmCheckout(
+      ConfirmCheckoutInput(
+        storeId: storeId,
+        cartId: ctx.cartId,
+        sellerCode: '',
+        payments: const [
+          CheckoutPaymentInput(
+            method: PaymentMethod.efectivo,
+            amountClp: 6000,
+          ),
+          CheckoutPaymentInput(
+            method: PaymentMethod.debito,
+            amountClp: 4000,
+          ),
+        ],
+        changeClp: 0,
+      ),
+    );
+    expect(result.totalClp, 10000);
+    final stored = await sales.findById(storeId, result.saleId);
+    expect(stored!.payments, hasLength(2));
+  });
+
+  test('SC-170-02 vuelto con efectivo único', () async {
+    final ctx = await cartTotalClp(10000);
+    await confirmCheckout(
+      ConfirmCheckoutInput(
+        storeId: storeId,
+        cartId: ctx.cartId,
+        sellerCode: '',
+        payments: const [
+          CheckoutPaymentInput(
+            method: PaymentMethod.efectivo,
+            amountClp: 12000,
+          ),
+        ],
+        changeClp: 2000,
+      ),
+    );
+    final all = await sales.listByShift(
+      storeId,
+      (await shifts.findOpenByStore(storeId))!.id,
+    );
+    expect(all.single.changeClp, 2000);
+  });
+
+  test('SC-170-04 combinado pago insuficiente', () async {
+    final ctx = await cartTotalClp(10000);
+    expect(
+      () => confirmCheckout(
+        ConfirmCheckoutInput(
+          storeId: storeId,
+          cartId: ctx.cartId,
+          sellerCode: '',
+          payments: const [
+            CheckoutPaymentInput(
+              method: PaymentMethod.efectivo,
+              amountClp: 3000,
+            ),
+            CheckoutPaymentInput(
+              method: PaymentMethod.debito,
+              amountClp: 4000,
+            ),
+          ],
+          changeClp: 0,
+        ),
+      ),
+      throwsA(isA<ValidationFailure>()),
+    );
+  });
+
+  test('SC-170-05 changeClp inconsistente', () async {
+    final ctx = await cartTotalClp(10000);
+    expect(
+      () => confirmCheckout(
+        ConfirmCheckoutInput(
+          storeId: storeId,
+          cartId: ctx.cartId,
+          sellerCode: '',
+          payments: const [
+            CheckoutPaymentInput(
+              method: PaymentMethod.efectivo,
+              amountClp: 6000,
+            ),
+            CheckoutPaymentInput(
+              method: PaymentMethod.debito,
+              amountClp: 5000,
+            ),
+          ],
+          changeClp: 0,
+        ),
+      ),
+      throwsA(isA<ValidationFailure>()),
+    );
+  });
+
+  test('SC-170-06 regresión crédito por total', () async {
+    final ctx = await cartTotalClp(10000);
+    final result = await confirmCheckout(
+      ConfirmCheckoutInput(
+        storeId: storeId,
+        cartId: ctx.cartId,
+        sellerCode: '',
+        payments: const [
+          CheckoutPaymentInput(
+            method: PaymentMethod.credito,
+            amountClp: 10000,
+          ),
+        ],
+        changeClp: 0,
+      ),
+    );
+    expect(result.totalClp, 10000);
+  });
+
+  test('SC-170-07 vuelto en combinado efectivo más tarjeta', () async {
+    final ctx = await cartTotalClp(10000);
+    await confirmCheckout(
+      ConfirmCheckoutInput(
+        storeId: storeId,
+        cartId: ctx.cartId,
+        sellerCode: '',
+        payments: const [
+          CheckoutPaymentInput(
+            method: PaymentMethod.efectivo,
+            amountClp: 12000,
+          ),
+          CheckoutPaymentInput(
+            method: PaymentMethod.debito,
+            amountClp: 2000,
+          ),
+        ],
+        changeClp: 4000,
+      ),
+    );
+    final all = await sales.listByShift(
+      storeId,
+      (await shifts.findOpenByStore(storeId))!.id,
+    );
+    expect(all.single.changeClp, 4000);
   });
 
   test('plantilla sin sellerCodeCheckout permite checkout sin vendedor', () async {

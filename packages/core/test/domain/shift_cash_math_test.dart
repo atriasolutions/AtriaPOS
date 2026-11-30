@@ -133,4 +133,24 @@ void main() {
     expect(shiftSalesTotalClp(sales), 1000);
     expect(shiftExpectedCashClp(10000, sales), 11000);
   });
+
+  test('SC-170-08 combinado solo suma efectivo neto', () {
+    final sales = [
+      Sale(
+        id: 's1',
+        storeId: 't1',
+        shiftId: 'sh1',
+        cartId: 'c1',
+        lines: const [],
+        payments: [
+          Payment(method: PaymentMethod.efectivo, amountClp: 6000),
+          Payment(method: PaymentMethod.debito, amountClp: 4000),
+        ],
+        totalClp: 10000,
+        changeClp: 0,
+        createdAt: DateTime.utc(2026, 1, 1),
+      ),
+    ];
+    expect(shiftExpectedCashClp(50000, sales), 56000);
+  });
 }

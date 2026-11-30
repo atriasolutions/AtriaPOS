@@ -152,6 +152,33 @@ void main() {
     expect(stored.invoiceReceiver?.email, 'cliente@correo.cl');
   });
 
+  test('SC-170-03 factura con dos medios de pago', () async {
+    final ctx = await panCart();
+    final result = await confirmCheckout(
+      ConfirmCheckoutInput(
+        storeId: storeId,
+        cartId: ctx.cartId,
+        sellerCode: '',
+        payments: const [
+          CheckoutPaymentInput(
+            method: PaymentMethod.efectivo,
+            amountClp: 400,
+          ),
+          CheckoutPaymentInput(
+            method: PaymentMethod.debito,
+            amountClp: 600,
+          ),
+        ],
+        changeClp: 0,
+        documentKind: CheckoutDocumentKind.factura,
+        invoiceReceiver: invoiceReceiverInput(),
+      ),
+    );
+    expect(result.dteDocumentType, DteDocumentType.factura);
+    final stored = await sales.findById(storeId, result.saleId);
+    expect(stored!.payments, hasLength(2));
+  });
+
   test('SC-150-01 factura recuerda al receptor por RUT', () async {
     final customers = InMemoryInvoiceCustomerRepository();
     final checkout = ConfirmCheckout(
