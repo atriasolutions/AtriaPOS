@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-190: Gate R7 catálogo barrio — doc 27, DEC-073, RF-100 borrador, amend RF-010/099, acceptance SC-190-DOC-*.
 - SLICE-189: Tema oscuro Atria (`AtriaTheme.dark`), preferencia claro/oscuro por dispositivo (`shared_preferences`), selector en Opciones; SC-189-UI-*.
 - SLICE-169: Revisión R6 — plan maestro doc 25, olas 1–3, Gate R6, DEC-069…072, API-012 borrador, slices 168–188 en doc 10 (registrado en commit bundle SLICE-176).
 - SLICE-176: Gate Ola 2 — DEC-071; RF-033/062/022 en doc 04; borrador API-013; acceptance SC-176-01…06; pack documental R6 pendiente en un mismo commit.

@@ -77,6 +77,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-070 | P1 | Retiros/ingresos caja R6 | ✅ | [Retiros caja](decisiones/DEC-070-retiros-caja-r6.md) | SLICE-169 |
 | DEC-071 | P1 | Promos en R6 Ola 2 | ✅ | [Promos R6](decisiones/DEC-071-promos-r6.md) | SLICE-176 |
 | DEC-072 | P1 | Terminal Transbank R6 | ✅ | [Transbank R6](decisiones/DEC-072-transbank-r6.md) | SLICE-183 |
+| DEC-073 | P1 | Barcode obligatorio por tienda (R7) | ✅ | [Barcode override](decisiones/DEC-073-barcode-required-override.md) | SLICE-190 |
 
 ---
 

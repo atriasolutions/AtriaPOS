@@ -23,5 +23,6 @@
 | `trackExpiryOnReceipt` | `trackExpiryOnReceipt` |
 | `inventoryCloseEnabled` | `inventoryClose` |
 | `dteEnabled` | `dteQueue`, `fiscalCertificate` |
+| `barcodeRequired` (v2, DEC-073) | Validación catálogo en `CreateProduct` — implementación SLICE-191 |
 
 `null` en override = no cambia respecto a la plantilla.

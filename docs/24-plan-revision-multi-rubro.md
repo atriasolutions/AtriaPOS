@@ -60,6 +60,7 @@ Atajos de overrides; no sustituyen `posTemplateId` en fase 1 (solo flags sueltos
 | `farmacia` | Trazabilidad estricta | caducidad, cierre inventario, DTE |
 | `servicios` | Sin recepción masiva | factura ON; `inventoryCloseEnabled: false` |
 | `mayorista` | B2B | factura, guía/lote, `sellerCodeRequired` |
+| `negocio_barrio` | Almacén de barrio (R7) | `barcodeRequired`, DTE ON, guía/lote, caducidad en ingreso; cierre inventario OFF por defecto — ver doc 27, SLICE-192 |
 
 API in-process: `StoreService.listStoreOperationalPresets`, `applyStoreOperationalPreset`. Tests `store_operational_preset_*`.
 

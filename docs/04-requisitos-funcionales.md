@@ -61,10 +61,12 @@ Carga de certificado y validación de vigencia (sin almacenar clave en texto pla
 
 ### RF-010 [M] Crear producto en tienda
 
-Campos mínimos: nombre, precio venta, opcional barcode, opcional costo.
+Campos mínimos: nombre (equivale a descripción operativa en ticket), precio venta, opcional barcode salvo perfil con `barcodeRequired`, opcional costo.
 
 - Dado supervisor autenticado, cuando crea producto con precio &gt; 0, entonces queda disponible en búsqueda y POS.
 - Dado barcode duplicado en tienda, cuando intenta crear, entonces advierte o rechaza según política configurada (`PERMITIR_DUPLICADO_BARCODE`).
+- Dado override efectivo `barcodeRequired` (DEC-073, RF-099), cuando intenta crear sin código de barras, entonces `VALIDACION`.
+- Dado productos ya cargados sin barcode antes de activar el flag, entonces siguen vendibles (grandfather en creación; actualización en slice posterior si aplica).
 
 ### RF-011 [M] Buscar producto
 
@@ -79,6 +81,17 @@ Opcional cantidad inicial.
 ### RF-013 [C] Importar desde base colaborativa
 
 Fuera MVP; dejar interfaz `ProductCatalogPort` vacía.
+
+### RF-100 [S] Catálogo orientado negocio de barrio (R7, borrador SLICE-190+)
+
+Alcance planificado en [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Discovery: doc 26.
+
+- Dado dueño con preset **`negocio_barrio`** o `barcodeRequired` activo, cuando un supervisor crea producto, entonces el código de barras es obligatorio (DEC-073).
+- Dado supervisor, cuando crea producto, entonces puede indicar **marca** opcional indexada en búsqueda (SLICE-194).
+- Dado dueño o supervisor, cuando gestiona **categorías internas** de la tienda, entonces puede asignar categoría opcional al producto y filtrar en Vender (SLICE-195).
+- Dado supervisor, cuando consulta ficha de producto con ingresos previos, entonces ve últimas recepciones con guía, lote y vencimiento si existen en movimientos (SLICE-196; solo lectura).
+- Dado supervisor en alta producto, cuando define umbral de stock bajo, entonces persiste `lowStockThreshold` por SKU (SLICE-197; complementa RF-022).
+- Fuera R7 v1: foto de producto, peso/dimensiones, FEFO, import colaborativo.
 
 ---
 
@@ -263,6 +276,8 @@ Cada tienda tiene `posTemplateId`; en bootstrap solo **ATRIA_POS** es asignable.
 - Dado dueño, cuando envía `PATCH` con flags v1 válidos, entonces persiste overrides y audita evento categoría CONFIG.
 - Dado supervisor o cajero, cuando intenta `PATCH`, entonces `PROHIBIDO`.
 - Overrides v1: `sellerCodeRequired`, `invoiceCheckoutEnabled`, `transbankEnabled`, `receiptRequiresGuiaLote`, `trackExpiryOnReceipt`, `inventoryCloseEnabled`, `dteEnabled` (ver DEC-067).
+- Override v2 (R7, DEC-073, SLICE-191+): `barcodeRequired` — si efectivo `true`, alta de producto exige código de barras (RF-010).
+- Preset fase 2 R7: `negocio_barrio` (SLICE-192); ver doc 24 y doc 27.
 - Sin override: se mantiene el default de plantilla.
 - RF-034 fiado queda **fuera** (DEC-068); RF-033 promos en **R6** Ola 2 (DEC-071).
 

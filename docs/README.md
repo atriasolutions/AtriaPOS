@@ -2,7 +2,7 @@
 
 Índice de definición previa al desarrollo.
 
-**Gates:** [Gate 1](12-cierre-gate-1.md) ✅ → [Plan definición](15-plan-definicion-pre-implementacion.md) → [Gate 2](17-cierre-gate-2.md) antes de SLICE-1 TDD → **revisión 2** ✅ (SLICE-59…77, acta [19](19-revision-progreso-20251120.md) §12) → **revisión intermedia UX** ([20c](20c-plan-revision-intermedia-operacion.md), SLICE-78…83) → **Bloque A** ✅ (SLICE-85…94, acta §14) → **Bloque B** [22](22-plan-companion-web.md) (planificación habilitada) → **R5** [24](24-plan-revision-multi-rubro.md) (SLICE-161–167) → **R6** [25](25-plan-revision-operacion-comercial.md) (Gate 169 ✅; Ola 1 170–175 ✅; Gate Ola 2 [176](25-ola-2-backoffice.md) ✅; código Ola 2 desde 177) → esbozo fiscal/Kora: [20b](20b-esbozo-revision-3.md).
+**Gates:** [Gate 1](12-cierre-gate-1.md) ✅ → [Plan definición](15-plan-definicion-pre-implementacion.md) → [Gate 2](17-cierre-gate-2.md) antes de SLICE-1 TDD → **revisión 2** ✅ (SLICE-59…77, acta [19](19-revision-progreso-20251120.md) §12) → **revisión intermedia UX** ([20c](20c-plan-revision-intermedia-operacion.md), SLICE-78…83) → **Bloque A** ✅ (SLICE-85…94, acta §14) → **Bloque B** [22](22-plan-companion-web.md) (planificación habilitada) → **R5** [24](24-plan-revision-multi-rubro.md) (SLICE-161–167) → **R6** [25](25-plan-revision-operacion-comercial.md) (Gate 169 ✅; Ola 1 170–175 ✅; Gate Ola 2 [176](25-ola-2-backoffice.md) ✅; código Ola 2 desde 177) → **R7** [27](27-plan-revision-catalogo-barrio.md) (Gate 190 ✅; código 191–197) → esbozo fiscal/Kora: [20b](20b-esbozo-revision-3.md).
 
 | # | Documento | Propósito |
 |---|-----------|-----------|
@@ -35,6 +35,8 @@
 | 22 | [Bloque B — companion web](22-plan-companion-web.md) | Stub; planificación slices habilitada post-SLICE-94 |
 | 24 | [Revisión multi-rubro R5](24-plan-revision-multi-rubro.md) | Perfil operativo por tienda |
 | 25 | [Operación comercial R6](25-plan-revision-operacion-comercial.md) | 3 olas: [Ola 1 caja](25-ola-1-caja-cobro.md), [Ola 2 backoffice](25-ola-2-backoffice.md), [Ola 3 integraciones](25-ola-3-integraciones.md) |
+| 26 | [Discovery negocio de barrio](26-discovery-negocio-barrio.md) | Matrices catálogo/inventario/config; backlog P0–P2; feedback externo |
+| 27 | [Catálogo barrio R7](27-plan-revision-catalogo-barrio.md) | Slices 190–197; preset `negocio_barrio`; DEC-073 |
 | 08b | [Esquema SQLite v1 borrador](08b-esquema-sqlite-v1.md) | DDL pendiente Gate 2 |
 | — | [ADRs](decisiones/README.md) | Plantilla decisiones |
 
