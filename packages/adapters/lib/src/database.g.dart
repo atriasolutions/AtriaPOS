@@ -10732,6 +10732,520 @@ class StoreConfigEventsCompanion extends UpdateCompanion<StoreConfigEventRow> {
   }
 }
 
+class $ShiftCashMovementsTable extends ShiftCashMovements
+    with TableInfo<$ShiftCashMovementsTable, ShiftCashMovementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ShiftCashMovementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _shiftIdMeta = const VerificationMeta(
+    'shiftId',
+  );
+  @override
+  late final GeneratedColumn<String> shiftId = GeneratedColumn<String>(
+    'shift_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountClpMeta = const VerificationMeta(
+    'amountClp',
+  );
+  @override
+  late final GeneratedColumn<int> amountClp = GeneratedColumn<int>(
+    'amount_clp',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _actorUserIdMeta = const VerificationMeta(
+    'actorUserId',
+  );
+  @override
+  late final GeneratedColumn<String> actorUserId = GeneratedColumn<String>(
+    'actor_user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    storeId,
+    shiftId,
+    kind,
+    amountClp,
+    note,
+    createdAt,
+    actorUserId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'shift_cash_movements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ShiftCashMovementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storeIdMeta);
+    }
+    if (data.containsKey('shift_id')) {
+      context.handle(
+        _shiftIdMeta,
+        shiftId.isAcceptableOrUnknown(data['shift_id']!, _shiftIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_shiftIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('amount_clp')) {
+      context.handle(
+        _amountClpMeta,
+        amountClp.isAcceptableOrUnknown(data['amount_clp']!, _amountClpMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountClpMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('actor_user_id')) {
+      context.handle(
+        _actorUserIdMeta,
+        actorUserId.isAcceptableOrUnknown(
+          data['actor_user_id']!,
+          _actorUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_actorUserIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ShiftCashMovementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ShiftCashMovementRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      )!,
+      shiftId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shift_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      amountClp: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_clp'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      actorUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}actor_user_id'],
+      )!,
+    );
+  }
+
+  @override
+  $ShiftCashMovementsTable createAlias(String alias) {
+    return $ShiftCashMovementsTable(attachedDatabase, alias);
+  }
+}
+
+class ShiftCashMovementRow extends DataClass
+    implements Insertable<ShiftCashMovementRow> {
+  final String id;
+  final String storeId;
+  final String shiftId;
+  final String kind;
+  final int amountClp;
+  final String? note;
+  final String createdAt;
+  final String actorUserId;
+  const ShiftCashMovementRow({
+    required this.id,
+    required this.storeId,
+    required this.shiftId,
+    required this.kind,
+    required this.amountClp,
+    this.note,
+    required this.createdAt,
+    required this.actorUserId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['store_id'] = Variable<String>(storeId);
+    map['shift_id'] = Variable<String>(shiftId);
+    map['kind'] = Variable<String>(kind);
+    map['amount_clp'] = Variable<int>(amountClp);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['created_at'] = Variable<String>(createdAt);
+    map['actor_user_id'] = Variable<String>(actorUserId);
+    return map;
+  }
+
+  ShiftCashMovementsCompanion toCompanion(bool nullToAbsent) {
+    return ShiftCashMovementsCompanion(
+      id: Value(id),
+      storeId: Value(storeId),
+      shiftId: Value(shiftId),
+      kind: Value(kind),
+      amountClp: Value(amountClp),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      createdAt: Value(createdAt),
+      actorUserId: Value(actorUserId),
+    );
+  }
+
+  factory ShiftCashMovementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ShiftCashMovementRow(
+      id: serializer.fromJson<String>(json['id']),
+      storeId: serializer.fromJson<String>(json['storeId']),
+      shiftId: serializer.fromJson<String>(json['shiftId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      amountClp: serializer.fromJson<int>(json['amountClp']),
+      note: serializer.fromJson<String?>(json['note']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      actorUserId: serializer.fromJson<String>(json['actorUserId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'storeId': serializer.toJson<String>(storeId),
+      'shiftId': serializer.toJson<String>(shiftId),
+      'kind': serializer.toJson<String>(kind),
+      'amountClp': serializer.toJson<int>(amountClp),
+      'note': serializer.toJson<String?>(note),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'actorUserId': serializer.toJson<String>(actorUserId),
+    };
+  }
+
+  ShiftCashMovementRow copyWith({
+    String? id,
+    String? storeId,
+    String? shiftId,
+    String? kind,
+    int? amountClp,
+    Value<String?> note = const Value.absent(),
+    String? createdAt,
+    String? actorUserId,
+  }) => ShiftCashMovementRow(
+    id: id ?? this.id,
+    storeId: storeId ?? this.storeId,
+    shiftId: shiftId ?? this.shiftId,
+    kind: kind ?? this.kind,
+    amountClp: amountClp ?? this.amountClp,
+    note: note.present ? note.value : this.note,
+    createdAt: createdAt ?? this.createdAt,
+    actorUserId: actorUserId ?? this.actorUserId,
+  );
+  ShiftCashMovementRow copyWithCompanion(ShiftCashMovementsCompanion data) {
+    return ShiftCashMovementRow(
+      id: data.id.present ? data.id.value : this.id,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      shiftId: data.shiftId.present ? data.shiftId.value : this.shiftId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      amountClp: data.amountClp.present ? data.amountClp.value : this.amountClp,
+      note: data.note.present ? data.note.value : this.note,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      actorUserId: data.actorUserId.present
+          ? data.actorUserId.value
+          : this.actorUserId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ShiftCashMovementRow(')
+          ..write('id: $id, ')
+          ..write('storeId: $storeId, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('kind: $kind, ')
+          ..write('amountClp: $amountClp, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('actorUserId: $actorUserId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    storeId,
+    shiftId,
+    kind,
+    amountClp,
+    note,
+    createdAt,
+    actorUserId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ShiftCashMovementRow &&
+          other.id == this.id &&
+          other.storeId == this.storeId &&
+          other.shiftId == this.shiftId &&
+          other.kind == this.kind &&
+          other.amountClp == this.amountClp &&
+          other.note == this.note &&
+          other.createdAt == this.createdAt &&
+          other.actorUserId == this.actorUserId);
+}
+
+class ShiftCashMovementsCompanion
+    extends UpdateCompanion<ShiftCashMovementRow> {
+  final Value<String> id;
+  final Value<String> storeId;
+  final Value<String> shiftId;
+  final Value<String> kind;
+  final Value<int> amountClp;
+  final Value<String?> note;
+  final Value<String> createdAt;
+  final Value<String> actorUserId;
+  final Value<int> rowid;
+  const ShiftCashMovementsCompanion({
+    this.id = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.shiftId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.amountClp = const Value.absent(),
+    this.note = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.actorUserId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ShiftCashMovementsCompanion.insert({
+    required String id,
+    required String storeId,
+    required String shiftId,
+    required String kind,
+    required int amountClp,
+    this.note = const Value.absent(),
+    required String createdAt,
+    required String actorUserId,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       storeId = Value(storeId),
+       shiftId = Value(shiftId),
+       kind = Value(kind),
+       amountClp = Value(amountClp),
+       createdAt = Value(createdAt),
+       actorUserId = Value(actorUserId);
+  static Insertable<ShiftCashMovementRow> custom({
+    Expression<String>? id,
+    Expression<String>? storeId,
+    Expression<String>? shiftId,
+    Expression<String>? kind,
+    Expression<int>? amountClp,
+    Expression<String>? note,
+    Expression<String>? createdAt,
+    Expression<String>? actorUserId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (storeId != null) 'store_id': storeId,
+      if (shiftId != null) 'shift_id': shiftId,
+      if (kind != null) 'kind': kind,
+      if (amountClp != null) 'amount_clp': amountClp,
+      if (note != null) 'note': note,
+      if (createdAt != null) 'created_at': createdAt,
+      if (actorUserId != null) 'actor_user_id': actorUserId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ShiftCashMovementsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? storeId,
+    Value<String>? shiftId,
+    Value<String>? kind,
+    Value<int>? amountClp,
+    Value<String?>? note,
+    Value<String>? createdAt,
+    Value<String>? actorUserId,
+    Value<int>? rowid,
+  }) {
+    return ShiftCashMovementsCompanion(
+      id: id ?? this.id,
+      storeId: storeId ?? this.storeId,
+      shiftId: shiftId ?? this.shiftId,
+      kind: kind ?? this.kind,
+      amountClp: amountClp ?? this.amountClp,
+      note: note ?? this.note,
+      createdAt: createdAt ?? this.createdAt,
+      actorUserId: actorUserId ?? this.actorUserId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (shiftId.present) {
+      map['shift_id'] = Variable<String>(shiftId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (amountClp.present) {
+      map['amount_clp'] = Variable<int>(amountClp.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (actorUserId.present) {
+      map['actor_user_id'] = Variable<String>(actorUserId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ShiftCashMovementsCompanion(')
+          ..write('id: $id, ')
+          ..write('storeId: $storeId, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('kind: $kind, ')
+          ..write('amountClp: $amountClp, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('actorUserId: $actorUserId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -10766,6 +11280,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $StoreConfigEventsTable storeConfigEvents =
       $StoreConfigEventsTable(this);
+  late final $ShiftCashMovementsTable shiftCashMovements =
+      $ShiftCashMovementsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -10790,6 +11306,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     clockState,
     invoiceCustomers,
     storeConfigEvents,
+    shiftCashMovements,
   ];
 }
 
@@ -16094,6 +16611,278 @@ typedef $$StoreConfigEventsTableProcessedTableManager =
       StoreConfigEventRow,
       PrefetchHooks Function()
     >;
+typedef $$ShiftCashMovementsTableCreateCompanionBuilder =
+    ShiftCashMovementsCompanion Function({
+      required String id,
+      required String storeId,
+      required String shiftId,
+      required String kind,
+      required int amountClp,
+      Value<String?> note,
+      required String createdAt,
+      required String actorUserId,
+      Value<int> rowid,
+    });
+typedef $$ShiftCashMovementsTableUpdateCompanionBuilder =
+    ShiftCashMovementsCompanion Function({
+      Value<String> id,
+      Value<String> storeId,
+      Value<String> shiftId,
+      Value<String> kind,
+      Value<int> amountClp,
+      Value<String?> note,
+      Value<String> createdAt,
+      Value<String> actorUserId,
+      Value<int> rowid,
+    });
+
+class $$ShiftCashMovementsTableFilterComposer
+    extends Composer<_$AppDatabase, $ShiftCashMovementsTable> {
+  $$ShiftCashMovementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get shiftId => $composableBuilder(
+    column: $table.shiftId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountClp => $composableBuilder(
+    column: $table.amountClp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ShiftCashMovementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ShiftCashMovementsTable> {
+  $$ShiftCashMovementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get shiftId => $composableBuilder(
+    column: $table.shiftId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountClp => $composableBuilder(
+    column: $table.amountClp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ShiftCashMovementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ShiftCashMovementsTable> {
+  $$ShiftCashMovementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get storeId =>
+      $composableBuilder(column: $table.storeId, builder: (column) => column);
+
+  GeneratedColumn<String> get shiftId =>
+      $composableBuilder(column: $table.shiftId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get amountClp =>
+      $composableBuilder(column: $table.amountClp, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => column,
+  );
+}
+
+class $$ShiftCashMovementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ShiftCashMovementsTable,
+          ShiftCashMovementRow,
+          $$ShiftCashMovementsTableFilterComposer,
+          $$ShiftCashMovementsTableOrderingComposer,
+          $$ShiftCashMovementsTableAnnotationComposer,
+          $$ShiftCashMovementsTableCreateCompanionBuilder,
+          $$ShiftCashMovementsTableUpdateCompanionBuilder,
+          (
+            ShiftCashMovementRow,
+            BaseReferences<
+              _$AppDatabase,
+              $ShiftCashMovementsTable,
+              ShiftCashMovementRow
+            >,
+          ),
+          ShiftCashMovementRow,
+          PrefetchHooks Function()
+        > {
+  $$ShiftCashMovementsTableTableManager(
+    _$AppDatabase db,
+    $ShiftCashMovementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ShiftCashMovementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ShiftCashMovementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ShiftCashMovementsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> storeId = const Value.absent(),
+                Value<String> shiftId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> amountClp = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String> actorUserId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ShiftCashMovementsCompanion(
+                id: id,
+                storeId: storeId,
+                shiftId: shiftId,
+                kind: kind,
+                amountClp: amountClp,
+                note: note,
+                createdAt: createdAt,
+                actorUserId: actorUserId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String storeId,
+                required String shiftId,
+                required String kind,
+                required int amountClp,
+                Value<String?> note = const Value.absent(),
+                required String createdAt,
+                required String actorUserId,
+                Value<int> rowid = const Value.absent(),
+              }) => ShiftCashMovementsCompanion.insert(
+                id: id,
+                storeId: storeId,
+                shiftId: shiftId,
+                kind: kind,
+                amountClp: amountClp,
+                note: note,
+                createdAt: createdAt,
+                actorUserId: actorUserId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ShiftCashMovementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ShiftCashMovementsTable,
+      ShiftCashMovementRow,
+      $$ShiftCashMovementsTableFilterComposer,
+      $$ShiftCashMovementsTableOrderingComposer,
+      $$ShiftCashMovementsTableAnnotationComposer,
+      $$ShiftCashMovementsTableCreateCompanionBuilder,
+      $$ShiftCashMovementsTableUpdateCompanionBuilder,
+      (
+        ShiftCashMovementRow,
+        BaseReferences<
+          _$AppDatabase,
+          $ShiftCashMovementsTable,
+          ShiftCashMovementRow
+        >,
+      ),
+      ShiftCashMovementRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -16136,4 +16925,6 @@ class $AppDatabaseManager {
       $$InvoiceCustomersTableTableManager(_db, _db.invoiceCustomers);
   $$StoreConfigEventsTableTableManager get storeConfigEvents =>
       $$StoreConfigEventsTableTableManager(_db, _db.storeConfigEvents);
+  $$ShiftCashMovementsTableTableManager get shiftCashMovements =>
+      $$ShiftCashMovementsTableTableManager(_db, _db.shiftCashMovements);
 }

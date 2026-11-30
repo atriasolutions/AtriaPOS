@@ -49,6 +49,8 @@ export 'sale_line.dart';
 export 'sale_totals.dart';
 export 'shift.dart';
 export 'shift_cash_math.dart';
+export 'shift_cash_movement.dart';
+export 'shift_cash_movement_id.dart';
 export 'shift_id.dart';
 export 'stock_movement_id.dart';
 export 'scan_session.dart';

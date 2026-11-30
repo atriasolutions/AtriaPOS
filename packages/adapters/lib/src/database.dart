@@ -79,6 +79,21 @@ class Shifts extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+@DataClassName('ShiftCashMovementRow')
+class ShiftCashMovements extends Table {
+  TextColumn get id => text()();
+  TextColumn get storeId => text()();
+  TextColumn get shiftId => text()();
+  TextColumn get kind => text()();
+  IntColumn get amountClp => integer()();
+  TextColumn get note => text().nullable()();
+  TextColumn get createdAt => text()();
+  TextColumn get actorUserId => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DataClassName('SaleRow')
 class Sales extends Table {
   TextColumn get id => text()();
@@ -339,12 +354,13 @@ class DteFolioCounters extends Table {
   ClockState,
   InvoiceCustomers,
   StoreConfigEvents,
+  ShiftCashMovements,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 26;
+  int get schemaVersion => 27;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -520,6 +536,9 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
           if (from < 26) {
             await m.createTable(storeConfigEvents);
             await m.addColumn(stockMovements, stockMovements.lotExpiry);
+          }
+          if (from < 27) {
+            await m.createTable(shiftCashMovements);
           }
         },
       );

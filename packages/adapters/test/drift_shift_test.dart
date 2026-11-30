@@ -20,6 +20,7 @@ void main() {
   late AddCartLine addCartLine;
   late ConfirmCheckout confirmCheckout;
   late DriftCollaboratorRepository collaborators;
+  late DriftShiftCashMovementRepository cashMovements;
 
   setUp(() async {
     db = AppDatabase(NativeDatabase.memory());
@@ -27,12 +28,18 @@ void main() {
     sales = DriftSaleRepository(db);
     products = DriftProductRepository(db);
     movements = DriftStockMovementRepository(db);
+    cashMovements = DriftShiftCashMovementRepository(db);
     carts = InMemoryCartRepository();
     collaborators = DriftCollaboratorRepository(db);
     await driftSeedDefaultSeller(collaborators, storeId);
     openShift = OpenShift(shifts);
     final sessions = InMemorySessionProvider.supervisor();
-    closeShift = CloseShift(shifts, sales, sessions);
+    closeShift = CloseShift(
+      shifts,
+      sales,
+      cashMovements,
+      sessions,
+    );
     createProduct = CreateProduct(products, sessions);
     createCart = CreateCart(carts, shifts, sessions);
     addCartLine = AddCartLine(carts, products, sessions);
@@ -91,5 +98,28 @@ void main() {
     final report = await closeShift(storeId, shift.id, 51000);
     expect(report.expectedCashClp, 51000);
     expect(report.salesTotalClp, 1000);
+  });
+
+  test('SC-172-DRIFT movimiento persiste y lista', () async {
+    final shift = await openShift(storeId, 5000);
+    final record = RecordShiftCashMovement(
+      shifts,
+      sales,
+      cashMovements,
+      InMemorySessionProvider.supervisor(),
+    );
+  final movement = await record(
+      RecordShiftCashMovementInput(
+        storeId: storeId,
+        shiftId: shift.id,
+        kind: ShiftCashMovementKind.ingreso,
+        amountClp: 1500,
+        note: 'Cambio',
+      ),
+    );
+    final listed = await cashMovements.listByShift(storeId, shift.id);
+    expect(listed, hasLength(1));
+    expect(listed.first.id, movement.id);
+    expect(listed.first.amountClp, 1500);
   });
 }

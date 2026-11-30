@@ -2,6 +2,7 @@ import '../domain/domain.dart';
 import 'auth_helpers.dart';
 import 'ports/sale_repository.dart';
 import 'ports/session_provider.dart';
+import 'ports/shift_cash_movement_repository.dart';
 import 'ports/shift_repository.dart';
 import 'ports/trusted_clock.dart';
 
@@ -24,11 +25,17 @@ class ShiftCloseReport {
 }
 
 class CloseShift {
-  CloseShift(this._shifts, this._sales, this._sessions, [TrustedClock? clock])
-      : _clock = clock ?? MutableTrustedClock();
+  CloseShift(
+    this._shifts,
+    this._sales,
+    this._movements,
+    this._sessions, [
+    TrustedClock? clock,
+  ]) : _clock = clock ?? MutableTrustedClock();
 
   final ShiftRepository _shifts;
   final SaleRepository _sales;
+  final ShiftCashMovementRepository _movements;
   final SessionProvider _sessions;
   final TrustedClock _clock;
 
@@ -53,9 +60,13 @@ class CloseShift {
     }
 
     final sales = await _sales.listByShift(storeId, shiftId);
+    final cashMovements = await _movements.listByShift(storeId, shiftId);
     final salesTotalClp = shiftSalesTotalClp(sales);
-    final expectedCashClp =
-        shiftExpectedCashClp(shift.openingCashClp, sales);
+    final expectedCashClp = shiftExpectedCashClp(
+      shift.openingCashClp,
+      sales,
+      cashMovements,
+    );
     final differenceClp = countedCashClp - expectedCashClp;
 
     final closedAt = _clock.now();

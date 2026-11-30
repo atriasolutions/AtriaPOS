@@ -185,6 +185,22 @@ Factura (SLICE-93, RF-097, plantilla con `invoiceCheckout`):
 
 Métodos: `EFECTIVO`, `DEBITO`, `CREDITO`, `OTRO`. Débito y crédito registran el cobro; no mueven el efectivo esperado del turno (SLICE-145).
 
+**Pago combinado (DEC-069, SLICE-170/171):**
+
+```json
+{
+  "sellerCode": "V01",
+  "payments": [
+    { "method": "EFECTIVO", "amountClp": 25000 },
+    { "method": "DEBITO", "amountClp": 25000 }
+  ],
+  "changeClp": 0,
+  "documentType": "BOLETA"
+}
+```
+
+Válido también con `FACTURA` + `invoiceReceiver`. `payments` es lista de 1…n; `changeClp` = suma montos − total venta.
+
 **Response 201 (SLICE-3)**
 
 ```json
@@ -414,10 +430,18 @@ Sin turno → `NO_ENCONTRADO`.
   "countedCashClp": 150000,
   "differenceClp": 1500,
   "salesTotalClp": 98500,
+  "paymentTotalsClp": {
+    "EFECTIVO": 40000,
+    "DEBITO": 35000,
+    "CREDITO": 23500,
+    "OTRO": 0
+  },
   "openedAt": "2026-03-18T12:00:00.000Z",
   "closedAt": "2026-03-18T21:00:00.000Z"
 }
 ```
+
+`paymentTotalsClp` y efectivo esperado con movimientos RF-042: **SLICE-174** (borrador contrato).
 
 **Tests comportamiento (RF-040, RF-041)**
 
@@ -1129,6 +1153,46 @@ Campos opcionales: `sellerCode`, `firstName`, `lastName`, `active`.
 
 ---
 
+## API-012 — Movimientos de efectivo en turno (RF-042, SLICE-172)
+
+Solo **supervisor** o **dueño** con turno abierto. Cajero sin acceso de registro en v1 (DEC-070).
+
+### `POST /v0/stores/{storeId}/shifts/{shiftId}/cash-movements`
+
+```json
+{
+  "kind": "RETIRO",
+  "amountClp": 10000,
+  "note": "Compra insumos mostrador"
+}
+```
+
+`kind`: `RETIRO` | `INGRESO`. `note` opcional (máx. 200 caracteres).
+
+**Response 201**
+
+```json
+{
+  "id": "scm_01",
+  "shiftId": "shift_01",
+  "kind": "RETIRO",
+  "amountClp": 10000,
+  "note": "Compra insumos mostrador",
+  "createdAt": "2026-11-30T18:00:00.000Z",
+  "actorUserId": "usr_sup"
+}
+```
+
+Errores: turno cerrado → `VALIDACION`; retiro dejaría efectivo esperado negativo → `VALIDACION`; monto ≤ 0 → `VALIDACION`; sin permiso → `PROHIBIDO`.
+
+### `GET /v0/stores/{storeId}/shifts/{shiftId}/cash-movements`
+
+**Response 200** — lista ordenada por `createdAt` del turno indicado.
+
+**Tests:** SC-172-01…06 en `shift_cash_movement_test` / `shift_cash_movement_auth_test`; SC-172-DRIFT en `drift_shift_test`.
+
+---
+
 ### Companion LAN (RF-098, SLICE-96+)
 
 Servidor embebido en `pos_app`; **HTTPS** en producción (DEC-059, SLICE-109), puerto **8765**; prefijo API `/v0/`.
@@ -1241,6 +1305,7 @@ Mismo mensaje WS `scan` para los tres modos; la pantalla o sesión activa define
 | RF-010, RF-011 | API-001 |
 | RF-030–032, RF-082, RF-084 | API-002 |
 | RF-040–041 | API-003 |
+| RF-042 | API-012 |
 | RF-020–021, RF-085, RF-088, RF-094 | API-004 |
 | RF-051 | API-005 |
 | RF-002 | API-006 |

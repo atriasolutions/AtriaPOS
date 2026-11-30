@@ -34,6 +34,44 @@ class CloseShiftRequest {
   final int countedCashClp;
 }
 
+class RecordShiftCashMovementRequest {
+  const RecordShiftCashMovementRequest({
+    required this.kind,
+    required this.amountClp,
+    this.note,
+  });
+
+  final String kind;
+  final int amountClp;
+  final String? note;
+}
+
+class ShiftCashMovementResponse {
+  const ShiftCashMovementResponse({
+    required this.id,
+    required this.shiftId,
+    required this.kind,
+    required this.amountClp,
+    required this.createdAt,
+    required this.actorUserId,
+    this.note,
+  });
+
+  final String id;
+  final String shiftId;
+  final String kind;
+  final int amountClp;
+  final String? note;
+  final String createdAt;
+  final String actorUserId;
+}
+
+class ListShiftCashMovementsResponse {
+  const ListShiftCashMovementsResponse({required this.items});
+
+  final List<ShiftCashMovementResponse> items;
+}
+
 class CloseShiftResponse {
   const CloseShiftResponse({
     required this.expectedCashClp,

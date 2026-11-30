@@ -154,6 +154,7 @@ class PosComposition {
     final sales = DriftSaleRepository(db);
     final movements = DriftStockMovementRepository(db);
     final shifts = DriftShiftRepository(db);
+    final shiftCashMovements = DriftShiftCashMovementRepository(db);
     final collaborators = DriftCollaboratorRepository(db);
     final dteQueue = DriftDteQueueRepository(db);
     final certificateStore =
@@ -228,6 +229,7 @@ class PosComposition {
       shiftService: ShiftService(
         shiftRepository: shifts,
         saleRepository: sales,
+        shiftCashMovementRepository: shiftCashMovements,
         sessionProvider: sessions,
         clock: trustedClock,
       ),
