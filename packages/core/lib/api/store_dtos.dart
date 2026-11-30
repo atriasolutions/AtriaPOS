@@ -73,6 +73,7 @@ class StoreOperationalOverridesDto {
     this.trackExpiryOnReceipt,
     this.inventoryCloseEnabled,
     this.dteEnabled,
+    this.barcodeRequired,
   });
 
   final bool? sellerCodeRequired;
@@ -82,6 +83,7 @@ class StoreOperationalOverridesDto {
   final bool? trackExpiryOnReceipt;
   final bool? inventoryCloseEnabled;
   final bool? dteEnabled;
+  final bool? barcodeRequired;
 }
 
 class StoreOperationalConfigResponse {
@@ -107,6 +109,7 @@ class PatchStoreOperationalConfigRequest {
     this.trackExpiryOnReceipt,
     this.inventoryCloseEnabled,
     this.dteEnabled,
+    this.barcodeRequired,
   });
 
   final bool? sellerCodeRequired;
@@ -116,6 +119,7 @@ class PatchStoreOperationalConfigRequest {
   final bool? trackExpiryOnReceipt;
   final bool? inventoryCloseEnabled;
   final bool? dteEnabled;
+  final bool? barcodeRequired;
 }
 
 class StoreOperationalPresetItemResponse {

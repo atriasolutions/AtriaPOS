@@ -868,7 +868,7 @@ Tienda inexistente → `NO_ENCONTRADO` (404).
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "templateId": "ATRIA_POS",
   "overrides": {
     "sellerCodeRequired": null,
@@ -877,7 +877,8 @@ Tienda inexistente → `NO_ENCONTRADO` (404).
     "receiptRequiresGuiaLote": null,
     "trackExpiryOnReceipt": false,
     "inventoryCloseEnabled": null,
-    "dteEnabled": null
+    "dteEnabled": null,
+    "barcodeRequired": null
   },
   "effectiveFeatures": ["auditTrail", "closeShift", "..."]
 }
@@ -889,7 +890,7 @@ Solo lectura para cualquier sesión con acceso a la tienda activa; tienda inexis
 
 ### `PATCH /v0/stores/{storeId}/store-operational-config` (RF-099)
 
-Solo **DUENO** (`gestionarConfigTienda`). Body parcial con flags v1. Persiste merge; dejar de emitir DTE con cola pendiente → `VALIDACION`.
+Solo **DUENO** (`gestionarConfigTienda`). Body parcial con flags v1/v2 (`barcodeRequired` desde SLICE-191). Persiste merge; dejar de emitir DTE con cola pendiente → `VALIDACION`.
 
 **Tests:** `SC-099-02`
 

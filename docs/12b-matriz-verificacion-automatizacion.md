@@ -264,6 +264,7 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-187-API-01…03 | RF-099 | ✅ | RF-099 presets | — | `store_operational_preset_api_test` |
 | SC-188-UI-01 | RF-099 | — | RF-099 presets | ✅ | `store_operational_preset_ui_e2e_test` |
 | SC-190-DOC-01…06 | RF-100 | — | Gate R7 catálogo barrio | — | `slice_190_gate_catalogo_barrio.md`; DEC-073; doc 27 |
+| SC-191-01…04 | RF-010, RF-099 | ✅ | barcodeRequired | — | `create_product_test`, `store_operational_config_resolver_test`, `store_operational_config_api_test` |
 | SC-188-01 | RF-070 | ✅ | auditoría CONFIG | — | `get_audit_trail_config_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

@@ -76,6 +76,15 @@ final storeConfigToggleDefs = <StoreConfigToggleDef>[
     overrideValue: _transbankOverride,
   ),
   StoreConfigToggleDef(
+    key: Key('store_config_barcode_required'),
+    section: StoreConfigSection.inventario,
+    title: 'Código de barras obligatorio',
+    subtitle: 'Exige código de barras al crear productos nuevos.',
+    feature: 'barcodeRequiredCatalog',
+    patch: _barcodeRequiredPatch,
+    overrideValue: _barcodeRequiredOverride,
+  ),
+  StoreConfigToggleDef(
     key: Key('store_config_guia_lote'),
     section: StoreConfigSection.inventario,
     title: 'Guía y lote en ingreso',
@@ -134,6 +143,9 @@ PatchStoreOperationalConfigRequest _invoicePatch(bool v) =>
 PatchStoreOperationalConfigRequest _transbankPatch(bool v) =>
     PatchStoreOperationalConfigRequest(transbankEnabled: v);
 
+PatchStoreOperationalConfigRequest _barcodeRequiredPatch(bool v) =>
+    PatchStoreOperationalConfigRequest(barcodeRequired: v);
+
 PatchStoreOperationalConfigRequest _guiaPatch(bool v) =>
     PatchStoreOperationalConfigRequest(receiptRequiresGuiaLote: v);
 
@@ -150,6 +162,9 @@ bool? _sellerOverride(StoreOperationalOverridesDto? o) => o?.sellerCodeRequired;
 bool? _invoiceOverride(StoreOperationalOverridesDto? o) =>
     o?.invoiceCheckoutEnabled;
 bool? _transbankOverride(StoreOperationalOverridesDto? o) => o?.transbankEnabled;
+bool? _barcodeRequiredOverride(StoreOperationalOverridesDto? o) =>
+    o?.barcodeRequired;
+
 bool? _guiaOverride(StoreOperationalOverridesDto? o) =>
     o?.receiptRequiresGuiaLote;
 bool? _expiryOverride(StoreOperationalOverridesDto? o) =>

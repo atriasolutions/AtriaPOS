@@ -238,6 +238,7 @@ class PosComposition {
       productService: ProductService(
         repository: products,
         sessionProvider: sessions,
+        storeRepository: storeRepo,
       ),
       shiftService: ShiftService(
         shiftRepository: shifts,

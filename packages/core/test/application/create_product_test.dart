@@ -13,6 +13,17 @@ void main() {
     createProduct = CreateProduct(repository, sessions);
   });
 
+  test('SC-191-03 sin store repo permite crear sin barcode', () async {
+    final product = await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Sin politica',
+        salePriceClp: 100,
+      ),
+    );
+    expect(product.barcode, isNull);
+  });
+
   test('SC-010-01 crea producto válido con stock inicial', () async {
     final product = await createProduct(
       const CreateProductInput(
@@ -61,5 +72,62 @@ void main() {
       ),
       throwsA(isA<ConflictFailure>()),
     );
+  });
+
+  group('SC-191-02 barcode obligatorio por tienda', () {
+    late InMemoryStoreRepository stores;
+    late InMemorySessionProvider sessions;
+
+    setUp(() {
+      stores = InMemoryStoreRepository();
+      sessions = InMemorySessionProvider.supervisor();
+    });
+
+    test('rechaza sin barcode', () async {
+      var store = Store.create(
+        id: storeId,
+        rutRaw: '76123456-0',
+        legalName: 'Demo',
+        businessLine: 'Retail',
+      );
+      store = store.withOperationalOverrides(
+        const StoreOperationalOverrides(barcodeRequired: true),
+      );
+      await stores.save(store);
+      final withPolicy = CreateProduct(repository, sessions, stores);
+      await expectLater(
+        withPolicy(
+          const CreateProductInput(
+            storeId: storeId,
+            name: 'Falta barcode',
+            salePriceClp: 100,
+          ),
+        ),
+        throwsA(isA<ValidationFailure>()),
+      );
+    });
+
+    test('acepta con barcode', () async {
+      var store = Store.create(
+        id: storeId,
+        rutRaw: '76123456-0',
+        legalName: 'Demo',
+        businessLine: 'Retail',
+      );
+      store = store.withOperationalOverrides(
+        const StoreOperationalOverrides(barcodeRequired: true),
+      );
+      await stores.save(store);
+      final withPolicy = CreateProduct(repository, sessions, stores);
+      final product = await withPolicy(
+        const CreateProductInput(
+          storeId: storeId,
+          name: 'Con barcode',
+          salePriceClp: 100,
+          barcode: '7801234567890',
+        ),
+      );
+      expect(product.barcode, '7801234567890');
+    });
   });
 }

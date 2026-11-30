@@ -18,6 +18,7 @@ enum PosFeature {
   transbankIntegration('transbankIntegration'),
   trackExpiryOnReceipt('trackExpiryOnReceipt'),
   storeOperationalConfig('storeOperationalConfig'),
+  barcodeRequiredCatalog('barcodeRequiredCatalog'),
   ;
 
   const PosFeature(this.apiValue);

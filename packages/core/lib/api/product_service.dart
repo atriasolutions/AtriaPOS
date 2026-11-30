@@ -8,17 +8,21 @@ class ProductService {
   factory ProductService({
     ProductRepository? repository,
     SessionProvider? sessionProvider,
+    StoreRepository? storeRepository,
   }) {
     final repo = repository ?? InMemoryProductRepository();
     final sessions =
         sessionProvider ?? InMemorySessionProvider.supervisor();
-    return ProductService._(repo, sessions);
+    return ProductService._(repo, sessions, storeRepository);
   }
 
-  ProductService._(ProductRepository repository, SessionProvider sessions)
-      : _repository = repository,
+  ProductService._(
+    ProductRepository repository,
+    SessionProvider sessions,
+    StoreRepository? storeRepository,
+  )   : _repository = repository,
         _sessions = sessions,
-        _create = CreateProduct(repository, sessions),
+        _create = CreateProduct(repository, sessions, storeRepository),
         _search = SearchProducts(repository),
         _list = ListStoreProducts(repository, sessions),
         _listLowStockAlerts = ListLowStockAlerts(repository, sessions);

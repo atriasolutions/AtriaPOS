@@ -2,6 +2,7 @@ import '../domain/domain.dart';
 import 'auth_helpers.dart';
 import 'ports/product_repository.dart';
 import 'ports/session_provider.dart';
+import 'ports/store_repository.dart';
 
 class CreateProductInput {
   const CreateProductInput({
@@ -24,16 +25,22 @@ class CreateProductInput {
 }
 
 class CreateProduct {
-  CreateProduct(this._repository, this._sessions);
+  CreateProduct(
+    this._repository,
+    this._sessions, [
+    StoreRepository? stores,
+  ]) : _stores = stores;
 
   final ProductRepository _repository;
   final SessionProvider _sessions;
+  final StoreRepository? _stores;
 
   Future<Product> call(CreateProductInput input) async {
     AuthPolicy.require(
       requireActiveSession(_sessions),
       Permission.configurarCatalogo,
     );
+    await _enforceBarcodePolicy(input);
     if (input.barcode != null && input.barcode!.trim().isNotEmpty) {
       final existing = await _repository.findByBarcode(
         input.storeId,
@@ -60,5 +67,20 @@ class CreateProduct {
 
     await _repository.save(product);
     return product;
+  }
+
+  Future<void> _enforceBarcodePolicy(CreateProductInput input) async {
+    final stores = _stores;
+    if (stores == null) return;
+    final store = await stores.findById(input.storeId);
+    if (store == null) return;
+    final template = StoreOperationalConfigResolver.effectiveTemplate(store);
+    if (!template.hasFeature(PosFeature.barcodeRequiredCatalog)) return;
+    final barcode = input.barcode?.trim() ?? '';
+    if (barcode.isEmpty) {
+      throw const ValidationFailure(
+        'El código de barras es obligatorio en esta tienda',
+      );
+    }
   }
 }

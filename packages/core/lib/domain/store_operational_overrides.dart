@@ -13,9 +13,10 @@ class StoreOperationalOverrides {
     this.trackExpiryOnReceipt,
     this.inventoryCloseEnabled,
     this.dteEnabled,
+    this.barcodeRequired,
   });
 
-  static const int currentSchemaVersion = 1;
+  static const int currentSchemaVersion = 2;
 
   final int schemaVersion;
   final bool? sellerCodeRequired;
@@ -25,6 +26,7 @@ class StoreOperationalOverrides {
   final bool? trackExpiryOnReceipt;
   final bool? inventoryCloseEnabled;
   final bool? dteEnabled;
+  final bool? barcodeRequired;
 
   static const StoreOperationalOverrides empty = StoreOperationalOverrides();
 
@@ -41,6 +43,7 @@ class StoreOperationalOverrides {
       inventoryCloseEnabled:
           patch.inventoryCloseEnabled ?? inventoryCloseEnabled,
       dteEnabled: patch.dteEnabled ?? dteEnabled,
+      barcodeRequired: patch.barcodeRequired ?? barcodeRequired,
     );
   }
 
@@ -57,6 +60,7 @@ class StoreOperationalOverrides {
         if (inventoryCloseEnabled != null)
           'inventoryCloseEnabled': inventoryCloseEnabled,
         if (dteEnabled != null) 'dteEnabled': dteEnabled,
+        if (barcodeRequired != null) 'barcodeRequired': barcodeRequired,
       };
 
   static StoreOperationalOverrides? parseJsonString(String? raw) {
@@ -95,6 +99,7 @@ class StoreOperationalOverrides {
       trackExpiryOnReceipt: readBool('trackExpiryOnReceipt'),
       inventoryCloseEnabled: readBool('inventoryCloseEnabled'),
       dteEnabled: readBool('dteEnabled'),
+      barcodeRequired: readBool('barcodeRequired'),
     );
   }
 

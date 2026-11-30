@@ -285,6 +285,7 @@ class StoreService {
         trackExpiryOnReceipt: o.trackExpiryOnReceipt,
         inventoryCloseEnabled: o.inventoryCloseEnabled,
         dteEnabled: o.dteEnabled,
+        barcodeRequired: o.barcodeRequired,
       ),
       effectiveFeatures: features,
     );
@@ -301,6 +302,7 @@ class StoreService {
       trackExpiryOnReceipt: request.trackExpiryOnReceipt,
       inventoryCloseEnabled: request.inventoryCloseEnabled,
       dteEnabled: request.dteEnabled,
+      barcodeRequired: request.barcodeRequired,
     );
   }
 }

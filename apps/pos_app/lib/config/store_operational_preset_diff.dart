@@ -21,6 +21,11 @@ List<String> buildPresetDiffLines({
   compare('Código vendedor en cobro', patch.sellerCodeRequired, current?.sellerCodeRequired);
   compare('Factura en cobro', patch.invoiceCheckoutEnabled, current?.invoiceCheckoutEnabled);
   compare('Transbank integrado', patch.transbankEnabled, current?.transbankEnabled);
+  compare(
+    'Código de barras obligatorio',
+    patch.barcodeRequired,
+    current?.barcodeRequired,
+  );
   compare('Guía y lote en ingreso', patch.receiptRequiresGuiaLote, current?.receiptRequiresGuiaLote);
   compare('Caducidad en ingreso', patch.trackExpiryOnReceipt, current?.trackExpiryOnReceipt);
   compare('Cierre de inventario', patch.inventoryCloseEnabled, current?.inventoryCloseEnabled);

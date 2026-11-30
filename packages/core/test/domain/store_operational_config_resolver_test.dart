@@ -34,4 +34,18 @@ void main() {
     final tpl = StoreOperationalConfigResolver.effectiveTemplate(store);
     expect(tpl.hasFeature(PosFeature.sellerCodeCheckout), isTrue);
   });
+
+  test('SC-191-01 barcodeRequired activa feature', () {
+    var store = Store.create(
+      id: 'store_01',
+      rutRaw: '76123456-0',
+      legalName: 'Demo',
+      businessLine: 'Retail',
+    );
+    store = store.withOperationalOverrides(
+      const StoreOperationalOverrides(barcodeRequired: true),
+    );
+    final tpl = StoreOperationalConfigResolver.effectiveTemplate(store);
+    expect(tpl.hasFeature(PosFeature.barcodeRequiredCatalog), isTrue);
+  });
 }

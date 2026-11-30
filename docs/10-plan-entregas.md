@@ -234,6 +234,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 188 | SLICE-188 | POS | UI aplicar preset dueño | RF-099 | SC-188-UI-* ✅ |
 | 189 | SLICE-189 | POS | Tema oscuro + preferencia local | RF-075 | SC-189-UI-* ✅ |
 | 190 | SLICE-190 | Docs | Gate R7 catálogo barrio | RF-100 | SC-190-DOC-* ✅ |
+| 191 | SLICE-191 | Core | Override barcodeRequired | RF-010, RF-099 | SC-191-* ✅ |
 
 Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183 y **190 (R7)** cerrados en documentación; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191.
 
