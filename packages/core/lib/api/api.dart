@@ -24,3 +24,5 @@ export 'report_dtos.dart';
 export 'report_service.dart';
 export 'fiscal_dtos.dart';
 export 'fiscal_service.dart';
+export 'payment_terminal_dtos.dart';
+export 'payment_terminal_service.dart';

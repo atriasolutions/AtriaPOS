@@ -76,6 +76,20 @@ class CertificateNotConfiguredFailure extends PosFailure {
   String get code => 'CERT_NO_CONFIGURADO';
 }
 
+class PaymentTerminalRejectedFailure extends PosFailure {
+  const PaymentTerminalRejectedFailure(super.message);
+
+  @override
+  String get code => 'PAGO_RECHAZADO';
+}
+
+class PaymentTerminalTimeoutFailure extends PosFailure {
+  const PaymentTerminalTimeoutFailure(super.message);
+
+  @override
+  String get code => 'TIMEOUT';
+}
+
 class CertificateExpiredFailure extends PosFailure {
   const CertificateExpiredFailure(super.message);
 

@@ -109,5 +109,8 @@ export 'remove_cart_line.dart';
 export 'search_products.dart';
 export 'list_store_products.dart';
 export 'list_low_stock_alerts.dart';
+export 'charge_payment_terminal.dart';
+export 'ports/payment_terminal_gateway.dart';
+export 'fakes/fake_payment_terminal_gateway.dart';
 export 'end_session.dart';
 export 'update_cart_line_quantity.dart';

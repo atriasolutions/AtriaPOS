@@ -12,7 +12,7 @@ Con `transbankEnabled` en perfil tienda, el cajero cobra con **terminal sandbox*
 - Ola 1 y Ola 2 cerradas en código (`main`).
 - Gate Ola 3 (SLICE-183) y [DEC-072](decisiones/DEC-072-transbank-r6.md).
 - Runbook: [`runbooks/transbank-piloto-sandbox.md`](../runbooks/transbank-piloto-sandbox.md).
-- Borrador contrato: **API-015** en doc 07.
+- Contrato **API-015** en doc 07 (core SLICE-184; adapter SLICE-185).
 
 ## Slices y DoD
 

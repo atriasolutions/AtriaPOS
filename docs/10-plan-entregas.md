@@ -227,7 +227,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 181 | SLICE-181 | Core | Alertas stock bajo | RF-022 | SC-181-* ✅ |
 | 182 | SLICE-182 | POS | UI alertas stock | RF-022 | SC-182-UI-* ✅ |
 | 183 | SLICE-183 | Docs/Ops | Gate Transbank + runbook | — | SC-183-DOC-* ✅ |
-| 184 | SLICE-184 | Core | Puerto terminal pago | RF-099 | SC-184-* |
+| 184 | SLICE-184 | Core | Puerto terminal pago | RF-099 | SC-184-* ✅ |
 | 185 | SLICE-185 | Adapters | Driver Transbank sandbox | RF-099 | SC-185-* |
 | 186 | SLICE-186 | POS | UI cobro con terminal | RF-099 | SC-186-UI-* |
 | 187 | SLICE-187 | Core/Docs | Presets rubro fase 2 | RF-099 | SC-187-* |

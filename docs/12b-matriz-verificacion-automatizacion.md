@@ -255,5 +255,8 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-181-API-01…02 | RF-022 | ✅ | API-014 | — | `low_stock_alerts_api_test` |
 | SC-182-UI-01…04 | RF-022 | — | API-014 | ✅ | `low_stock_alerts_ui_e2e_test` |
 | SC-183-DOC-01…06 | — | — | API-015 (borrador) | — | Gate Ola 3; DEC-072; runbook Transbank |
+| SC-184-01…02 | RF-099 | ✅ | API-015 | — | `payment_terminal_gateway_test` |
+| SC-184-03 | RF-099 | ✅ | API-015 | — | `charge_payment_terminal_test` |
+| SC-184-API-01…02 | RF-099 | ✅ | API-015 | — | `payment_terminal_api_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

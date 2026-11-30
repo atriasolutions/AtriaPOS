@@ -1288,9 +1288,27 @@ Tras **checkout** exitoso, `CheckoutResponse.lowStockAlertsAfterSale` incluye al
 
 ---
 
-## API-015 — Terminal de pago (RF-099, SLICE-184+) [borrador Gate 183]
+## API-015 — Terminal de pago (RF-099, SLICE-184)
 
-Contrato **in-process** (DEC-005). Feature efectiva: `transbankIntegration` del perfil tienda (DEC-067). Si OFF, no se invoca.
+Contrato **in-process** (DEC-005). Feature efectiva: `transbankIntegration` del perfil tienda (DEC-067 / override `transbankEnabled`). Si OFF → `403 PROHIBIDO`. Permiso sesión: `vender`.
+
+### `PaymentTerminalService.chargeTerminal`
+
+**Input** (`ChargeTerminalRequest`; `storeId` en parámetro):
+
+```json
+{
+  "saleDraftId": "cart_abc",
+  "amountClp": 15000,
+  "paymentMethodHint": "DEBITO"
+}
+```
+
+**Response 200** (`PaymentTerminalChargeResponse`): mismo shape que salida aprobada del gateway.
+
+**Errores HTTP:** `400 VALIDACION`, `401` sesión, `402 PAGO_RECHAZADO`, `403 PROHIBIDO`, `404` tienda, `504 TIMEOUT`.
+
+Implementación: `ChargePaymentTerminal` → `PaymentTerminalGateway`.
 
 ### `PaymentTerminalGateway.charge`
 
@@ -1327,7 +1345,9 @@ Contrato **in-process** (DEC-005). Feature efectiva: `transbankIntegration` del 
 - `voucherRef` en auditoría categoría **PAGOS** (conciliación v1 manual).
 - No sustituye medios manuales `cardPaymentCheckout`.
 
-**Tests planificados:** SC-184-01…02 (`payment_terminal_gateway_test`), SC-185-01 adapter sandbox mockeado.
+**Tests:** SC-184-01…03 (`payment_terminal_gateway_test`, `charge_payment_terminal_test`), SC-184-API-01/02 (`payment_terminal_api_test`). SLICE-185: adapter sandbox mockeado (`SC-185-01`).
+
+**Fuera de alcance SLICE-184:** confirmar checkout tras `APROBADO` (SLICE-186+); integración UI terminal.
 
 ---
 
@@ -1454,4 +1474,4 @@ Mismo mensaje WS `scan` para los tres modos; la pantalla o sesión activa define
 | RF-083 | API-011 |
 | RF-062 | API-013 |
 | RF-022 | API-014 |
-| RF-099 (terminal) | API-015 (borrador) |
+| RF-099 (terminal) | API-015 |
