@@ -25,6 +25,8 @@ class InventoryService {
     final sessions =
         sessionProvider ?? InMemorySessionProvider.supervisor();
     final adjustStock = AdjustStock(products, movements, sessions);
+    final listReceiptHistory =
+        ListProductReceiptHistory(products, movements, sessions);
     return InventoryService._(
       stores,
       products,
@@ -40,6 +42,7 @@ class InventoryService {
         inventoryCloses,
         sessions,
       ),
+      listReceiptHistory,
     );
   }
 
@@ -51,6 +54,7 @@ class InventoryService {
     AdjustStock adjustStock,
     GetInventoryClosePreview getPreview,
     CloseInventory closeInventory,
+    ListProductReceiptHistory listReceiptHistory,
   )   : _getStock = GetProductStock(products),
         _adjustStock = adjustStock,
         _recordStockReceipt = RecordStockReceipt(
@@ -60,13 +64,62 @@ class InventoryService {
           sessions,
         ),
         _getInventoryClosePreview = getPreview,
-        _closeInventory = closeInventory;
+        _closeInventory = closeInventory,
+        _listReceiptHistory = listReceiptHistory;
 
   final GetProductStock _getStock;
   final AdjustStock _adjustStock;
   final RecordStockReceipt _recordStockReceipt;
   final GetInventoryClosePreview _getInventoryClosePreview;
   final CloseInventory _closeInventory;
+  final ListProductReceiptHistory _listReceiptHistory;
+
+  Future<ApiResult<ListProductReceiptHistoryResponse>> listProductReceiptHistory(
+    StoreId storeId,
+    ProductId productId,
+  ) async {
+    try {
+      final items = await _listReceiptHistory(storeId, productId);
+      return ApiSuccess(
+        ListProductReceiptHistoryResponse(
+          productId: productId,
+          items: items
+              .map(
+                (i) => ProductReceiptHistoryItemResponse(
+                  movementId: i.movementId,
+                  quantity: i.quantity,
+                  receivedAt: i.receivedAt.toIso8601String(),
+                  guideRef: i.guideRef,
+                  lotRef: i.lotRef,
+                  lotExpiry: i.lotExpiry?.toIso8601String(),
+                ),
+              )
+              .toList(),
+        ),
+        statusCode: 200,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
 
   Future<ApiResult<StockResponse>> getProductStock(
     StoreId storeId,

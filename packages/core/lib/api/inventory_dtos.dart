@@ -1,3 +1,31 @@
+class ProductReceiptHistoryItemResponse {
+  const ProductReceiptHistoryItemResponse({
+    required this.movementId,
+    required this.quantity,
+    required this.receivedAt,
+    this.guideRef,
+    this.lotRef,
+    this.lotExpiry,
+  });
+
+  final String movementId;
+  final int quantity;
+  final String receivedAt;
+  final String? guideRef;
+  final String? lotRef;
+  final String? lotExpiry;
+}
+
+class ListProductReceiptHistoryResponse {
+  const ListProductReceiptHistoryResponse({
+    required this.productId,
+    required this.items,
+  });
+
+  final String productId;
+  final List<ProductReceiptHistoryItemResponse> items;
+}
+
 class StockResponse {
   const StockResponse({
     required this.productId,

@@ -9,6 +9,7 @@ import '../export/qr_labels_pdf.dart';
 import '../menu/pos_menu_ui.dart';
 import '../util/api_failure_handler.dart';
 import 'product_create_screen.dart';
+import 'product_detail_screen.dart';
 import 'store_product_categories_screen.dart';
 
 class ProductStockListScreen extends StatefulWidget {
@@ -214,7 +215,27 @@ class _ProductStockListScreenState extends State<ProductStockListScreen> {
                             subtitle: Text(
                               '\$${p.salePriceClp} · stock ${p.stock}',
                             ),
-                            secondary: const Icon(Icons.inventory_2_outlined),
+                            secondary: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  key: Key('product_detail_button_${p.id}'),
+                                  tooltip: 'Ver ficha',
+                                  icon: const Icon(Icons.info_outline),
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => ProductDetailScreen(
+                                          composition: widget.composition,
+                                          product: p,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                const Icon(Icons.inventory_2_outlined),
+                              ],
+                            ),
                           );
                         },
                       ),

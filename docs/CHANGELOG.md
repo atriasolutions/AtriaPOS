@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-196: `ListProductReceiptHistory`, ficha producto con últimas recepciones (guía, lote, vencimiento); SC-196-*.
 - SLICE-195: Categorías internas por tienda (`store_product_categories`, `products.category_id` Drift v30), filtro Vender y UI gestión; SC-195-*.
 - SLICE-194: Campo `brand` en producto (Drift v29), búsqueda por marca, UI alta y subtítulo en Vender; SC-194-*.
 - SLICE-193: `ProductCreateScreen` perfil barrio — banner, orden barcode primero, validación y escáner; SC-193-UI-*.

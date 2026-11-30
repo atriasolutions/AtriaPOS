@@ -578,6 +578,32 @@ Referencia guía/lote: 1–32 caracteres, `A–Z`, `0–9`, `-`, `_`, sin `ñ`.
 
 **SLICE-87 (UI escaneo RF-085):** pestañas Manual / Por escaneo en `StockReceiptScreen`; `scanSessionService` + `ScannerIngress`; tests `SC-087-UI-*` en `stock_receipt_scan_ui_e2e_test.dart`.
 
+### Historial recepciones por SKU (SLICE-196, in-process)
+
+`InventoryService.listProductReceiptHistory(storeId, productId)` — requiere `consultarStock` (supervisor/dueño/cajero según política). Últimos **5** movimientos `RECEPCION` con `delta > 0`, orden descendente por fecha.
+
+**Response 200**
+
+```json
+{
+  "productId": "prod_01",
+  "items": [
+    {
+      "movementId": "mov_01",
+      "quantity": 6,
+      "receivedAt": "2026-11-30T12:00:00.000Z",
+      "guideRef": "GD-55",
+      "lotRef": "L-9",
+      "lotExpiry": "2027-12-31T00:00:00.000Z"
+    }
+  ]
+}
+```
+
+Producto inexistente → `NO_ENCONTRADO` (404).
+
+**SLICE-196 (UI):** `ProductDetailScreen` desde lista stock (`product_detail_button_*`); tests `SC-196-UI-01` en `product_receipt_history_ui_e2e_test.dart`.
+
 ---
 
 ### `POST /v0/stores/{storeId}/scan-sessions` (RF-094, SLICE-85)

@@ -39,6 +39,7 @@ export 'ports/store_repository.dart';
 export 'ports/store_config_event_repository.dart';
 export 'adjust_stock.dart';
 export 'record_stock_receipt.dart';
+export 'list_product_receipt_history.dart';
 export 'start_scan_session.dart';
 export 'record_scan_bip.dart';
 export 'resolve_scan_code.dart';
