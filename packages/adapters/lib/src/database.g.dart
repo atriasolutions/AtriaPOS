@@ -3765,6 +3765,29 @@ class $SaleLinesTable extends SaleLines
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _discountClpMeta = const VerificationMeta(
+    'discountClp',
+  );
+  @override
+  late final GeneratedColumn<int> discountClp = GeneratedColumn<int>(
+    'discount_clp',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _promoIdMeta = const VerificationMeta(
+    'promoId',
+  );
+  @override
+  late final GeneratedColumn<String> promoId = GeneratedColumn<String>(
+    'promo_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3773,6 +3796,8 @@ class $SaleLinesTable extends SaleLines
     productName,
     quantity,
     unitPriceClp,
+    discountClp,
+    promoId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3837,6 +3862,21 @@ class $SaleLinesTable extends SaleLines
     } else if (isInserting) {
       context.missing(_unitPriceClpMeta);
     }
+    if (data.containsKey('discount_clp')) {
+      context.handle(
+        _discountClpMeta,
+        discountClp.isAcceptableOrUnknown(
+          data['discount_clp']!,
+          _discountClpMeta,
+        ),
+      );
+    }
+    if (data.containsKey('promo_id')) {
+      context.handle(
+        _promoIdMeta,
+        promoId.isAcceptableOrUnknown(data['promo_id']!, _promoIdMeta),
+      );
+    }
     return context;
   }
 
@@ -3870,6 +3910,14 @@ class $SaleLinesTable extends SaleLines
         DriftSqlType.int,
         data['${effectivePrefix}unit_price_clp'],
       )!,
+      discountClp: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}discount_clp'],
+      )!,
+      promoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}promo_id'],
+      ),
     );
   }
 
@@ -3886,6 +3934,8 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
   final String productName;
   final int quantity;
   final int unitPriceClp;
+  final int discountClp;
+  final String? promoId;
   const SaleLineRow({
     required this.id,
     required this.saleId,
@@ -3893,6 +3943,8 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
     required this.productName,
     required this.quantity,
     required this.unitPriceClp,
+    required this.discountClp,
+    this.promoId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3903,6 +3955,10 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
     map['product_name'] = Variable<String>(productName);
     map['quantity'] = Variable<int>(quantity);
     map['unit_price_clp'] = Variable<int>(unitPriceClp);
+    map['discount_clp'] = Variable<int>(discountClp);
+    if (!nullToAbsent || promoId != null) {
+      map['promo_id'] = Variable<String>(promoId);
+    }
     return map;
   }
 
@@ -3914,6 +3970,10 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
       productName: Value(productName),
       quantity: Value(quantity),
       unitPriceClp: Value(unitPriceClp),
+      discountClp: Value(discountClp),
+      promoId: promoId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(promoId),
     );
   }
 
@@ -3929,6 +3989,8 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
       productName: serializer.fromJson<String>(json['productName']),
       quantity: serializer.fromJson<int>(json['quantity']),
       unitPriceClp: serializer.fromJson<int>(json['unitPriceClp']),
+      discountClp: serializer.fromJson<int>(json['discountClp']),
+      promoId: serializer.fromJson<String?>(json['promoId']),
     );
   }
   @override
@@ -3941,6 +4003,8 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
       'productName': serializer.toJson<String>(productName),
       'quantity': serializer.toJson<int>(quantity),
       'unitPriceClp': serializer.toJson<int>(unitPriceClp),
+      'discountClp': serializer.toJson<int>(discountClp),
+      'promoId': serializer.toJson<String?>(promoId),
     };
   }
 
@@ -3951,6 +4015,8 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
     String? productName,
     int? quantity,
     int? unitPriceClp,
+    int? discountClp,
+    Value<String?> promoId = const Value.absent(),
   }) => SaleLineRow(
     id: id ?? this.id,
     saleId: saleId ?? this.saleId,
@@ -3958,6 +4024,8 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
     productName: productName ?? this.productName,
     quantity: quantity ?? this.quantity,
     unitPriceClp: unitPriceClp ?? this.unitPriceClp,
+    discountClp: discountClp ?? this.discountClp,
+    promoId: promoId.present ? promoId.value : this.promoId,
   );
   SaleLineRow copyWithCompanion(SaleLinesCompanion data) {
     return SaleLineRow(
@@ -3971,6 +4039,10 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
       unitPriceClp: data.unitPriceClp.present
           ? data.unitPriceClp.value
           : this.unitPriceClp,
+      discountClp: data.discountClp.present
+          ? data.discountClp.value
+          : this.discountClp,
+      promoId: data.promoId.present ? data.promoId.value : this.promoId,
     );
   }
 
@@ -3982,14 +4054,24 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
           ..write('productId: $productId, ')
           ..write('productName: $productName, ')
           ..write('quantity: $quantity, ')
-          ..write('unitPriceClp: $unitPriceClp')
+          ..write('unitPriceClp: $unitPriceClp, ')
+          ..write('discountClp: $discountClp, ')
+          ..write('promoId: $promoId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, saleId, productId, productName, quantity, unitPriceClp);
+  int get hashCode => Object.hash(
+    id,
+    saleId,
+    productId,
+    productName,
+    quantity,
+    unitPriceClp,
+    discountClp,
+    promoId,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3999,7 +4081,9 @@ class SaleLineRow extends DataClass implements Insertable<SaleLineRow> {
           other.productId == this.productId &&
           other.productName == this.productName &&
           other.quantity == this.quantity &&
-          other.unitPriceClp == this.unitPriceClp);
+          other.unitPriceClp == this.unitPriceClp &&
+          other.discountClp == this.discountClp &&
+          other.promoId == this.promoId);
 }
 
 class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
@@ -4009,6 +4093,8 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
   final Value<String> productName;
   final Value<int> quantity;
   final Value<int> unitPriceClp;
+  final Value<int> discountClp;
+  final Value<String?> promoId;
   final Value<int> rowid;
   const SaleLinesCompanion({
     this.id = const Value.absent(),
@@ -4017,6 +4103,8 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
     this.productName = const Value.absent(),
     this.quantity = const Value.absent(),
     this.unitPriceClp = const Value.absent(),
+    this.discountClp = const Value.absent(),
+    this.promoId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SaleLinesCompanion.insert({
@@ -4026,6 +4114,8 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
     required String productName,
     required int quantity,
     required int unitPriceClp,
+    this.discountClp = const Value.absent(),
+    this.promoId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        saleId = Value(saleId),
@@ -4040,6 +4130,8 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
     Expression<String>? productName,
     Expression<int>? quantity,
     Expression<int>? unitPriceClp,
+    Expression<int>? discountClp,
+    Expression<String>? promoId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -4049,6 +4141,8 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
       if (productName != null) 'product_name': productName,
       if (quantity != null) 'quantity': quantity,
       if (unitPriceClp != null) 'unit_price_clp': unitPriceClp,
+      if (discountClp != null) 'discount_clp': discountClp,
+      if (promoId != null) 'promo_id': promoId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -4060,6 +4154,8 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
     Value<String>? productName,
     Value<int>? quantity,
     Value<int>? unitPriceClp,
+    Value<int>? discountClp,
+    Value<String?>? promoId,
     Value<int>? rowid,
   }) {
     return SaleLinesCompanion(
@@ -4069,6 +4165,8 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
       productName: productName ?? this.productName,
       quantity: quantity ?? this.quantity,
       unitPriceClp: unitPriceClp ?? this.unitPriceClp,
+      discountClp: discountClp ?? this.discountClp,
+      promoId: promoId ?? this.promoId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4094,6 +4192,12 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
     if (unitPriceClp.present) {
       map['unit_price_clp'] = Variable<int>(unitPriceClp.value);
     }
+    if (discountClp.present) {
+      map['discount_clp'] = Variable<int>(discountClp.value);
+    }
+    if (promoId.present) {
+      map['promo_id'] = Variable<String>(promoId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -4109,6 +4213,8 @@ class SaleLinesCompanion extends UpdateCompanion<SaleLineRow> {
           ..write('productName: $productName, ')
           ..write('quantity: $quantity, ')
           ..write('unitPriceClp: $unitPriceClp, ')
+          ..write('discountClp: $discountClp, ')
+          ..write('promoId: $promoId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -13007,6 +13113,8 @@ typedef $$SaleLinesTableCreateCompanionBuilder =
       required String productName,
       required int quantity,
       required int unitPriceClp,
+      Value<int> discountClp,
+      Value<String?> promoId,
       Value<int> rowid,
     });
 typedef $$SaleLinesTableUpdateCompanionBuilder =
@@ -13017,6 +13125,8 @@ typedef $$SaleLinesTableUpdateCompanionBuilder =
       Value<String> productName,
       Value<int> quantity,
       Value<int> unitPriceClp,
+      Value<int> discountClp,
+      Value<String?> promoId,
       Value<int> rowid,
     });
 
@@ -13056,6 +13166,16 @@ class $$SaleLinesTableFilterComposer
 
   ColumnFilters<int> get unitPriceClp => $composableBuilder(
     column: $table.unitPriceClp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get discountClp => $composableBuilder(
+    column: $table.discountClp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get promoId => $composableBuilder(
+    column: $table.promoId,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -13098,6 +13218,16 @@ class $$SaleLinesTableOrderingComposer
     column: $table.unitPriceClp,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get discountClp => $composableBuilder(
+    column: $table.discountClp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get promoId => $composableBuilder(
+    column: $table.promoId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SaleLinesTableAnnotationComposer
@@ -13130,6 +13260,14 @@ class $$SaleLinesTableAnnotationComposer
     column: $table.unitPriceClp,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get discountClp => $composableBuilder(
+    column: $table.discountClp,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get promoId =>
+      $composableBuilder(column: $table.promoId, builder: (column) => column);
 }
 
 class $$SaleLinesTableTableManager
@@ -13169,6 +13307,8 @@ class $$SaleLinesTableTableManager
                 Value<String> productName = const Value.absent(),
                 Value<int> quantity = const Value.absent(),
                 Value<int> unitPriceClp = const Value.absent(),
+                Value<int> discountClp = const Value.absent(),
+                Value<String?> promoId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SaleLinesCompanion(
                 id: id,
@@ -13177,6 +13317,8 @@ class $$SaleLinesTableTableManager
                 productName: productName,
                 quantity: quantity,
                 unitPriceClp: unitPriceClp,
+                discountClp: discountClp,
+                promoId: promoId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -13187,6 +13329,8 @@ class $$SaleLinesTableTableManager
                 required String productName,
                 required int quantity,
                 required int unitPriceClp,
+                Value<int> discountClp = const Value.absent(),
+                Value<String?> promoId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SaleLinesCompanion.insert(
                 id: id,
@@ -13195,6 +13339,8 @@ class $$SaleLinesTableTableManager
                 productName: productName,
                 quantity: quantity,
                 unitPriceClp: unitPriceClp,
+                discountClp: discountClp,
+                promoId: promoId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

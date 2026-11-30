@@ -9,6 +9,8 @@ class CartLine {
     required this.productName,
     required this.quantity,
     required this.unitPriceClp,
+    this.discountClp = 0,
+    this.promoId,
   });
 
   final CartLineId lineId;
@@ -16,8 +18,12 @@ class CartLine {
   final String productName;
   final int quantity;
   final int unitPriceClp;
+  final int discountClp;
+  final String? promoId;
 
-  int get lineTotalClp => quantity * unitPriceClp;
+  int get lineSubtotalClp => quantity * unitPriceClp;
+
+  int get lineTotalClp => lineSubtotalClp - discountClp;
 
   CartLine withQuantity(int newQuantity) {
     if (newQuantity <= 0) {
@@ -29,6 +35,24 @@ class CartLine {
       productName: productName,
       quantity: newQuantity,
       unitPriceClp: unitPriceClp,
+    );
+  }
+
+  CartLine withPromotion({
+    required int discountClp,
+    required String promoId,
+  }) {
+    if (discountClp < 0) {
+      throw const ValidationFailure('El descuento no puede ser negativo');
+    }
+    return CartLine(
+      lineId: lineId,
+      productId: productId,
+      productName: productName,
+      quantity: quantity,
+      unitPriceClp: unitPriceClp,
+      discountClp: discountClp,
+      promoId: promoId,
     );
   }
 

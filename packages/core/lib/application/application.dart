@@ -54,6 +54,7 @@ export 'record_shift_cash_movement.dart';
 export 'list_shift_cash_movements.dart';
 export 'in_memory_shift_cash_movement_repository.dart';
 export 'ports/shift_cash_movement_repository.dart';
+export 'apply_promotions.dart';
 export 'confirm_checkout.dart';
 export 'companion_pairing_code.dart';
 export 'create_companion_pairing_offer.dart';

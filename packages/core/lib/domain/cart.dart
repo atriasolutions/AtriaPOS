@@ -1,6 +1,7 @@
 import 'cart_id.dart';
 import 'cart_line.dart';
 import 'cart_line_id.dart';
+import 'failures.dart';
 import 'store_id.dart';
 
 enum CartStatus { open, completed }
@@ -53,6 +54,21 @@ class Cart {
       id: id,
       storeId: storeId,
       lines: lines.where((l) => l.lineId != lineId).toList(),
+      status: status,
+      shiftId: shiftId,
+      userId: userId,
+    );
+  }
+
+  Cart replaceLine(CartLine line) {
+    final found = lines.any((l) => l.lineId == line.lineId);
+    if (!found) {
+      throw const ValidationFailure('Línea no encontrada en el carro');
+    }
+    return Cart(
+      id: id,
+      storeId: storeId,
+      lines: lines.map((l) => l.lineId == line.lineId ? line : l).toList(),
       status: status,
       shiftId: shiftId,
       userId: userId,

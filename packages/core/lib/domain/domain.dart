@@ -25,6 +25,7 @@ export 'dte_status.dart';
 export 'cart_id.dart';
 export 'cart_line.dart';
 export 'cart_line_id.dart';
+export 'promotion_policy.dart';
 export 'failures.dart';
 export 'inventory_close.dart';
 export 'inventory_close_id.dart';

@@ -11,6 +11,8 @@ class CartLineResponse {
     required this.name,
     required this.quantity,
     required this.unitPriceClp,
+    this.discountClp = 0,
+    this.promoId,
   });
 
   final String lineId;
@@ -18,6 +20,8 @@ class CartLineResponse {
   final String name;
   final int quantity;
   final int unitPriceClp;
+  final int discountClp;
+  final String? promoId;
 }
 
 class CartResponse {

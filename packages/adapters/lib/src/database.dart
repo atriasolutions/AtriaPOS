@@ -191,6 +191,9 @@ class SaleLines extends Table {
   TextColumn get productName => text()();
   IntColumn get quantity => integer()();
   IntColumn get unitPriceClp => integer()();
+  IntColumn get discountClp =>
+      integer().named('discount_clp').withDefault(const Constant(0))();
+  TextColumn get promoId => text().named('promo_id').nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -360,7 +363,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 27;
+  int get schemaVersion => 28;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -539,6 +542,10 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
           }
           if (from < 27) {
             await m.createTable(shiftCashMovements);
+          }
+          if (from < 28) {
+            await m.addColumn(saleLines, saleLines.discountClp);
+            await m.addColumn(saleLines, saleLines.promoId);
           }
         },
       );

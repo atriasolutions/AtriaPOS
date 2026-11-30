@@ -66,6 +66,8 @@ class DriftSaleRepository implements SaleRepository {
                 productName: line.productName,
                 quantity: line.quantity,
                 unitPriceClp: line.unitPriceClp,
+                discountClp: Value(line.discountClp),
+                promoId: Value(line.promoId),
               ),
             );
       }
@@ -235,6 +237,8 @@ class DriftSaleRepository implements SaleRepository {
                 productName: l.productName,
                 quantity: l.quantity,
                 unitPriceClp: l.unitPriceClp,
+                discountClp: l.discountClp,
+                promoId: l.promoId,
               ),
             )
             .toList(),

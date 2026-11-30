@@ -681,6 +681,8 @@ class SaleService {
                 name: l.productName,
                 quantity: l.quantity,
                 unitPriceClp: l.unitPriceClp,
+                discountClp: l.discountClp,
+                promoId: l.promoId,
               ),
             )
             .toList(),
