@@ -50,6 +50,20 @@ void main() {
     expect(results.first.barcode, '7801234567890');
   });
 
+  test('SC-194-02 búsqueda por marca parcial', () async {
+    await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Bebida gasificada 2L',
+        salePriceClp: 1800,
+        brand: 'Kola Champeón',
+      ),
+    );
+    final results = await searchProducts(storeId, 'champe');
+    expect(results, hasLength(1));
+    expect(results.first.brand, 'Kola Champeón');
+  });
+
   test('SC-011-QR-01 búsqueda por payload QR', () async {
     final created = await createProduct(
       const CreateProductInput(

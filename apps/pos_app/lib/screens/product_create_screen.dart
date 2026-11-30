@@ -27,6 +27,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
   final _priceController = TextEditingController();
   final _stockController = TextEditingController(text: '0');
   final _barcodeController = TextEditingController();
+  final _brandController = TextEditingController();
   bool _submitting = false;
   bool _barcodeRequired = false;
   bool _catalogPolicyLoaded = false;
@@ -80,6 +81,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     _priceController.dispose();
     _stockController.dispose();
     _barcodeController.dispose();
+    _brandController.dispose();
     super.dispose();
   }
 
@@ -101,6 +103,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     }
     final barcodeRaw = _barcodeController.text.trim();
     final barcode = barcodeRaw.isEmpty ? null : barcodeRaw;
+    final brandRaw = _brandController.text.trim();
+    final brand = brandRaw.isEmpty ? null : brandRaw;
     if (_barcodeRequired && barcode == null) {
       _snack('El código de barras es obligatorio en esta tienda.');
       return;
@@ -114,6 +118,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         salePriceClp: price,
         initialStock: stock,
         barcode: barcode,
+        brand: brand,
       ),
     );
     if (!mounted) return;
@@ -135,6 +140,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
           _priceController.clear();
           _stockController.text = '0';
           _barcodeController.clear();
+          _brandController.clear();
         }
       case ApiFailure<ProductResponse>(error: final e):
         _snack(e.message);
@@ -177,6 +183,19 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         border: OutlineInputBorder(),
       ),
       textCapitalization: TextCapitalization.sentences,
+    );
+  }
+
+  Widget _buildBrandField() {
+    return TextField(
+      key: const Key('product_create_brand_field'),
+      controller: _brandController,
+      decoration: const InputDecoration(
+        labelText: 'Marca (opcional)',
+        helperText: 'Permite buscar por marca en Vender',
+        border: OutlineInputBorder(),
+      ),
+      textCapitalization: TextCapitalization.words,
     );
   }
 
@@ -240,6 +259,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         gap,
         _buildNameField(),
         gap,
+        _buildBrandField(),
+        gap,
         _buildPriceField(),
         gap,
         _buildStockField(),
@@ -247,6 +268,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     }
     return [
       _buildNameField(),
+      gap,
+      _buildBrandField(),
       gap,
       _buildPriceField(),
       gap,

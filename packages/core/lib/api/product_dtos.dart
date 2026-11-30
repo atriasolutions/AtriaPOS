@@ -5,6 +5,7 @@ class CreateProductRequest {
     required this.salePriceClp,
     this.costClp,
     this.barcode,
+    this.brand,
     this.initialStock = 0,
     this.blockWhenOutOfStock = true,
   });
@@ -13,6 +14,7 @@ class CreateProductRequest {
   final int salePriceClp;
   final int? costClp;
   final String? barcode;
+  final String? brand;
   final int initialStock;
   final bool blockWhenOutOfStock;
 }
@@ -23,6 +25,7 @@ class ProductResponse {
     required this.name,
     required this.salePriceClp,
     required this.stock,
+    this.brand,
     this.qrPayload,
   });
 
@@ -30,6 +33,7 @@ class ProductResponse {
   final String name;
   final int salePriceClp;
   final int stock;
+  final String? brand;
   final String? qrPayload;
 }
 
@@ -39,12 +43,14 @@ class ProductSearchItem {
     required this.name,
     required this.salePriceClp,
     required this.stock,
+    this.brand,
   });
 
   final String id;
   final String name;
   final int salePriceClp;
   final int stock;
+  final String? brand;
 }
 
 class SearchProductsResponse {

@@ -267,6 +267,7 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-191-01…04 | RF-010, RF-099 | ✅ | barcodeRequired | — | `create_product_test`, `store_operational_config_resolver_test`, `store_operational_config_api_test` |
 | SC-192-01…02, SC-192-API-01 | RF-099 | ✅ | preset `negocio_barrio` | — | `store_operational_preset_test`, `apply_store_operational_preset_test`, `store_operational_preset_api_test` |
 | SC-193-UI-01…03 | RF-010, RF-100 | — | alta producto barrio | ✅ | `product_create_ui_e2e_test` |
+| SC-194-01…02, SC-194-API-01 | RF-010, RF-100 | ✅ | marca SKU + búsqueda | ✅ SC-194-UI-01 | `create_product_test`, `search_products_test`, `product_service_test`, `product_create_ui_e2e_test` |
 | SC-188-01 | RF-070 | ✅ | auditoría CONFIG | — | `get_audit_trail_config_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

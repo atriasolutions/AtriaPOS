@@ -58,6 +58,25 @@ void main() {
     expect(failure.error.code, 'CONFLICTO');
   });
 
+  test('SC-194-API-01 create y search exponen marca', () async {
+    final created = await service.createProduct(
+      storeId,
+      const CreateProductRequest(
+        name: 'Yogurt batido',
+        salePriceClp: 800,
+        brand: 'Soprole',
+      ),
+    );
+    expect(created, isA<ApiSuccess<ProductResponse>>());
+    final data = (created as ApiSuccess<ProductResponse>).data;
+    expect(data.brand, 'Soprole');
+    final search = await service.searchProducts(storeId, 'soprole');
+    expect(search, isA<ApiSuccess<SearchProductsResponse>>());
+    final items = (search as ApiSuccess<SearchProductsResponse>).data.items;
+    expect(items, hasLength(1));
+    expect(items.first.brand, 'Soprole');
+  });
+
   test('searchProducts 200 con items', () async {
     await service.createProduct(
       storeId,

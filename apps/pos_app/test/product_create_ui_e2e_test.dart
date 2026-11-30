@@ -193,6 +193,48 @@ void main() {
     );
   });
 
+  testWidgets('SC-194-UI-01 marca en alta y búsqueda Vender', (tester) async {
+    final composition = PosComposition.memory();
+    addTearDown(composition.close);
+    await composition.ensureDemoStore();
+    await composition.ensureDemoUsers();
+    await composition.authService.login(
+      kDemoStoreId,
+      const LoginRequest(username: 'usr_supervisor', pin: PosComposition.demoPin),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProductCreateScreen(composition: composition),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byKey(const Key('product_create_name_field')),
+      'Leche descremada',
+    );
+    await tester.enterText(
+      find.byKey(const Key('product_create_brand_field')),
+      'Loncoleche',
+    );
+    await tester.enterText(
+      find.byKey(const Key('product_create_price_field')),
+      '1100',
+    );
+    await tester.tap(find.byKey(const Key('product_create_submit_button')));
+    await tester.pumpAndSettle();
+
+    final search = await composition.productService.searchProducts(
+      kDemoStoreId,
+      'loncol',
+    );
+    expect(search, isA<ApiSuccess<SearchProductsResponse>>());
+    final items = (search as ApiSuccess<SearchProductsResponse>).data.items;
+    expect(items, hasLength(1));
+    expect(items.first.brand, 'Loncoleche');
+  });
+
   testWidgets('SC-193-UI-03 escáner rellena código en perfil barrio', (tester) async {
     final ingress = StreamScannerIngress();
     addTearDown(ingress.dispose);

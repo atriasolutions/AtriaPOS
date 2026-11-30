@@ -36,6 +36,7 @@ Crea producto en tienda.
   "salePriceClp": 500,
   "costClp": 300,
   "barcode": "7801234567890",
+  "brand": "Marca ejemplo",
   "initialStock": 20,
   "blockWhenOutOfStock": true
 }
@@ -48,7 +49,8 @@ Crea producto en tienda.
   "id": "prod_01",
   "name": "Pan hallulla",
   "salePriceClp": 500,
-  "stock": 20
+  "stock": 20,
+  "brand": "Marca ejemplo"
 }
 ```
 
@@ -67,7 +69,7 @@ Crea producto en tienda.
 ```json
 {
   "items": [
-    { "id": "prod_01", "name": "Pan hallulla", "salePriceClp": 500, "stock": 18 }
+    { "id": "prod_01", "name": "Pan hallulla", "salePriceClp": 500, "stock": 18, "brand": "Marca ejemplo" }
   ]
 }
 ```

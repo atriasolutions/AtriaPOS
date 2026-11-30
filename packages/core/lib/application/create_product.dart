@@ -11,6 +11,7 @@ class CreateProductInput {
     required this.salePriceClp,
     this.initialStock = 0,
     this.barcode,
+    this.brand,
     this.costClp,
     this.blockWhenOutOfStock = true,
   });
@@ -20,6 +21,7 @@ class CreateProductInput {
   final int salePriceClp;
   final int initialStock;
   final String? barcode;
+  final String? brand;
   final int? costClp;
   final bool blockWhenOutOfStock;
 }
@@ -61,6 +63,7 @@ class CreateProduct {
       salePriceClp: input.salePriceClp,
       initialStock: input.initialStock,
       barcode: input.barcode,
+      brand: input.brand,
       costClp: input.costClp,
       blockWhenOutOfStock: input.blockWhenOutOfStock,
     );

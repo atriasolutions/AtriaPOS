@@ -24,6 +24,18 @@ void main() {
     expect(product.barcode, isNull);
   });
 
+  test('SC-194-01 crea producto con marca opcional', () async {
+    final product = await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Leche entera 1L',
+        salePriceClp: 1200,
+        brand: 'Colun',
+      ),
+    );
+    expect(product.brand, 'Colun');
+  });
+
   test('SC-010-01 crea producto válido con stock inicial', () async {
     final product = await createProduct(
       const CreateProductInput(

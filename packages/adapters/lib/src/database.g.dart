@@ -599,6 +599,15 @@ class $ProductsTable extends Products
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _brandMeta = const VerificationMeta('brand');
+  @override
+  late final GeneratedColumn<String> brand = GeneratedColumn<String>(
+    'brand',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _qrPayloadMeta = const VerificationMeta(
     'qrPayload',
   );
@@ -651,6 +660,7 @@ class $ProductsTable extends Products
     salePriceClp,
     costClp,
     barcode,
+    brand,
     qrPayload,
     stock,
     blockWhenOutOfStock,
@@ -710,6 +720,12 @@ class $ProductsTable extends Products
       context.handle(
         _barcodeMeta,
         barcode.isAcceptableOrUnknown(data['barcode']!, _barcodeMeta),
+      );
+    }
+    if (data.containsKey('brand')) {
+      context.handle(
+        _brandMeta,
+        brand.isAcceptableOrUnknown(data['brand']!, _brandMeta),
       );
     }
     if (data.containsKey('qr_payload')) {
@@ -779,6 +795,10 @@ class $ProductsTable extends Products
         DriftSqlType.string,
         data['${effectivePrefix}barcode'],
       ),
+      brand: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}brand'],
+      ),
       qrPayload: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}qr_payload'],
@@ -811,6 +831,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
   final int salePriceClp;
   final int? costClp;
   final String? barcode;
+  final String? brand;
   final String? qrPayload;
   final int stock;
   final bool blockWhenOutOfStock;
@@ -822,6 +843,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     required this.salePriceClp,
     this.costClp,
     this.barcode,
+    this.brand,
     this.qrPayload,
     required this.stock,
     required this.blockWhenOutOfStock,
@@ -839,6 +861,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     }
     if (!nullToAbsent || barcode != null) {
       map['barcode'] = Variable<String>(barcode);
+    }
+    if (!nullToAbsent || brand != null) {
+      map['brand'] = Variable<String>(brand);
     }
     if (!nullToAbsent || qrPayload != null) {
       map['qr_payload'] = Variable<String>(qrPayload);
@@ -863,6 +888,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       barcode: barcode == null && nullToAbsent
           ? const Value.absent()
           : Value(barcode),
+      brand: brand == null && nullToAbsent
+          ? const Value.absent()
+          : Value(brand),
       qrPayload: qrPayload == null && nullToAbsent
           ? const Value.absent()
           : Value(qrPayload),
@@ -886,6 +914,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       salePriceClp: serializer.fromJson<int>(json['salePriceClp']),
       costClp: serializer.fromJson<int?>(json['costClp']),
       barcode: serializer.fromJson<String?>(json['barcode']),
+      brand: serializer.fromJson<String?>(json['brand']),
       qrPayload: serializer.fromJson<String?>(json['qrPayload']),
       stock: serializer.fromJson<int>(json['stock']),
       blockWhenOutOfStock: serializer.fromJson<bool>(
@@ -904,6 +933,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       'salePriceClp': serializer.toJson<int>(salePriceClp),
       'costClp': serializer.toJson<int?>(costClp),
       'barcode': serializer.toJson<String?>(barcode),
+      'brand': serializer.toJson<String?>(brand),
       'qrPayload': serializer.toJson<String?>(qrPayload),
       'stock': serializer.toJson<int>(stock),
       'blockWhenOutOfStock': serializer.toJson<bool>(blockWhenOutOfStock),
@@ -918,6 +948,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     int? salePriceClp,
     Value<int?> costClp = const Value.absent(),
     Value<String?> barcode = const Value.absent(),
+    Value<String?> brand = const Value.absent(),
     Value<String?> qrPayload = const Value.absent(),
     int? stock,
     bool? blockWhenOutOfStock,
@@ -929,6 +960,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     salePriceClp: salePriceClp ?? this.salePriceClp,
     costClp: costClp.present ? costClp.value : this.costClp,
     barcode: barcode.present ? barcode.value : this.barcode,
+    brand: brand.present ? brand.value : this.brand,
     qrPayload: qrPayload.present ? qrPayload.value : this.qrPayload,
     stock: stock ?? this.stock,
     blockWhenOutOfStock: blockWhenOutOfStock ?? this.blockWhenOutOfStock,
@@ -946,6 +978,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           : this.salePriceClp,
       costClp: data.costClp.present ? data.costClp.value : this.costClp,
       barcode: data.barcode.present ? data.barcode.value : this.barcode,
+      brand: data.brand.present ? data.brand.value : this.brand,
       qrPayload: data.qrPayload.present ? data.qrPayload.value : this.qrPayload,
       stock: data.stock.present ? data.stock.value : this.stock,
       blockWhenOutOfStock: data.blockWhenOutOfStock.present
@@ -966,6 +999,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           ..write('salePriceClp: $salePriceClp, ')
           ..write('costClp: $costClp, ')
           ..write('barcode: $barcode, ')
+          ..write('brand: $brand, ')
           ..write('qrPayload: $qrPayload, ')
           ..write('stock: $stock, ')
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
@@ -982,6 +1016,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     salePriceClp,
     costClp,
     barcode,
+    brand,
     qrPayload,
     stock,
     blockWhenOutOfStock,
@@ -997,6 +1032,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           other.salePriceClp == this.salePriceClp &&
           other.costClp == this.costClp &&
           other.barcode == this.barcode &&
+          other.brand == this.brand &&
           other.qrPayload == this.qrPayload &&
           other.stock == this.stock &&
           other.blockWhenOutOfStock == this.blockWhenOutOfStock &&
@@ -1010,6 +1046,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
   final Value<int> salePriceClp;
   final Value<int?> costClp;
   final Value<String?> barcode;
+  final Value<String?> brand;
   final Value<String?> qrPayload;
   final Value<int> stock;
   final Value<bool> blockWhenOutOfStock;
@@ -1022,6 +1059,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     this.salePriceClp = const Value.absent(),
     this.costClp = const Value.absent(),
     this.barcode = const Value.absent(),
+    this.brand = const Value.absent(),
     this.qrPayload = const Value.absent(),
     this.stock = const Value.absent(),
     this.blockWhenOutOfStock = const Value.absent(),
@@ -1035,6 +1073,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     required int salePriceClp,
     this.costClp = const Value.absent(),
     this.barcode = const Value.absent(),
+    this.brand = const Value.absent(),
     this.qrPayload = const Value.absent(),
     required int stock,
     required bool blockWhenOutOfStock,
@@ -1053,6 +1092,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Expression<int>? salePriceClp,
     Expression<int>? costClp,
     Expression<String>? barcode,
+    Expression<String>? brand,
     Expression<String>? qrPayload,
     Expression<int>? stock,
     Expression<bool>? blockWhenOutOfStock,
@@ -1066,6 +1106,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       if (salePriceClp != null) 'sale_price_clp': salePriceClp,
       if (costClp != null) 'cost_clp': costClp,
       if (barcode != null) 'barcode': barcode,
+      if (brand != null) 'brand': brand,
       if (qrPayload != null) 'qr_payload': qrPayload,
       if (stock != null) 'stock': stock,
       if (blockWhenOutOfStock != null)
@@ -1082,6 +1123,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Value<int>? salePriceClp,
     Value<int?>? costClp,
     Value<String?>? barcode,
+    Value<String?>? brand,
     Value<String?>? qrPayload,
     Value<int>? stock,
     Value<bool>? blockWhenOutOfStock,
@@ -1095,6 +1137,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       salePriceClp: salePriceClp ?? this.salePriceClp,
       costClp: costClp ?? this.costClp,
       barcode: barcode ?? this.barcode,
+      brand: brand ?? this.brand,
       qrPayload: qrPayload ?? this.qrPayload,
       stock: stock ?? this.stock,
       blockWhenOutOfStock: blockWhenOutOfStock ?? this.blockWhenOutOfStock,
@@ -1123,6 +1166,9 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     }
     if (barcode.present) {
       map['barcode'] = Variable<String>(barcode.value);
+    }
+    if (brand.present) {
+      map['brand'] = Variable<String>(brand.value);
     }
     if (qrPayload.present) {
       map['qr_payload'] = Variable<String>(qrPayload.value);
@@ -1153,6 +1199,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
           ..write('salePriceClp: $salePriceClp, ')
           ..write('costClp: $costClp, ')
           ..write('barcode: $barcode, ')
+          ..write('brand: $brand, ')
           ..write('qrPayload: $qrPayload, ')
           ..write('stock: $stock, ')
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
@@ -11681,6 +11728,7 @@ typedef $$ProductsTableCreateCompanionBuilder =
       required int salePriceClp,
       Value<int?> costClp,
       Value<String?> barcode,
+      Value<String?> brand,
       Value<String?> qrPayload,
       required int stock,
       required bool blockWhenOutOfStock,
@@ -11695,6 +11743,7 @@ typedef $$ProductsTableUpdateCompanionBuilder =
       Value<int> salePriceClp,
       Value<int?> costClp,
       Value<String?> barcode,
+      Value<String?> brand,
       Value<String?> qrPayload,
       Value<int> stock,
       Value<bool> blockWhenOutOfStock,
@@ -11738,6 +11787,11 @@ class $$ProductsTableFilterComposer
 
   ColumnFilters<String> get barcode => $composableBuilder(
     column: $table.barcode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get brand => $composableBuilder(
+    column: $table.brand,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11801,6 +11855,11 @@ class $$ProductsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get qrPayload => $composableBuilder(
     column: $table.qrPayload,
     builder: (column) => ColumnOrderings(column),
@@ -11850,6 +11909,9 @@ class $$ProductsTableAnnotationComposer
 
   GeneratedColumn<String> get barcode =>
       $composableBuilder(column: $table.barcode, builder: (column) => column);
+
+  GeneratedColumn<String> get brand =>
+      $composableBuilder(column: $table.brand, builder: (column) => column);
 
   GeneratedColumn<String> get qrPayload =>
       $composableBuilder(column: $table.qrPayload, builder: (column) => column);
@@ -11905,6 +11967,7 @@ class $$ProductsTableTableManager
                 Value<int> salePriceClp = const Value.absent(),
                 Value<int?> costClp = const Value.absent(),
                 Value<String?> barcode = const Value.absent(),
+                Value<String?> brand = const Value.absent(),
                 Value<String?> qrPayload = const Value.absent(),
                 Value<int> stock = const Value.absent(),
                 Value<bool> blockWhenOutOfStock = const Value.absent(),
@@ -11917,6 +11980,7 @@ class $$ProductsTableTableManager
                 salePriceClp: salePriceClp,
                 costClp: costClp,
                 barcode: barcode,
+                brand: brand,
                 qrPayload: qrPayload,
                 stock: stock,
                 blockWhenOutOfStock: blockWhenOutOfStock,
@@ -11931,6 +11995,7 @@ class $$ProductsTableTableManager
                 required int salePriceClp,
                 Value<int?> costClp = const Value.absent(),
                 Value<String?> barcode = const Value.absent(),
+                Value<String?> brand = const Value.absent(),
                 Value<String?> qrPayload = const Value.absent(),
                 required int stock,
                 required bool blockWhenOutOfStock,
@@ -11943,6 +12008,7 @@ class $$ProductsTableTableManager
                 salePriceClp: salePriceClp,
                 costClp: costClp,
                 barcode: barcode,
+                brand: brand,
                 qrPayload: qrPayload,
                 stock: stock,
                 blockWhenOutOfStock: blockWhenOutOfStock,

@@ -42,11 +42,12 @@ class InMemoryProductRepository implements ProductRepository {
     }
 
     final lower = q.toLowerCase();
-    final matches = _byId.values
-        .where(
-          (p) => p.storeId == storeId && p.name.toLowerCase().contains(lower),
-        )
-        .toList();
+    final matches = _byId.values.where((p) {
+      if (p.storeId != storeId) return false;
+      if (p.name.toLowerCase().contains(lower)) return true;
+      final brand = p.brand?.toLowerCase() ?? '';
+      return brand.isNotEmpty && brand.contains(lower);
+    }).toList();
     matches.sort((a, b) => a.name.compareTo(b.name));
     return matches;
   }

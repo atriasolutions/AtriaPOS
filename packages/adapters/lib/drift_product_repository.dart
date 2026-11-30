@@ -18,6 +18,7 @@ class DriftProductRepository implements ProductRepository {
             salePriceClp: Value(product.salePriceClp),
             costClp: Value(product.costClp),
             barcode: Value(product.barcode),
+            brand: Value(product.brand),
             qrPayload: Value(product.qrPayload),
             stock: Value(product.stock),
             blockWhenOutOfStock: Value(product.blockWhenOutOfStock),
@@ -69,7 +70,11 @@ class DriftProductRepository implements ProductRepository {
           ..orderBy([(t) => OrderingTerm.asc(t.name)]))
         .get();
     return rows
-        .where((r) => r.name.toLowerCase().contains(lower))
+        .where((r) {
+          if (r.name.toLowerCase().contains(lower)) return true;
+          final brand = r.brand?.toLowerCase() ?? '';
+          return brand.isNotEmpty && brand.contains(lower);
+        })
         .map(_map)
         .toList();
   }
@@ -90,6 +95,7 @@ class DriftProductRepository implements ProductRepository {
         salePriceClp: row.salePriceClp,
         costClp: row.costClp,
         barcode: row.barcode,
+        brand: row.brand,
         qrPayload: row.qrPayload,
         stock: row.stock,
         blockWhenOutOfStock: row.blockWhenOutOfStock,

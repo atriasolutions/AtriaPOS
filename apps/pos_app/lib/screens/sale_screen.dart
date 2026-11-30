@@ -658,7 +658,11 @@ class _SaleScreenState extends State<SaleScreen> {
                                       ],
                                     ),
                                     subtitle: Text(
-                                      '\$${p.salePriceClp} · stock ${p.stock}',
+                                      [
+                                        if (p.brand != null && p.brand!.isNotEmpty)
+                                          p.brand!,
+                                        '\$${p.salePriceClp} · stock ${p.stock}',
+                                      ].join(' · '),
                                     ),
                                     onTap: () => _addProduct(p),
                                   );

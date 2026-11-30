@@ -46,6 +46,7 @@ class ProductService {
           salePriceClp: request.salePriceClp,
           initialStock: request.initialStock,
           barcode: request.barcode,
+          brand: request.brand,
           costClp: request.costClp,
           blockWhenOutOfStock: request.blockWhenOutOfStock,
         ),
@@ -163,6 +164,7 @@ class ProductService {
         name: product.name,
         salePriceClp: product.salePriceClp,
         stock: product.stock,
+        brand: product.brand,
         qrPayload: product.qrPayload,
       );
 
@@ -171,6 +173,7 @@ class ProductService {
         name: product.name,
         salePriceClp: product.salePriceClp,
         stock: product.stock,
+        brand: product.brand,
       );
 
   /// Expuesto para tests de integración con repositorio compartido.

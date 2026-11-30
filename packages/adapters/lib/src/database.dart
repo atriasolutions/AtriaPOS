@@ -37,6 +37,7 @@ class Products extends Table {
   IntColumn get salePriceClp => integer()();
   IntColumn get costClp => integer().nullable()();
   TextColumn get barcode => text().nullable()();
+  TextColumn get brand => text().nullable()();
   TextColumn get qrPayload => text().nullable()();
   IntColumn get stock => integer()();
   BoolColumn get blockWhenOutOfStock => boolean()();
@@ -363,7 +364,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 28;
+  int get schemaVersion => 29;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -546,6 +547,9 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
           if (from < 28) {
             await m.addColumn(saleLines, saleLines.discountClp);
             await m.addColumn(saleLines, saleLines.promoId);
+          }
+          if (from < 29) {
+            await m.addColumn(products, products.brand);
           }
         },
       );
