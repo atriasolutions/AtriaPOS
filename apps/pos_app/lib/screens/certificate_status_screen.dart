@@ -54,11 +54,14 @@ class _CertificateStatusScreenState extends State<CertificateStatusScreen> {
         _ => status,
       };
 
-  Color _statusColor(BuildContext context, String status) => switch (status) {
-        'VALIDO' => Colors.green.shade700,
-        'VENCIDO' => Colors.red.shade700,
-        _ => Colors.orange.shade800,
-      };
+  Color _statusColor(BuildContext context, String status) {
+    final scheme = Theme.of(context).colorScheme;
+    return switch (status) {
+      'VALIDO' => scheme.primary,
+      'VENCIDO' => scheme.error,
+      _ => scheme.tertiary,
+    };
+  }
 
   String _formatValidTo(String? iso) {
     if (iso == null || iso.isEmpty) return '—';

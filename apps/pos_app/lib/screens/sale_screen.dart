@@ -675,7 +675,9 @@ class _SaleScreenState extends State<SaleScreen> {
                                         Icon(
                                           Icons.shopping_cart_outlined,
                                           size: 56,
-                                          color: Colors.grey.shade400,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurfaceVariant,
                                         ),
                                         const SizedBox(height: 12),
                                         Text(

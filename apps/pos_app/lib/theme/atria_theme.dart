@@ -4,10 +4,14 @@ class AtriaTheme {
   static const _seedPurple = Color(0xFF5B4FCF);
   static const _accentOrange = Color(0xFFE67E22);
 
-  static ThemeData get light {
+  static ThemeData get light => _buildTheme(Brightness.light);
+
+  static ThemeData get dark => _buildTheme(Brightness.dark);
+
+  static ThemeData _buildTheme(Brightness brightness) {
     final scheme = ColorScheme.fromSeed(
       seedColor: _seedPurple,
-      brightness: Brightness.light,
+      brightness: brightness,
       secondary: _accentOrange,
       tertiary: _accentOrange,
     );
@@ -19,7 +23,7 @@ class AtriaTheme {
           borderRadius: BorderRadius.circular(8),
         ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: scheme.surfaceContainerHighest,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -41,7 +45,7 @@ class AtriaTheme {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
-          side: BorderSide(color: Colors.grey.shade300),
+          side: BorderSide(color: scheme.outlineVariant),
         ),
       ),
     );

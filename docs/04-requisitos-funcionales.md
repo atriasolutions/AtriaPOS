@@ -335,6 +335,13 @@ Borrador de ingreso o conteo por códigos antes de confirmar stock.
 - Dado modo VENDER, entonces alimenta `ScannerIngress` como BLE.
 - Dado modo ingreso/conteo, entonces companion usa API `scan-sessions` con token companion.
 
+### RF-075 [S] Apariencia claro/oscuro (SLICE-189)
+
+- Dado cualquier rol con acceso a Opciones, cuando abre **Apariencia**, entonces puede elegir tema **Claro** u **Oscuro** en el dispositivo.
+- Dado sin preferencia guardada, cuando arranca la app, entonces usa tema **Claro** por defecto.
+- Dado que elige Oscuro y confirma, cuando reinicia la app en el mismo dispositivo, entonces conserva Oscuro.
+- La preferencia no se sincroniza entre dispositivos ni usuarios (local al terminal).
+
 ### RF-093 [S] Cambiar usuario / fin de sesión (SLICE-82)
 
 - Dado sesión expirada, cuando opera en UI, entonces ofrece **Iniciar sesión** y vuelve a login.

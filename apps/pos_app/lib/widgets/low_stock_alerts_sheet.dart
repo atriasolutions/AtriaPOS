@@ -10,6 +10,7 @@ Future<void> showLowStockAlertsSheet(
     isScrollControlled: true,
     showDragHandle: true,
     builder: (ctx) {
+      final scheme = Theme.of(ctx).colorScheme;
       return SafeArea(
         child: Padding(
           key: const Key('low_stock_alerts_sheet'),
@@ -23,9 +24,9 @@ Future<void> showLowStockAlertsSheet(
                 style: Theme.of(ctx).textTheme.titleLarge,
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Productos en o bajo el umbral configurado. Revise reposición.',
-                style: TextStyle(color: Colors.black54),
+                style: TextStyle(color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 12),
               Flexible(
@@ -36,9 +37,9 @@ Future<void> showLowStockAlertsSheet(
                     final item = items[index];
                     return ListTile(
                       key: Key('low_stock_alert_row_${item.productId}'),
-                      leading: const Icon(
+                      leading: Icon(
                         Icons.warning_amber_rounded,
-                        color: Colors.orange,
+                        color: scheme.tertiary,
                       ),
                       title: Text(item.name),
                       subtitle: Text(

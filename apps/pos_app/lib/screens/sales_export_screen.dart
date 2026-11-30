@@ -130,9 +130,11 @@ class _SalesExportScreenState extends State<SalesExportScreen> {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          const Text(
+          Text(
             'Rango máximo 31 días. Archivo UTF-8 para el contador.',
-            style: TextStyle(color: Colors.black54),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 24),
           ListTile(

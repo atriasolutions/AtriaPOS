@@ -8,20 +8,32 @@ import 'package:path_provider/path_provider.dart';
 
 import 'app_shell.dart';
 import 'di/pos_composition.dart';
+import 'theme/appearance_preference_store.dart';
+import 'theme/atria_appearance_controller.dart';
+import 'theme/atria_appearance_scope.dart';
 import 'theme/atria_theme.dart';
 
 PosComposition? _composition;
+AtriaAppearanceController? _appearanceController;
 
-/// Punto de entrada. Pase [testComposition] en integration_test.
-Future<void> main({PosComposition? testComposition}) async {
+/// Punto de entrada. Pase [testComposition] y [testAppearanceStore] en tests.
+Future<void> main({
+  PosComposition? testComposition,
+  AppearancePreferenceStore? testAppearanceStore,
+}) async {
   WidgetsFlutterBinding.ensureInitialized();
   _composition = testComposition ?? await _openDefaultComposition();
   if (testComposition == null) {
     await _composition!.bootstrapClock();
   }
+  final appearanceStore =
+      testAppearanceStore ?? await _openAppearanceStore();
+  _appearanceController = AtriaAppearanceController(appearanceStore);
+  await _appearanceController!.load();
   runApp(
     PosApp(
       composition: _composition!,
+      appearanceController: _appearanceController!,
       showStatusStrip: testComposition == null,
     ),
   );
@@ -33,25 +45,48 @@ Future<PosComposition> _openDefaultComposition() async {
   return PosComposition.file(dbPath);
 }
 
+Future<AppearancePreferenceStore> _openAppearanceStore() async {
+  try {
+    return await SharedPreferencesAppearanceStore.open();
+  } catch (_) {
+    return MemoryAppearancePreferenceStore();
+  }
+}
+
 class PosApp extends StatelessWidget {
   const PosApp({
     super.key,
     required this.composition,
+    required this.appearanceController,
     this.showStatusStrip = true,
   });
 
   final PosComposition composition;
+  final AtriaAppearanceController appearanceController;
   final bool showStatusStrip;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: kAppName,
-      theme: AtriaTheme.light,
-      home: AppShell(
-        composition: composition,
-        showStatusStrip: showStatusStrip,
-      ),
+    return ListenableBuilder(
+      listenable: appearanceController,
+      builder: (context, _) {
+        return MaterialApp(
+          title: kAppName,
+          theme: AtriaTheme.light,
+          darkTheme: AtriaTheme.dark,
+          themeMode: appearanceController.themeMode,
+          builder: (context, child) {
+            return AtriaAppearanceScope(
+              controller: appearanceController,
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
+          home: AppShell(
+            composition: composition,
+            showStatusStrip: showStatusStrip,
+          ),
+        );
+      },
     );
   }
 }
@@ -60,6 +95,7 @@ class PosApp extends StatelessWidget {
 Future<void> disposePosApp() async {
   await _composition?.close();
   _composition = null;
+  _appearanceController = null;
 }
 
 /// Ruta temporal para integration_test en desktop.
