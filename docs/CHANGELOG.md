@@ -11,7 +11,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 - SLICE-172: Movimientos de caja en turno (API-012, Drift v27); ingreso/retiro con validación de efectivo esperado; `CloseShift` considera movimientos (sin totales por medio — 174).
 - SLICE-173: Pantalla y menú Opciones para ingresos/retiros de caja; e2e SC-173-UI-01…04.
 - SLICE-174: Cierre de turno con `paymentTotalsClp` en reporte y API (SC-174-01…03).
-- SLICE-175 (Ola 1, pendiente commit): UI cierre con desglose de medios y cierre demo Ola 1.
+- SLICE-175: UI cierre con desglose de medios (`close_shift_payment_totals`); SC-175-UI-01/02. Ola 1 R6 (slices 170–175) cerrada en código.
 - UI post-R5: franja reloj/fecha, barra Vender unificada (Opciones + reloj), configuración tienda por secciones, íconos de cobro con color, cambiar sesión en Opciones.
 - SLICE-168: Pantalla Opciones agrupada por categoría (ventas, fiscal, inventario, administración).
 - R5 / SLICE-161–167: Perfil operativo por tienda (GET/PATCH), UI dueño, menú/checkout/ingreso por flags; Transbank tarjetas si flag; caducidad en ingreso.

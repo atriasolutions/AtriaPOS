@@ -49,6 +49,7 @@ Future<void> _prepareSale(
 Finder get _confirmButton => find.byKey(const Key('confirm_checkout_button'));
 
 void main() {
+  // SC-175-UI-02: resumen post-venta con líneas de pago (checkout_result_payments).
   testWidgets('SC-171-UI-01 boleta pago combinado', (tester) async {
     setWideSaleViewport(tester);
     addTearDown(tester.view.resetPhysicalSize);

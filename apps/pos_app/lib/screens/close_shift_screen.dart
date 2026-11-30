@@ -89,6 +89,11 @@ class _CloseShiftScreenState extends State<CloseShiftScreen> {
                   'Diferencia: \$${report.differenceClp}\n'
                   'Total ventas: \$${report.salesTotalClp}',
                 ),
+                const SizedBox(height: 8),
+                Text(
+                  _paymentTotalsLabel(report.paymentTotalsClp),
+                  key: const Key('close_shift_payment_totals'),
+                ),
               ],
             ),
             actions: [
@@ -116,6 +121,17 @@ class _CloseShiftScreenState extends State<CloseShiftScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
     );
+  }
+
+  String _paymentTotalsLabel(Map<String, int> totals) {
+    final lines = <String>[];
+    for (final entry in totals.entries) {
+      if (entry.value > 0) {
+        lines.add('${entry.key}: \$${entry.value}');
+      }
+    }
+    if (lines.isEmpty) return 'Medios de pago: sin ventas';
+    return 'Medios de pago:\n${lines.join('\n')}';
   }
 
   @override

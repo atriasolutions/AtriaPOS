@@ -132,4 +132,70 @@ void main() {
     expect(find.byKey(const Key('operation_menu_close')), findsNothing);
     expect(find.byKey(const Key('operation_menu_shift_cash')), findsNothing);
   });
+
+  testWidgets('SC-175-UI-01 cierre muestra totales por medio', (tester) async {
+    final composition = PosComposition.memory();
+    addTearDown(composition.close);
+    await composition.ensureDemoStore();
+    await composition.ensureDemoUsers();
+    await composition.ensureDemoSeller();
+    await composition.authService.login(
+      kDemoStoreId,
+      const LoginRequest(username: 'usr_supervisor', pin: PosComposition.demoPin),
+    );
+    await composition.shiftService.openShift(
+      kDemoStoreId,
+      const OpenShiftRequest(openingCashClp: 50000),
+    );
+    final product = await composition.productService.createProduct(
+      kDemoStoreId,
+      const CreateProductRequest(
+        name: 'Combo',
+        salePriceClp: 10000,
+        initialStock: 5,
+      ),
+    );
+    final productId = (product as ApiSuccess<ProductResponse>).data.id;
+
+    final cart = await composition.saleService.createCart(kDemoStoreId);
+    final cartId = (cart as ApiSuccess<CreateCartResponse>).data.cartId;
+    await composition.saleService.addLine(
+      kDemoStoreId,
+      cartId,
+      AddCartLineRequest(productId: productId, quantity: 1),
+    );
+    await composition.saleService.checkout(
+      kDemoStoreId,
+      cartId,
+      const CheckoutRequest(
+        sellerCode: 'V01',
+        payments: [
+          CheckoutPaymentDto(method: 'EFECTIVO', amountClp: 6000),
+          CheckoutPaymentDto(method: 'DEBITO', amountClp: 4000),
+        ],
+        changeClp: 0,
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CloseShiftScreen(composition: composition),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byKey(const Key('close_shift_counted_field')),
+      '56000',
+    );
+    await tester.tap(find.byKey(const Key('close_shift_confirm_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('close_shift_report_dialog')), findsOneWidget);
+    expect(find.byKey(const Key('close_shift_payment_totals')), findsOneWidget);
+    expect(find.textContaining('EFECTIVO'), findsWidgets);
+    expect(find.textContaining('DEBITO'), findsWidgets);
+    expect(find.textContaining('6000'), findsWidgets);
+    expect(find.textContaining('4000'), findsWidgets);
+  });
 }
