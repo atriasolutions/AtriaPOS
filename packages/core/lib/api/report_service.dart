@@ -35,6 +35,7 @@ class ReportService {
     ProductRepository? productRepository,
     UserRepository? userRepository,
     SessionProvider? sessionProvider,
+    StoreConfigEventRepository? storeConfigEventRepository,
   }) {
     final sales = saleRepository ?? InMemorySaleRepository();
     final movements =
@@ -44,7 +45,14 @@ class ReportService {
     final sessions = sessionProvider ?? InMemorySessionProvider();
     return ReportService._(
       GetDailySalesReport(sales, sessions),
-      GetAuditTrail(sales, movements, products, users, sessions),
+      GetAuditTrail(
+        sales,
+        movements,
+        products,
+        users,
+        sessions,
+        storeConfigEventRepository,
+      ),
       GetStockInsights(products, sales, sessions),
       ExportSalesCsv(sales, sessions),
     );

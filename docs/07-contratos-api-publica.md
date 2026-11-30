@@ -910,6 +910,8 @@ Catálogo fijo (`GET` in-process `StoreService.listStoreOperationalPresets`):
 
 **Tests:** SC-187-01…04 (`apply_store_operational_preset_test`, `store_operational_preset_api_test`).
 
+**SLICE-188 (UI):** `StoreConfigScreen` — presets con diálogo diff (`store_config_preset_*`). Auditoría categoría **CONFIG** en `GetAuditTrail` / chip `audit_trail_cat_config`.
+
 ---
 
 ## API-006 — Autenticación (MVP local)

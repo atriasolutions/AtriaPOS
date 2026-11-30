@@ -21,6 +21,7 @@ class _AuditTrailScreenState extends State<AuditTrailScreen> {
   bool _filterVentas = true;
   bool _filterInventario = true;
   bool _filterUsuarios = true;
+  bool _filterConfig = true;
 
   @override
   void initState() {
@@ -39,11 +40,12 @@ class _AuditTrailScreenState extends State<AuditTrailScreen> {
   }
 
   String? _categoriesParam() {
-    const allCount = 3;
+    const allCount = 4;
     final selected = <String>[];
     if (_filterVentas) selected.add('VENTAS');
     if (_filterInventario) selected.add('INVENTARIO');
     if (_filterUsuarios) selected.add('USUARIOS');
+    if (_filterConfig) selected.add('CONFIG');
     if (selected.isEmpty || selected.length >= allCount) {
       return null;
     }
@@ -169,6 +171,12 @@ class _AuditTrailScreenState extends State<AuditTrailScreen> {
                       label: const Text('Usuarios'),
                       selected: _filterUsuarios,
                       onSelected: (v) => setState(() => _filterUsuarios = v),
+                    ),
+                    FilterChip(
+                      key: const Key('audit_trail_cat_config'),
+                      label: const Text('Config tienda'),
+                      selected: _filterConfig,
+                      onSelected: (v) => setState(() => _filterConfig = v),
                     ),
                   ],
                 ),

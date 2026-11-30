@@ -180,13 +180,14 @@ class PosComposition {
       sessionProvider: sessions,
       shiftRepository: shifts,
     );
+    final storeConfigEvents = DriftStoreConfigEventRepository(db);
     final storeSvc = StoreService(
       storeRepository: storeRepo,
       userRepository: users,
       pinHasher: hasher,
       sessionProvider: sessions,
       dteQueueRepository: dteQueue,
-      storeConfigEventRepository: DriftStoreConfigEventRepository(db),
+      storeConfigEventRepository: storeConfigEvents,
     );
     final clockPersist = DriftClockStateRepository(db);
     final trustedClock = trustedClockOverride ??
@@ -300,6 +301,7 @@ class PosComposition {
         stockMovementRepository: movements,
         productRepository: products,
         sessionProvider: sessions,
+        storeConfigEventRepository: storeConfigEvents,
       ),
       paymentTerminalService: paymentTerminalService,
       trustedClock: trustedClock,

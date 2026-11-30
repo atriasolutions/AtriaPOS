@@ -4,6 +4,7 @@ import 'ports/product_repository.dart';
 import 'ports/sale_repository.dart';
 import 'ports/session_provider.dart';
 import 'ports/stock_movement_repository.dart';
+import 'ports/store_config_event_repository.dart';
 import 'ports/user_repository.dart';
 
 class AuditTrailItem {
@@ -59,14 +60,16 @@ class GetAuditTrail {
     this._movements,
     this._products,
     this._users,
-    this._sessions,
-  );
+    this._sessions, [
+    StoreConfigEventRepository? configEvents,
+  ]) : _configEvents = configEvents;
 
   final SaleRepository _sales;
   final StockMovementRepository _movements;
   final ProductRepository _products;
   final UserRepository _users;
   final SessionProvider _sessions;
+  final StoreConfigEventRepository? _configEvents;
 
   Future<AuditTrail> call(
     StoreId storeId, {
@@ -214,6 +217,30 @@ class GetAuditTrail {
     }
 
     // PAGOS: stub Transbank (RF-086) — sin ítems en MVP.
+
+    if (requested.contains(AuditCategory.configuracion) &&
+        _configEvents != null) {
+      final configEvents = await _configEvents.listByStore(
+        input.storeId,
+        limit: 200,
+      );
+      for (final event in configEvents) {
+        final at = event.occurredAt.toUtc();
+        if (at.isBefore(fromInclusive) || !at.isBefore(toExclusive)) {
+          continue;
+        }
+        items.add(
+          AuditTrailItem(
+            occurredAt: at,
+            category: AuditCategory.configuracion,
+            type: 'CONFIG_TIENDA',
+            actorUserId: event.actorUserId,
+            summary: event.summary,
+            refId: event.id,
+          ),
+        );
+      }
+    }
 
     items.sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
 

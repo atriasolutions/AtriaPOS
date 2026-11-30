@@ -1,6 +1,6 @@
 # 25 — Revisión R6 · Operación comercial (3 olas)
 
-**Estado:** Ola 1 y Ola 2 entregadas en `main` (170–175, 177–182); Gate Ola 3 (SLICE-183) cerrado en documentación; código Ola 3 desde SLICE-184  
+**Estado:** Ola 1–3 entregadas en `main` (170–175, 177–182, 184–188); Gate Ola 3 (SLICE-183) en documentación  
 **Prerrequisito:** R5 multi-rubro entregado ([`24-plan-revision-multi-rubro.md`](24-plan-revision-multi-rubro.md), SLICE-161–167); UX shell SLICE-168 en `main`.  
 **No sustituye:** revisión 3 SII/Kora ([`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md)).
 

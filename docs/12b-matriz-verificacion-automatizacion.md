@@ -262,5 +262,7 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-186-UI-01…03 | RF-099 | — | API-015 | ✅ | `terminal_checkout_ui_e2e_test` |
 | SC-187-01…04 | RF-099 | ✅ | RF-099 presets | — | `apply_store_operational_preset_test`, `store_operational_preset_test` |
 | SC-187-API-01…03 | RF-099 | ✅ | RF-099 presets | — | `store_operational_preset_api_test` |
+| SC-188-UI-01 | RF-099 | — | RF-099 presets | ✅ | `store_operational_preset_ui_e2e_test` |
+| SC-188-01 | RF-070 | ✅ | auditoría CONFIG | — | `get_audit_trail_config_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

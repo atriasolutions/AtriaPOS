@@ -231,7 +231,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 185 | SLICE-185 | Adapters | Driver Transbank sandbox | RF-099 | SC-185-* ✅ |
 | 186 | SLICE-186 | POS | UI cobro con terminal | RF-099 | SC-186-UI-* ✅ |
 | 187 | SLICE-187 | Core/Docs | Presets rubro fase 2 | RF-099 | SC-187-* ✅ |
-| 188 | SLICE-188 | POS | UI aplicar preset dueño | RF-099 | SC-188-UI-* |
+| 188 | SLICE-188 | POS | UI aplicar preset dueño | RF-099 | SC-188-UI-* ✅ |
 
 Detalle: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176 y 183 cerrados en documentación; Olas 1–2 en código; **Ola 3** desde 184.
 

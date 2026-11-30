@@ -66,7 +66,9 @@ Implementación: `PATCH` atajo que aplica bundle conocido sin nuevo `posTemplate
 | SC-184-02 | Cargo rechazado → no confirma venta |
 | SC-185-01 | Adapter sandbox mockeado en CI (`transbank_sandbox_payment_terminal_gateway_test`) |
 | SC-186-UI-01 | Flag OFF oculta botón terminal |
-| SC-188-UI-01 | Dueño aplica preset y auditoría CONFIG |
+| SC-188-UI-01 | Dueño aplica preset y auditoría CONFIG (`store_operational_preset_ui_e2e_test`) |
+
+**Estado Ola 3:** ✅ Cerrada en código (slices 183–188 en `main`).
 
 ## Fuera de Ola 3
 
