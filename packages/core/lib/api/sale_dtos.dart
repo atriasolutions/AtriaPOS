@@ -52,6 +52,34 @@ class UpdateCartLineRequest {
   final int quantity;
 }
 
+/// RF-033 — una promo por línea (SLICE-178).
+class ApplyCartPromotionRequest {
+  const ApplyCartPromotionRequest.linePercent({
+    required this.lineId,
+    required this.promoId,
+    required this.percent,
+  })  : kind = ApplyCartPromotionKind.linePercent,
+        nPaid = null,
+        mFree = null;
+
+  const ApplyCartPromotionRequest.packNxM({
+    required this.lineId,
+    required this.promoId,
+    required this.nPaid,
+    required this.mFree,
+  })  : kind = ApplyCartPromotionKind.packNxM,
+        percent = null;
+
+  final String lineId;
+  final String promoId;
+  final ApplyCartPromotionKind kind;
+  final int? percent;
+  final int? nPaid;
+  final int? mFree;
+}
+
+enum ApplyCartPromotionKind { linePercent, packNxM }
+
 class CheckoutPaymentDto {
   const CheckoutPaymentDto({
     required this.method,

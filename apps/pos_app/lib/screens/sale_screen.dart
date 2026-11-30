@@ -12,6 +12,7 @@ import '../scanner/ble_central_scanner_ingress.dart';
 import '../scanner/scanner_connection_state.dart';
 import '../widgets/atria_bordered_panel.dart';
 import '../widgets/atria_sale_top_bar.dart';
+import '../widgets/cart_line_promo_dialog.dart';
 import '../widgets/checkout_panel.dart';
 import '../widgets/companion_qr_panel.dart';
 
@@ -357,6 +358,31 @@ class _SaleScreenState extends State<SaleScreen> {
     }
   }
 
+  bool _canApplyPromotions(UserRole? role) =>
+      role == UserRole.supervisor || role == UserRole.dueno;
+
+  Future<void> _openLinePromo(String lineId) async {
+    final cartId = _cartId;
+    if (cartId == null) return;
+    final request = await showCartLinePromoDialog(context, lineId: lineId);
+    if (request == null || !mounted) return;
+    final result = await widget.composition.saleService.applyPromotion(
+      widget.composition.requireStoreId,
+      cartId,
+      request,
+    );
+    if (!mounted) return;
+    switch (result) {
+      case ApiSuccess<CartResponse>(data: final data):
+        setState(() => _cart = data);
+      case ApiFailure<CartResponse>(error: final e):
+        if (handleApiFailure(context, widget.composition, e)) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.message)),
+        );
+    }
+  }
+
   Future<void> _removeLine(String lineId) async {
     final cartId = _cartId;
     if (cartId == null) return;
@@ -467,6 +493,7 @@ class _SaleScreenState extends State<SaleScreen> {
         tpl.hasFeature(PosFeature.cardPaymentCheckout);
     final showProductStock = role != null &&
         AuthPolicy.allows(role, Permission.consultarStock);
+    final canApplyPromos = _canApplyPromotions(role);
 
     final cartHasLines = cart != null && cart.lines.isNotEmpty;
     final totalClp = cart?.totalClp ?? 0;
@@ -610,9 +637,34 @@ class _SaleScreenState extends State<SaleScreen> {
                                                     Text(
                                                       '\$${line.unitPriceClp} c/u',
                                                     ),
+                                                    if (line.discountClp > 0)
+                                                      Text(
+                                                        key: Key(
+                                                          'cart_line_discount_${line.lineId}',
+                                                        ),
+                                                        'Descuento: -\$${line.discountClp}',
+                                                        style: TextStyle(
+                                                          color: Colors
+                                                              .green.shade800,
+                                                        ),
+                                                      ),
                                                   ],
                                                 ),
                                               ),
+                                              if (canApplyPromos)
+                                                IconButton(
+                                                  key: Key(
+                                                    'cart_line_promo_${line.lineId}',
+                                                  ),
+                                                  tooltip: 'Promoción',
+                                                  onPressed: () =>
+                                                      _openLinePromo(
+                                                    line.lineId,
+                                                  ),
+                                                  icon: const Icon(
+                                                    Icons.local_offer_outlined,
+                                                  ),
+                                                ),
                                               IconButton(
                                                 key: Key(
                                                   'cart_line_qty_minus_${line.lineId}',

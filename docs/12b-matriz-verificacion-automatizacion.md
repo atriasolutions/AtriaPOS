@@ -245,5 +245,7 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-175-UI-* | RF-041 | — | API-003 | ✅ | Resumen venta/cierre |
 | SC-176-01…06 | — | — | — | — | Gate Ola 2; DEC-071; RF-033/062/022; pack doc R6 bundle |
 | SC-177-01…05 | RF-033 | ✅ | — | — | `apply_promotions_test`, `promotion_checkout_test` |
+| SC-178-API-01 | RF-033 | ✅ | API-002 | — | `sale_service_test` |
+| SC-178-UI-01…02 | RF-033 | — | — | ✅ | `promotion_ui_e2e_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

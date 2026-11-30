@@ -77,6 +77,7 @@ class SaleService {
         _updateLine = UpdateCartLineQuantity(carts, sessions),
         _removeLine = RemoveCartLine(carts, sessions),
         _getCart = GetCart(carts, sessions),
+        _applyPromotions = ApplyPromotions(carts, sessions),
         invoiceCustomers = invoiceCustomerRepository,
         _checkout = ConfirmCheckout(
           carts,
@@ -136,6 +137,7 @@ class SaleService {
   final UpdateCartLineQuantity _updateLine;
   final RemoveCartLine _removeLine;
   final GetCart _getCart;
+  final ApplyPromotions _applyPromotions;
   final ConfirmCheckout _checkout;
   final VoidSale _voidSale;
   final ListShiftSales _listShiftSales;
@@ -247,6 +249,77 @@ class SaleService {
   ) async {
     try {
       await _updateLine(storeId, cartId, lineId, request.quantity);
+      final view = await _getCart(storeId, cartId);
+      return ApiSuccess(_toCartResponse(view), statusCode: 200);
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    }
+  }
+
+  Future<ApiResult<CartResponse>> applyPromotion(
+    StoreId storeId,
+    CartId cartId,
+    ApplyCartPromotionRequest request,
+  ) async {
+    try {
+      LinePromotionSpec spec;
+      switch (request.kind) {
+        case ApplyCartPromotionKind.linePercent:
+          final percent = request.percent;
+          if (percent == null) {
+            throw const ValidationFailure('Indique el porcentaje');
+          }
+          spec = LinePercentPromotionSpec(
+            promoId: request.promoId,
+            percent: percent,
+          );
+        case ApplyCartPromotionKind.packNxM:
+          final nPaid = request.nPaid;
+          final mFree = request.mFree;
+          if (nPaid == null || mFree == null) {
+            throw const ValidationFailure('Indique N y M del pack');
+          }
+          spec = PackNxMPromotionSpec(
+            promoId: request.promoId,
+            nPaid: nPaid,
+            mFree: mFree,
+          );
+      }
+      await _applyPromotions(
+        ApplyPromotionsInput(
+          storeId: storeId,
+          cartId: cartId,
+          promotions: [
+            ApplyLinePromotionInput(
+              lineId: request.lineId,
+              spec: spec,
+            ),
+          ],
+        ),
+      );
       final view = await _getCart(storeId, cartId);
       return ApiSuccess(_toCartResponse(view), statusCode: 200);
     } on ValidationFailure catch (e) {

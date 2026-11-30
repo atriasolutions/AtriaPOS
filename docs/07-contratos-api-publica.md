@@ -144,6 +144,33 @@ Lista catálogo de la tienda con stock (solo lectura).
 
 **Response 204**
 
+#### `POST /v0/stores/{storeId}/carts/{cartId}/promotions` (RF-033, SLICE-178)
+
+Solo **supervisor** o **dueño**. Aplica una promo v1 a una línea; respuesta = carrito actualizado (`discountClp`, `promoId` en línea).
+
+```json
+{
+  "lineId": "cl_01",
+  "promoId": "pct10",
+  "kind": "LINE_PERCENT",
+  "percent": 10
+}
+```
+
+Pack N×M:
+
+```json
+{
+  "lineId": "cl_01",
+  "promoId": "pack2x1",
+  "kind": "PACK_NXM",
+  "nPaid": 2,
+  "mFree": 1
+}
+```
+
+**Tests:** SC-178-API-01 en `sale_service_test`; UI `promotion_ui_e2e_test`.
+
 #### `POST /v0/stores/{storeId}/carts/{cartId}/checkout`
 
 ```json

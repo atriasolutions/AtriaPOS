@@ -221,7 +221,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 175 | SLICE-175 | POS | UI cierre y resumen venta | RF-041 | SC-175-UI-* ✅ |
 | 176 | SLICE-176 | Docs | Gate Ola 2 promos | — | SC-176-* ✅ |
 | 177 | SLICE-177 | Core | Motor promociones | RF-033 | SC-177-* ✅ |
-| 178 | SLICE-178 | POS | UI promociones | RF-033 | SC-178-UI-* |
+| 178 | SLICE-178 | POS | UI promociones | RF-033 | SC-178-UI-* ✅ |
 | 179 | SLICE-179 | Core | Export CSV ventas | RF-062 | SC-179-* |
 | 180 | SLICE-180 | POS | UI export contador | RF-062 | SC-180-UI-* |
 | 181 | SLICE-181 | Core | Alertas stock bajo | RF-022 | SC-181-* |

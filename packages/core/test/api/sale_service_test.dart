@@ -181,4 +181,26 @@ void main() {
         (search as ApiSuccess<SearchProductsResponse>).data.items.first.stock;
     expect(stock, 8);
   });
+
+  test('SC-178-API-01 applyPromotion descuento en carrito', () async {
+    final cartId = await setupPanCart();
+    final cartView =
+        await saleService.getCart(storeId, cartId) as ApiSuccess<CartResponse>;
+    final lineId = cartView.data.lines.first.lineId;
+    final applied = await saleService.applyPromotion(
+      storeId,
+      cartId,
+      ApplyCartPromotionRequest.linePercent(
+        lineId: lineId,
+        promoId: 'pct10',
+        percent: 10,
+      ),
+    );
+    expect(applied, isA<ApiSuccess<CartResponse>>());
+    expect(
+      (applied as ApiSuccess<CartResponse>).data.totalClp,
+      900,
+    );
+    expect(applied.data.lines.first.discountClp, 100);
+  });
 }
