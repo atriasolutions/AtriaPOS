@@ -13,6 +13,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 - SLICE-179: `ExportSalesCsv` y `ReportService.exportSales` — CSV UTF-8, 31 días, payment_summary; SC-179-*.
 - SLICE-180: Pantalla «Exportar ventas (CSV)» — menú supervisor/dueño, guardado en `exports`; SC-180-UI-*.
 - SLICE-181: `ListLowStockAlerts`, API-014 `listLowStockAlerts`, alertas en `CheckoutResponse`; SC-181-*.
+- SLICE-182: Badge y lista stock bajo en Vender; chip en búsqueda; aviso post-checkout; SC-182-UI-*.
 - SLICE-171: Modo **Combinado** en checkout (efectivo + una tarjeta o vuelto); e2e SC-171-UI-01…06; `CheckoutResponse` con `payments` y `changeClp` para diálogo post-venta.
 - SLICE-172: Movimientos de caja en turno (API-012, Drift v27); ingreso/retiro con validación de efectivo esperado; `CloseShift` considera movimientos (sin totales por medio — 174).
 - SLICE-173: Pantalla y menú Opciones para ingresos/retiros de caja; e2e SC-173-UI-01…04.

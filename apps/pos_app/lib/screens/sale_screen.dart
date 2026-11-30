@@ -15,6 +15,7 @@ import '../widgets/atria_sale_top_bar.dart';
 import '../widgets/cart_line_promo_dialog.dart';
 import '../widgets/checkout_panel.dart';
 import '../widgets/companion_qr_panel.dart';
+import '../widgets/low_stock_alerts_sheet.dart';
 
 class SaleScreen extends StatefulWidget {
   const SaleScreen({
@@ -42,6 +43,8 @@ class _SaleScreenState extends State<SaleScreen> {
   PosTemplateId _templateId = PosTemplateId.atriaPos;
   Store? _activeStore;
   bool _templateResolved = false;
+  List<LowStockAlertItemResponse> _lowStockAlerts = [];
+  Set<String> _lowStockProductIds = {};
 
   @override
   void initState() {
@@ -54,6 +57,7 @@ class _SaleScreenState extends State<SaleScreen> {
     if (!mounted) return;
     setState(() => _templateResolved = true);
     await _ensureCart();
+    await _refreshLowStockAlerts();
     _scanSub = widget.composition.scannerIngress.scans.listen(_onScan);
     unawaited(widget.composition.scannerIngress.start());
     final ble = _bleIngress;
@@ -140,6 +144,38 @@ class _SaleScreenState extends State<SaleScreen> {
   }
 
   Future<void> _reloadStoreConfig() => _loadTemplateId();
+
+  Future<void> _onMenuReturned() async {
+    await _reloadStoreConfig();
+    await _refreshLowStockAlerts();
+  }
+
+  Future<void> _refreshLowStockAlerts() async {
+    final role = widget.composition.sessionProvider.current?.role;
+    if (role == null || !AuthPolicy.allows(role, Permission.consultarStock)) {
+      if (!mounted) return;
+      setState(() {
+        _lowStockAlerts = [];
+        _lowStockProductIds = {};
+      });
+      return;
+    }
+    final result = await widget.composition.productService.listLowStockAlerts(
+      widget.composition.requireStoreId,
+    );
+    if (!mounted) return;
+    if (result case ApiSuccess<LowStockAlertsResponse>(data: final data)) {
+      setState(() {
+        _lowStockAlerts = data.items;
+        _lowStockProductIds = data.items.map((i) => i.productId).toSet();
+      });
+    }
+  }
+
+  Future<void> _openLowStockAlerts() async {
+    if (_lowStockAlerts.isEmpty) return;
+    await showLowStockAlertsSheet(context, _lowStockAlerts);
+  }
 
   PosTemplate get _effectiveTemplate {
     final store = _activeStore;
@@ -435,6 +471,19 @@ class _SaleScreenState extends State<SaleScreen> {
               key: const Key('checkout_sale_id_label'),
               'Venta (sale_id): ${response.saleId}',
             ),
+            if (response.lowStockAlertsAfterSale.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                'Stock bajo tras esta venta:',
+                style: Theme.of(ctx).textTheme.titleSmall,
+              ),
+              ...response.lowStockAlertsAfterSale.map(
+                (a) => Text(
+                  key: Key('checkout_low_stock_alert_${a.productId}'),
+                  '· ${a.name}: quedan ${a.stock} (umbral ${a.lowStockThreshold})',
+                ),
+              ),
+            ],
           ],
         ),
         actions: [
@@ -470,6 +519,7 @@ class _SaleScreenState extends State<SaleScreen> {
       });
       await _refreshCart();
     }
+    await _refreshLowStockAlerts();
   }
 
   @override
@@ -525,8 +575,11 @@ class _SaleScreenState extends State<SaleScreen> {
             visibleEntries: visibleMenu,
             showProductStock: showProductStock,
             onChangeSession: _changeSession,
-            onMenuReturned: _reloadStoreConfig,
+            onMenuReturned: _onMenuReturned,
             scannerAction: scannerAction,
+            lowStockAlertCount: _lowStockAlerts.length,
+            onLowStockAlerts:
+                _lowStockAlerts.isEmpty ? null : _openLowStockAlerts,
           ),
           Expanded(
             child: Padding(
@@ -569,9 +622,31 @@ class _SaleScreenState extends State<SaleScreen> {
                                 itemCount: _searchResults.length,
                                 itemBuilder: (context, index) {
                                   final p = _searchResults[index];
+                                  final isLow =
+                                      _lowStockProductIds.contains(p.id);
                                   return ListTile(
                                     key: Key('product_tile_${p.id}'),
-                                    title: Text(p.name),
+                                    title: Row(
+                                      children: [
+                                        Expanded(child: Text(p.name)),
+                                        if (isLow)
+                                          Padding(
+                                            padding:
+                                                const EdgeInsets.only(left: 8),
+                                            child: Chip(
+                                              key: Key(
+                                                'product_low_stock_badge_${p.id}',
+                                              ),
+                                              label: const Text('Bajo'),
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              padding: EdgeInsets.zero,
+                                              labelStyle:
+                                                  const TextStyle(fontSize: 11),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
                                     subtitle: Text(
                                       '\$${p.salePriceClp} · stock ${p.stock}',
                                     ),

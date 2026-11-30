@@ -1284,6 +1284,8 @@ Tras **checkout** exitoso, `CheckoutResponse.lowStockAlertsAfterSale` incluye al
 
 **Tests:** SC-181-01…05 (`list_low_stock_alerts_test`), SC-181-API-01/02 (`low_stock_alerts_api_test`), SC-181-05 (`sale_service_test`).
 
+**SLICE-182 (UI):** `SaleScreen` — badge `sale_low_stock_alerts_button`, hoja `low_stock_alerts_sheet`, chip búsqueda `product_low_stock_badge_*`, diálogo post-venta `checkout_low_stock_alert_*`. Tests `low_stock_alerts_ui_e2e_test`.
+
 ---
 
 ### Companion LAN (RF-098, SLICE-96+)

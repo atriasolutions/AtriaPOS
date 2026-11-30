@@ -19,6 +19,8 @@ class AtriaSaleCommandBar extends StatelessWidget {
     this.onChangeSession,
     this.onMenuReturned,
     this.scannerAction,
+    this.lowStockAlertCount = 0,
+    this.onLowStockAlerts,
   });
 
   final PosComposition composition;
@@ -28,6 +30,8 @@ class AtriaSaleCommandBar extends StatelessWidget {
   final VoidCallback? onChangeSession;
   final VoidCallback? onMenuReturned;
   final Widget? scannerAction;
+  final int lowStockAlertCount;
+  final VoidCallback? onLowStockAlerts;
 
   void _open(BuildContext context, Widget screen) {
     Navigator.of(context).push(
@@ -84,9 +88,24 @@ class AtriaSaleCommandBar extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final narrow = constraints.maxWidth < 520;
+              final showAlerts = lowStockAlertCount > 0 &&
+                  onLowStockAlerts != null;
               final actions = Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (showAlerts) ...[
+                    IconButton(
+                      key: const Key('sale_low_stock_alerts_button'),
+                      tooltip: 'Stock bajo',
+                      onPressed: onLowStockAlerts,
+                      icon: Badge(
+                        key: const Key('sale_low_stock_alerts_badge'),
+                        label: Text('$lowStockAlertCount'),
+                        child: const Icon(Icons.warning_amber_rounded),
+                      ),
+                    ),
+                  ],
+                  if (showOptions && showAlerts) const SizedBox(width: 4),
                   if (showOptions) menu,
                   if (showOptions && scannerAction != null)
                     const SizedBox(width: 8),

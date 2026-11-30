@@ -253,5 +253,6 @@ Leyenda: ✅ = cubierto por tests | 🔶 = parcial | ⬜ = manual / pendiente
 | SC-180-UI-02 | RF-062 | — | API-013 | ✅ | `sales_export_ui_e2e_test` |
 | SC-181-01…05 | RF-022 | ✅ | API-014 | — | `list_low_stock_alerts_test`, `sale_service_test` |
 | SC-181-API-01…02 | RF-022 | ✅ | API-014 | — | `low_stock_alerts_api_test` |
+| SC-182-UI-01…04 | RF-022 | — | API-014 | ✅ | `low_stock_alerts_ui_e2e_test` |
 
 Actualizar esta tabla al cerrar cada slice con escenarios UI nuevos.

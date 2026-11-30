@@ -14,4 +14,4 @@
 
 ## Handoff SLICE-182
 
-UI: badge/lista en Vender u operación; consumir `listLowStockAlerts` y `CheckoutResponse.lowStockAlertsAfterSale`.
+Cerrado: `slice_182_low_stock_alerts_ui.md`.
