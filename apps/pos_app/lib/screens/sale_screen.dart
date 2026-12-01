@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:core/api/api.dart';
+import 'package:core/application/print_sale_receipt.dart';
 import 'package:core/domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -210,7 +211,12 @@ class _SaleScreenState extends State<SaleScreen> {
   }
 
   Future<void> _onScan(String raw) async {
+    if (!widget.composition.scanDedupGate.shouldProcess(raw)) return;
     _searchController.text = raw;
+    await _applyBarcode(raw);
+  }
+
+  Future<void> _applyBarcode(String raw) async {
     await _search();
     if (_searchResults.isEmpty) {
       if (!mounted) return;
@@ -220,6 +226,38 @@ class _SaleScreenState extends State<SaleScreen> {
     }
     if (_searchResults.length == 1) {
       await _addProduct(_searchResults.first);
+    }
+  }
+
+  Future<void> _printReceipt(String saleId, {BuildContext? snackContext}) async {
+    final storeId = widget.composition.requireStoreId;
+    try {
+      final result = await widget.composition.printSaleReceipt(
+        PrintSaleReceiptInput(storeId: storeId, saleId: saleId),
+      );
+      if (!result.ok) {
+        final ctx = snackContext;
+        if (ctx != null && ctx.mounted) {
+          ScaffoldMessenger.of(ctx).showSnackBar(
+            SnackBar(
+              key: const Key('receipt_print_failed_snackbar'),
+              content: Text(
+                'No se pudo imprimir: ${result.message ?? 'error desconocido'}',
+              ),
+            ),
+          );
+        }
+      }
+    } on Object catch (e) {
+      final ctx = snackContext;
+      if (ctx != null && ctx.mounted) {
+        ScaffoldMessenger.of(ctx).showSnackBar(
+          SnackBar(
+            key: const Key('receipt_print_failed_snackbar'),
+            content: Text('No se pudo imprimir: $e'),
+          ),
+        );
+      }
     }
   }
 
@@ -463,6 +501,11 @@ class _SaleScreenState extends State<SaleScreen> {
     CheckoutResponse response, {
     String? terminalVoucherRef,
   }) async {
+    final printEnabled =
+        await widget.composition.receiptPrintEnabledForActiveStore();
+    if (printEnabled) {
+      unawaited(_printReceipt(response.saleId, snackContext: context));
+    }
     final folioLine = response.folio != null
         ? 'Folio: ${response.folio}'
         : null;
@@ -513,6 +556,14 @@ class _SaleScreenState extends State<SaleScreen> {
           ],
         ),
         actions: [
+          if (printEnabled)
+            TextButton(
+              key: const Key('checkout_reprint_receipt_button'),
+              onPressed: () async {
+                await _printReceipt(response.saleId, snackContext: ctx);
+              },
+              child: const Text('Reimprimir ticket'),
+            ),
           TextButton(
             key: const Key('checkout_copy_sale_id_button'),
             onPressed: () async {
@@ -665,7 +716,15 @@ class _SaleScreenState extends State<SaleScreen> {
                     onPressed: _search,
                   ),
                 ),
-                onSubmitted: (_) => _search(),
+                autofocus: true,
+                onSubmitted: (_) async {
+                  final raw = _searchController.text.trim();
+                  if (raw.isEmpty) return;
+                  if (!widget.composition.scanDedupGate.shouldProcess(raw)) {
+                    return;
+                  }
+                  await _applyBarcode(raw);
+                },
               ),
               if (_loading) const LinearProgressIndicator(),
               if (_searchResults.isNotEmpty)

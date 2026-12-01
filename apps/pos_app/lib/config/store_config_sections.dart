@@ -113,6 +113,16 @@ final storeConfigToggleDefs = <StoreConfigToggleDef>[
     overrideValue: _inventoryCloseOverride,
   ),
   StoreConfigToggleDef(
+    key: const Key('store_config_receipt_print'),
+    section: StoreConfigSection.ventas,
+    title: 'Imprimir comprobante de caja',
+    subtitle:
+        'Tras cobrar, envía ticket interno a la impresora (no es boleta SII).',
+    feature: PosFeature.receiptPrint.apiValue,
+    patch: _receiptPrintPatch,
+    overrideValue: _receiptPrintOverride,
+  ),
+  StoreConfigToggleDef(
     key: Key('store_config_dte'),
     section: StoreConfigSection.fiscal,
     title: 'DTE / certificado SII',
@@ -158,6 +168,9 @@ PatchStoreOperationalConfigRequest _inventoryClosePatch(bool v) =>
 PatchStoreOperationalConfigRequest _dtePatch(bool v) =>
     PatchStoreOperationalConfigRequest(dteEnabled: v);
 
+PatchStoreOperationalConfigRequest _receiptPrintPatch(bool v) =>
+    PatchStoreOperationalConfigRequest(receiptPrintEnabled: v);
+
 bool? _sellerOverride(StoreOperationalOverridesDto? o) => o?.sellerCodeRequired;
 bool? _invoiceOverride(StoreOperationalOverridesDto? o) =>
     o?.invoiceCheckoutEnabled;
@@ -172,3 +185,5 @@ bool? _expiryOverride(StoreOperationalOverridesDto? o) =>
 bool? _inventoryCloseOverride(StoreOperationalOverridesDto? o) =>
     o?.inventoryCloseEnabled;
 bool? _dteOverride(StoreOperationalOverridesDto? o) => o?.dteEnabled;
+bool? _receiptPrintOverride(StoreOperationalOverridesDto? o) =>
+    o?.receiptPrintEnabled;

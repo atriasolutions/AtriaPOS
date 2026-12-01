@@ -286,6 +286,7 @@ class StoreService {
         inventoryCloseEnabled: o.inventoryCloseEnabled,
         dteEnabled: o.dteEnabled,
         barcodeRequired: o.barcodeRequired,
+        receiptPrintEnabled: o.receiptPrintEnabled,
       ),
       effectiveFeatures: features,
     );
@@ -303,6 +304,7 @@ class StoreService {
       inventoryCloseEnabled: request.inventoryCloseEnabled,
       dteEnabled: request.dteEnabled,
       barcodeRequired: request.barcodeRequired,
+      receiptPrintEnabled: request.receiptPrintEnabled,
     );
   }
 }

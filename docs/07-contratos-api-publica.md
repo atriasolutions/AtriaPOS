@@ -920,7 +920,8 @@ Tienda inexistente → `NO_ENCONTRADO` (404).
     "trackExpiryOnReceipt": false,
     "inventoryCloseEnabled": null,
     "dteEnabled": null,
-    "barcodeRequired": null
+    "barcodeRequired": null,
+    "receiptPrintEnabled": null
   },
   "effectiveFeatures": ["auditTrail", "closeShift", "..."]
 }
@@ -932,9 +933,19 @@ Solo lectura para cualquier sesión con acceso a la tienda activa; tienda inexis
 
 ### `PATCH /v0/stores/{storeId}/store-operational-config` (RF-099)
 
-Solo **DUENO** (`gestionarConfigTienda`). Body parcial con flags v1/v2 (`barcodeRequired` desde SLICE-191). Persiste merge; dejar de emitir DTE con cola pendiente → `VALIDACION`.
+Solo **DUENO** (`gestionarConfigTienda`). Body parcial con flags v1/v2 (`barcodeRequired` desde SLICE-191; `receiptPrintEnabled` desde SLICE-205/R8). Persiste merge; dejar de emitir DTE con cola pendiente → `VALIDACION`.
 
 **Tests:** `SC-099-02`
+
+### Casos de uso impresión y backup (R8, no HTTP)
+
+| Caso de uso | Entrada | Salida |
+|-------------|---------|--------|
+| `PrintSaleReceipt` | `storeId`, `saleId` | `ReceiptPrintResult` vía puerto `ReceiptPrinter` |
+| Export backup ZIP (POS) | ruta SQLite activa | ZIP `pos.sqlite` + `manifest.json` (SHA-256) |
+| Restore backup ZIP (POS) | ZIP + confirmación operador | reemplazo SQLite local |
+
+Adapters: `FileReceiptPrinter`, `NetworkReceiptPrinter` (ESC/POS TCP 9100). Fallo de impresión **no** revierte venta (DEC-028).
 
 ### Presets rubro fase 2 (RF-099, SLICE-187)
 

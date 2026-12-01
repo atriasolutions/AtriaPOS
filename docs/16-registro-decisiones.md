@@ -33,8 +33,8 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-024 | P1 | Hash PIN (argon2/bcrypt) | ✅ | [ADR](decisiones/DEC-auth-slice7.md) (bcrypt S7) | SLICE-7 |
 | DEC-025 | P1 | Sesión inactividad (minutos) | ✅ | [ADR](decisiones/DEC-auth-slice7.md) (15 min) | SLICE-7 |
 | DEC-026 | P1 | Android primero vs Win paralelo | ⬜ | ADR | F6 |
-| DEC-027 | P1 | Escáner: cámara / HID / ambos | ⬜ | ADR | F6 |
-| DEC-028 | P1 | Impresión ticket/boleta en MVP | ⬜ | ADR | F6 |
+| DEC-027 | P1 | Companion + HID; BLE legacy | ✅ | [R8 escáner](decisiones/DEC-027-028-036-r8.md) | SLICE-203, 209 |
+| DEC-028 | P1 | Comprobante caja ESC/POS (no DTE) | ✅ | [R8 impresión](decisiones/DEC-027-028-036-r8.md) | SLICE-204–206 |
 | DEC-029 | P2 | `PaymentTerminalPort` diseño | ✅ | 07 API-015, [DEC-072](decisiones/DEC-072-transbank-r6.md) | SLICE-183 |
 | DEC-030 | P2 | Orden cobro vs DTE | ⬜ | ADR | F7 |
 | DEC-031 | P2 | Eventos sync Kora (complemento) | ⬜ | 14 + ADR | F7 |
@@ -42,7 +42,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-033 | P1 | CI GitHub Actions | ✅ | [DEC-ci-slice11](decisiones/DEC-ci-slice11.md) | SLICE-11 |
 | DEC-034 | P0 | Inyección dependencias core | ✅ | [DEC-ui-slice6](decisiones/DEC-ui-slice6.md) + [DEC-005](decisiones/DEC-005-api-in-process.md) | SLICE-7 |
 | DEC-035 | P1 | Soft delete productos | ⬜ | 08b | F4 |
-| DEC-036 | P1 | Backup export local | ⬜ | ADR | F4 |
+| DEC-036 | P1 | Backup ZIP local + restore | ✅ | [R8 backup](decisiones/DEC-027-028-036-r8.md) | SLICE-207–208 |
 | DEC-037 | P2 | OpenAPI desde contrato 07 | ⬜ | spec | F7 |
 | DEC-038 | P1 | Auditoría campos mínimos | ⬜ | 04 | F2 |
 | DEC-039 | P0 | DEC ya en Gate 1 (D1–D7) | ✅ | 12, 14 | — |

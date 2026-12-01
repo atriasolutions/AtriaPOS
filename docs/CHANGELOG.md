@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-203–209 (R8 Ola 1): Gate doc 28; `PrintSaleReceipt` + `ReceiptPrinter`; UI ticket/reimprimir; ESC/POS; backup/restore ZIP dueño; HID cuña + `ScanDedupGate`; acceptance SC-203…209.
 - SLICE-202: Piloto companion HTML en celular (Vender/ingreso/conteo) CERRADO sin incidencias; acta `slice_202_companion_html_pilot.md`.
 - SLICE-201: Empaquetado `companion_html`, `prepare-companion-html.ps1`, CI y runbook sin build Flutter obligatorio; SC-201-* ✅.
 - SLICE-200: Cliente web estático `apps/companion_html` — pair auto, foto nativa, decode, WS scan; SC-200-* ✅.

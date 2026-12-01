@@ -47,6 +47,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     unawaited(_loadCatalogPolicy());
     unawaited(_loadCategories());
     unawaited(widget.composition.scannerIngress.start());
+    _scanSub ??=
+        widget.composition.scannerIngress.scans.listen(_onProductScan);
   }
 
   Future<void> _loadCategories() async {
@@ -67,13 +69,10 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       _barcodeRequired = required;
       _catalogPolicyLoaded = true;
     });
-    if (required) {
-      _scanSub ??=
-          widget.composition.scannerIngress.scans.listen(_onProductScan);
-    }
   }
 
   void _onProductScan(String raw) {
+    if (!widget.composition.scanDedupGate.shouldProcess(raw)) return;
     final code = raw.trim();
     if (code.isEmpty || code.startsWith('atria:product:')) return;
     if (!mounted) return;
@@ -199,7 +198,13 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
             _barcodeRequired ? 'Escanee o escriba el código de la etiqueta' : null,
         border: const OutlineInputBorder(),
       ),
-      textInputAction: _barcodeRequired ? TextInputAction.next : TextInputAction.done,
+      textInputAction: TextInputAction.done,
+      onSubmitted: (_) {
+        final code = _barcodeController.text.trim();
+        if (code.isEmpty) return;
+        if (!widget.composition.scanDedupGate.shouldProcess(code)) return;
+        setState(() => _barcodeController.text = code);
+      },
     );
   }
 

@@ -17,6 +17,7 @@ import '../screens/stock_adjust_screen.dart';
 import '../screens/stock_insights_screen.dart';
 import '../screens/stock_receipt_screen.dart';
 import '../screens/options_screen.dart';
+import '../screens/pos_data_backup_screen.dart';
 import '../screens/store_config_screen.dart';
 import '../screens/user_list_screen.dart';
 
@@ -47,7 +48,9 @@ PosMenuCategory categoryFor(PosMenuEntry entry) {
     PosMenuEntry.inventoryClose ||
     PosMenuEntry.stockInsights =>
       PosMenuCategory.inventario,
-  PosMenuEntry.userManagement || PosMenuEntry.storeConfig =>
+  PosMenuEntry.userManagement ||
+    PosMenuEntry.storeConfig ||
+    PosMenuEntry.posDataBackup =>
       PosMenuCategory.administracion,
     PosMenuEntry.productCreate => PosMenuCategory.inventario,
   };
@@ -123,6 +126,7 @@ IconData menuIconFor(PosMenuEntry entry) {
     PosMenuEntry.productCreate => Icons.add_box_outlined,
     PosMenuEntry.userManagement => Icons.people_outline,
     PosMenuEntry.storeConfig => Icons.storefront_outlined,
+    PosMenuEntry.posDataBackup => Icons.backup_outlined,
   };
 }
 
@@ -144,6 +148,7 @@ const posMenuDisplayOrder = <PosMenuEntry>[
   PosMenuEntry.productCreate,
   PosMenuEntry.userManagement,
   PosMenuEntry.storeConfig,
+  PosMenuEntry.posDataBackup,
 ];
 
 List<PosMenuEntry> sortMenuEntries(List<PosMenuEntry> visible) {
@@ -175,6 +180,7 @@ String popupValueFor(PosMenuEntry entry) {
     PosMenuEntry.productCreate => 'product',
     PosMenuEntry.userManagement => 'users',
     PosMenuEntry.storeConfig => 'store_config',
+    PosMenuEntry.posDataBackup => 'pos_data_backup',
   };
 }
 
@@ -196,6 +202,7 @@ String menuLabelFor(PosMenuEntry entry) {
     PosMenuEntry.productCreate => 'Nuevo producto',
     PosMenuEntry.userManagement => 'Usuarios',
     PosMenuEntry.storeConfig => 'Configuración tienda',
+    PosMenuEntry.posDataBackup => 'Respaldo de datos',
   };
 }
 
@@ -218,6 +225,7 @@ Key menuItemKeyFor(PosMenuEntry entry) {
     PosMenuEntry.productCreate => const Key('operation_menu_product'),
     PosMenuEntry.userManagement => const Key('operation_menu_users'),
     PosMenuEntry.storeConfig => const Key('operation_menu_store_config'),
+    PosMenuEntry.posDataBackup => const Key('operation_menu_pos_backup'),
   };
 }
 
@@ -247,6 +255,8 @@ Future<void> navigateForMenuEntry(
     PosMenuEntry.productCreate => ProductCreateScreen(composition: composition),
     PosMenuEntry.userManagement => UserListScreen(composition: composition),
     PosMenuEntry.storeConfig => StoreConfigScreen(composition: composition),
+    PosMenuEntry.posDataBackup =>
+      PosDataBackupScreen(composition: composition),
   };
   await Navigator.of(context).push(
     MaterialPageRoute<void>(builder: (_) => screen),

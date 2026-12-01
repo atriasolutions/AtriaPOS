@@ -12,6 +12,7 @@ import '../config/companion_lan_config.dart';
 import '../config/store_config.dart';
 import '../scanner/ble_central_scanner_ingress.dart';
 import '../scanner/lan_scanner_ingress.dart';
+import '../scanner/scan_dedup_gate.dart';
 import '../scanner/scanner_ingress.dart';
 import '../widgets/companion_qr_panel.dart';
 
@@ -48,6 +49,10 @@ class PosComposition {
     this.companionLanServer,
     this.companionLanCertStorePath,
     required this.createCompanionOffer,
+    required this.receiptPrinter,
+    required this.printSaleReceipt,
+    required this.scanDedupGate,
+    this.databaseFilePath,
   });
 
   final AppDatabase database;
@@ -83,6 +88,10 @@ class PosComposition {
   /// Carpeta de datos del POS para certificados companion (`companion-lan/`).
   final String? companionLanCertStorePath;
   final CreateCompanionPairingOffer createCompanionOffer;
+  final ReceiptPrinter receiptPrinter;
+  final PrintSaleReceipt printSaleReceipt;
+  final ScanDedupGate scanDedupGate;
+  final String? databaseFilePath;
 
   /// Companion LAN como escáner por defecto en Windows (SLICE-104).
   static bool lanCompanionDefault = true;
@@ -133,6 +142,7 @@ class PosComposition {
       scannerIngressOverride: scannerIngress,
       trustedClockOverride: trustedClock,
       paymentTerminalGatewayOverride: paymentTerminalGateway,
+      receiptPrinterOverride: FakeReceiptPrinter(),
     );
   }
 
@@ -141,6 +151,7 @@ class PosComposition {
     return PosComposition._fromDatabase(
       db,
       companionDataDir: File(path).parent.path,
+      databaseFilePath: path,
     );
   }
 
@@ -155,6 +166,8 @@ class PosComposition {
     NtpShoaTrustedClock? trustedClockOverride,
     PaymentTerminalGateway? paymentTerminalGatewayOverride,
     String? companionDataDir,
+    String? databaseFilePath,
+    ReceiptPrinter? receiptPrinterOverride,
   }) {
     final storeRepo = DriftStoreRepository(db);
     final carts = InMemoryCartRepository();
@@ -201,6 +214,10 @@ class PosComposition {
         CompanionService(liveSessions: companionLiveRegistry);
     final createCompanionOffer =
         CreateCompanionPairingOffer(companionService.repository);
+    final receiptPrinter =
+        receiptPrinterOverride ?? _defaultReceiptPrinter(databaseFilePath);
+    final printSaleReceipt =
+        PrintSaleReceipt(sales, storeRepo, receiptPrinter);
     CompanionLanServer? companionLanServer;
     final ScannerIngress scannerIngress;
     if (scannerIngressOverride != null) {
@@ -316,7 +333,37 @@ class PosComposition {
       companionLanServer: companionLanServer,
       companionLanCertStorePath: companionDataDir,
       createCompanionOffer: createCompanionOffer,
+      receiptPrinter: receiptPrinter,
+      printSaleReceipt: printSaleReceipt,
+      scanDedupGate: ScanDedupGate(),
+      databaseFilePath: databaseFilePath,
     );
+  }
+
+  static ReceiptPrinter _defaultReceiptPrinter(String? databaseFilePath) {
+    const fileEnv = String.fromEnvironment('RECEIPT_PRINT_FILE', defaultValue: '');
+    if (fileEnv.isNotEmpty) {
+      return FileReceiptPrinter(fileEnv);
+    }
+    const host = String.fromEnvironment('RECEIPT_PRINTER_HOST', defaultValue: '');
+    if (host.isNotEmpty) {
+      return NetworkReceiptPrinter(host: host);
+    }
+    if (databaseFilePath != null) {
+      final parent = File(databaseFilePath).parent;
+      final out = '${parent.path}${Platform.pathSeparator}receipts'
+          '${Platform.pathSeparator}last_receipt.bin';
+      return FileReceiptPrinter(out);
+    }
+    return FakeReceiptPrinter();
+  }
+
+  Future<bool> receiptPrintEnabledForActiveStore() async {
+    final result = await storeService.getStoreOperationalConfig(requireStoreId);
+    if (result case ApiSuccess<StoreOperationalConfigResponse>(data: final data)) {
+      return data.overrides.receiptPrintEnabled == true;
+    }
+    return false;
   }
 
   Future<void> ensureCompanionLanServerStarted() async {

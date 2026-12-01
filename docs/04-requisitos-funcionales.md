@@ -357,6 +357,22 @@ Borrador de ingreso o conteo por códigos antes de confirmar stock.
 - Dado que elige Oscuro y confirma, cuando reinicia la app en el mismo dispositivo, entonces conserva Oscuro.
 - La preferencia no se sincroniza entre dispositivos ni usuarios (local al terminal).
 
+### RF-103 [M] Comprobante de caja impreso (R8, SLICE-204–206)
+
+- Dado venta confirmada y `receiptPrintEnabled`, entonces imprime comprobante interno (líneas, total, medios, `sale_id`).
+- Dado fallo de impresora, entonces la venta permanece registrada y se informa al cajero.
+- **No** imprime XML ni representación de DTE SII.
+
+### RF-104 [M] Backup y restore local (R8, SLICE-207–208)
+
+- Dado rol **DUENO**, cuando exporta backup, entonces genera archivo con manifest y hash del SQLite.
+- Dado restore, entonces exige confirmación explícita antes de reemplazar datos.
+
+### RF-105 [M] Escáner HID (R8, SLICE-209)
+
+- Dado cuña USB en modo teclado, cuando escanea en Vender, entonces dispara la misma búsqueda/agregado que companion.
+- Dado lectura duplicada en ventana corta, entonces ignora el segundo código.
+
 ### RF-093 [S] Cambiar usuario / fin de sesión (SLICE-82)
 
 - Dado sesión expirada, cuando opera en UI, entonces ofrece **Iniciar sesión** y vuelve a login.
@@ -374,7 +390,8 @@ Completar en plan [`15`](15-plan-definicion-pre-implementacion.md) F0-3.
 | RF-001…003 | Identidad / SII config | ✅ núcleo (cert); sync Kora = complemento |
 | RF-010…013 | Catálogo | ✅ excepto RF-013 colaborativo = complemento |
 | RF-020…022 | Inventario | ✅ |
-| RF-030…034 | Ventas | ✅ excepto RF-033–034 opcionales post-MVP |
+| RF-030…034 | Ventas | ✅ excepto RF-034 **nunca** (DEC-068 R8); RF-033 en R6 |
+| RF-103…105 | Operación tienda R8 | ✅ |
 | RF-040…042 | Caja | ✅ |
 | RF-050…052 | Fiscal POS | ✅ núcleo propio; Kora DTE = complemento no obligatorio |
 | RF-060…062 | Reportes | ✅ mínimo; export profundo = complemento |

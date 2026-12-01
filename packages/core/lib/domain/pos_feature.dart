@@ -19,6 +19,7 @@ enum PosFeature {
   trackExpiryOnReceipt('trackExpiryOnReceipt'),
   storeOperationalConfig('storeOperationalConfig'),
   barcodeRequiredCatalog('barcodeRequiredCatalog'),
+  receiptPrint('receiptPrint'),
   ;
 
   const PosFeature(this.apiValue);

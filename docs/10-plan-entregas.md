@@ -246,8 +246,15 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 200 | SLICE-200 | Web | Cliente `companion_html` foto+decode | RF-098 | SC-200-* ✅ |
 | 201 | SLICE-201 | Ops | Script, CI, runbook companion HTML | RF-098 | SC-201-* ✅ |
 | 202 | SLICE-202 | Ops | Piloto companion HTML celular | RF-098 | SC-202 PILOT ✅ |
+| 203 | SLICE-203 | Docs | Gate R8 operación tienda | RF-103–105 | SC-203-DOC ✅ |
+| 204 | SLICE-204 | Core | Impresión comprobante caja | RF-103 | SC-204-* ✅ |
+| 205 | SLICE-205 | POS | UI imprimir / reimprimir | RF-103 | SC-205-UI ✅ |
+| 206 | SLICE-206 | Adapters | ESC/POS Windows | RF-103 | SC-206-* ✅ |
+| 207 | SLICE-207 | Core/POS | Export backup dueño | RF-104 | SC-207-* ✅ |
+| 208 | SLICE-208 | Core/POS | Restore backup | RF-104 | SC-208-* ✅ |
+| 209 | SLICE-209 | POS | HID cuña Vender/alta | RF-105 | SC-209-UI ✅ |
 
-Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183 y **190 (R7)** cerrados en documentación; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191.
+Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183 y **190 (R7)** cerrados en documentación; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191.
 
 ## Orden TDD sugerido (semana orientativa)
 

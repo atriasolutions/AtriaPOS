@@ -14,9 +14,10 @@ class StoreOperationalOverrides {
     this.inventoryCloseEnabled,
     this.dteEnabled,
     this.barcodeRequired,
+    this.receiptPrintEnabled,
   });
 
-  static const int currentSchemaVersion = 2;
+  static const int currentSchemaVersion = 3;
 
   final int schemaVersion;
   final bool? sellerCodeRequired;
@@ -27,6 +28,7 @@ class StoreOperationalOverrides {
   final bool? inventoryCloseEnabled;
   final bool? dteEnabled;
   final bool? barcodeRequired;
+  final bool? receiptPrintEnabled;
 
   static const StoreOperationalOverrides empty = StoreOperationalOverrides();
 
@@ -44,6 +46,7 @@ class StoreOperationalOverrides {
           patch.inventoryCloseEnabled ?? inventoryCloseEnabled,
       dteEnabled: patch.dteEnabled ?? dteEnabled,
       barcodeRequired: patch.barcodeRequired ?? barcodeRequired,
+      receiptPrintEnabled: patch.receiptPrintEnabled ?? receiptPrintEnabled,
     );
   }
 
@@ -61,6 +64,7 @@ class StoreOperationalOverrides {
           'inventoryCloseEnabled': inventoryCloseEnabled,
         if (dteEnabled != null) 'dteEnabled': dteEnabled,
         if (barcodeRequired != null) 'barcodeRequired': barcodeRequired,
+        if (receiptPrintEnabled != null) 'receiptPrintEnabled': receiptPrintEnabled,
       };
 
   static StoreOperationalOverrides? parseJsonString(String? raw) {
@@ -100,6 +104,7 @@ class StoreOperationalOverrides {
       inventoryCloseEnabled: readBool('inventoryCloseEnabled'),
       dteEnabled: readBool('dteEnabled'),
       barcodeRequired: readBool('barcodeRequired'),
+      receiptPrintEnabled: readBool('receiptPrintEnabled'),
     );
   }
 

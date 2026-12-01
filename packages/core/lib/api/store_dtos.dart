@@ -74,6 +74,7 @@ class StoreOperationalOverridesDto {
     this.inventoryCloseEnabled,
     this.dteEnabled,
     this.barcodeRequired,
+    this.receiptPrintEnabled,
   });
 
   final bool? sellerCodeRequired;
@@ -84,6 +85,7 @@ class StoreOperationalOverridesDto {
   final bool? inventoryCloseEnabled;
   final bool? dteEnabled;
   final bool? barcodeRequired;
+  final bool? receiptPrintEnabled;
 }
 
 class StoreOperationalConfigResponse {
@@ -110,6 +112,7 @@ class PatchStoreOperationalConfigRequest {
     this.inventoryCloseEnabled,
     this.dteEnabled,
     this.barcodeRequired,
+    this.receiptPrintEnabled,
   });
 
   final bool? sellerCodeRequired;
@@ -120,6 +123,7 @@ class PatchStoreOperationalConfigRequest {
   final bool? inventoryCloseEnabled;
   final bool? dteEnabled;
   final bool? barcodeRequired;
+  final bool? receiptPrintEnabled;
 }
 
 class StoreOperationalPresetItemResponse {

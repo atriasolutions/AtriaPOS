@@ -33,6 +33,7 @@ class StoreOperationalConfigResolver {
     apply(PosFeature.trackExpiryOnReceipt, overrides.trackExpiryOnReceipt);
     apply(PosFeature.inventoryClose, overrides.inventoryCloseEnabled);
     apply(PosFeature.barcodeRequiredCatalog, overrides.barcodeRequired);
+    apply(PosFeature.receiptPrint, overrides.receiptPrintEnabled);
 
     final dte = overrides.dteEnabled;
     if (dte != null) {

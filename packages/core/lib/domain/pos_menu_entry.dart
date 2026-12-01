@@ -66,6 +66,10 @@ enum PosMenuEntry {
     feature: PosFeature.storeOperationalConfig,
     permission: Permission.gestionarConfigTienda,
   ),
+  posDataBackup(
+    feature: PosFeature.storeOperationalConfig,
+    permission: Permission.gestionarConfigTienda,
+  ),
   ;
 
   const PosMenuEntry({
