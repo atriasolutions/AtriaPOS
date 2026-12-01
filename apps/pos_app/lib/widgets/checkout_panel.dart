@@ -5,7 +5,9 @@ import 'package:core/domain/domain.dart';
 import 'package:flutter/material.dart';
 
 import '../di/pos_composition.dart';
+import '../theme/atria_touch_targets.dart';
 import '../util/api_failure_handler.dart';
+import 'atria_checkout_choice_button.dart';
 
 class CheckoutPanel extends StatefulWidget {
   const CheckoutPanel({
@@ -461,32 +463,27 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
           const SizedBox(height: 16),
           Text('Documento', style: theme.textTheme.titleSmall),
           const SizedBox(height: 8),
-          SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(
+          AtriaCheckoutChoiceRow<bool>(
+            key: const Key('checkout_document_type_segment'),
+            enabled: widget.enabled,
+            selected: _invoiceSelected,
+            onSelected: (value) => setState(() => _invoiceSelected = value),
+            options: [
+              AtriaCheckoutChoiceOption<bool>(
                 value: false,
-                label: Text('Boleta'),
-                icon: Icon(Icons.receipt_long_outlined),
+                label: 'Boleta',
+                key: const Key('checkout_doc_boleta'),
+                icon: Icons.receipt_long_outlined,
+                neutralUnselectedIcon: true,
               ),
-              ButtonSegment(
+              AtriaCheckoutChoiceOption<bool>(
                 value: true,
-                label: Text('Factura'),
-                icon: Icon(Icons.description_outlined),
+                label: 'Factura',
+                key: const Key('checkout_doc_factura'),
+                icon: Icons.description_outlined,
+                iconAccentColor: cs.tertiary,
               ),
             ],
-            selected: {_invoiceSelected},
-            onSelectionChanged: widget.enabled
-                ? (selection) {
-                    setState(() {
-                      _invoiceSelected = selection.first;
-                    });
-                  }
-                : null,
-            style: ButtonStyle(
-              minimumSize: WidgetStateProperty.all(const Size(0, 56)),
-            ),
-            showSelectedIcon: false,
-            key: const Key('checkout_document_type_segment'),
           ),
           if (_invoiceSelected) ...[
             const SizedBox(height: 12),
@@ -567,33 +564,35 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
         const SizedBox(height: 16),
         Text('Medio de pago', style: theme.textTheme.titleSmall),
         const SizedBox(height: 8),
-        SegmentedButton<bool>(
-          key: _combinedPayment
-              ? const Key('checkout_mode_combined')
-              : const Key('checkout_mode_single'),
-          segments: const [
-            ButtonSegment<bool>(
+        AtriaCheckoutChoiceRow<bool>(
+          enabled: _paymentsEnabled,
+          selected: _combinedPayment,
+          onSelected: (value) {
+            setState(() {
+              _combinedPayment = value;
+              _paymentMethod = null;
+              _combinedCardMethod = null;
+              _terminalPayment = false;
+              _combinedUseTerminal = false;
+              _cashReceivedController.clear();
+            });
+          },
+          options: [
+            AtriaCheckoutChoiceOption<bool>(
               value: false,
-              label: Text('Un medio'),
+              label: 'Un medio',
+              key: const Key('checkout_mode_single'),
+              icon: Icons.payments_outlined,
+              neutralUnselectedIcon: true,
             ),
-            ButtonSegment<bool>(
+            AtriaCheckoutChoiceOption<bool>(
               value: true,
-              label: Text('Combinado'),
+              label: 'Combinado',
+              key: const Key('checkout_mode_combined'),
+              icon: Icons.layers_outlined,
+              iconAccentColor: cs.secondary,
             ),
           ],
-          selected: {_combinedPayment},
-          onSelectionChanged: _paymentsEnabled
-              ? (selection) {
-                  setState(() {
-                    _combinedPayment = selection.first;
-                    _paymentMethod = null;
-                    _combinedCardMethod = null;
-                    _terminalPayment = false;
-                    _combinedUseTerminal = false;
-                    _cashReceivedController.clear();
-                  });
-                }
-              : null,
         ),
         if (!_combinedPayment) ...[
           const SizedBox(height: 8),
@@ -681,7 +680,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
                         })
                     : null,
                 style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
+                  minimumSize: const Size.fromHeight(56),
                   backgroundColor: _combinedUseTerminal
                       ? Theme.of(context).colorScheme.primary
                       : null,
@@ -752,8 +751,11 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
         FilledButton(
           key: const Key('confirm_checkout_button'),
           onPressed: _canConfirm ? _confirm : null,
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(56),
+          style: atriaFilledButtonStyle(
+            cs: cs,
+            background: cs.primary,
+            foreground: cs.onPrimary,
+            padding: touchPadding(horizontal: 20),
           ),
           child: _confirming
               ? const SizedBox(
@@ -806,11 +808,6 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
     };
   }
 
-  Color _paymentIconColor(ColorScheme cs, PaymentMethod method, bool selected) {
-    if (selected) return cs.onPrimary;
-    return _paymentAccentColor(cs, method);
-  }
-
   Widget _combinedCardButton(String label, PaymentMethod method, Key key) {
     final selected = _combinedCardMethod == method;
     final cs = Theme.of(context).colorScheme;
@@ -859,7 +856,7 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
               ? () => setState(() => _terminalCardHint = method)
               : null,
           style: OutlinedButton.styleFrom(
-            minimumSize: const Size(0, 44),
+            minimumSize: const Size(0, 56),
             backgroundColor: selected
                 ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.12)
                 : null,
@@ -879,62 +876,24 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
   }) {
     final isSelected = selected ?? _paymentMethod == method;
     final cs = Theme.of(context).colorScheme;
-    final iconColor = _paymentIconColor(cs, method, isSelected);
-    final labelColor = isSelected ? cs.onPrimary : cs.onSurfaceVariant;
-    final accent = _paymentAccentColor(cs, method);
 
-    Widget iconChild = Icon(_paymentIcon(method), size: 22, color: iconColor);
-    if (!isSelected) {
-      iconChild = DecoratedBox(
-        decoration: BoxDecoration(
-          color: accent.withValues(alpha: 0.12),
-          shape: BoxShape.circle,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(6),
-          child: iconChild,
-        ),
-      );
-    }
-
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: FilledButton(
-          key: key,
-          onPressed: _paymentsEnabled
-              ? () {
-                  if (onSelect != null) {
-                    onSelect();
-                  } else {
-                    setState(() {
-                      _paymentMethod = method;
-                      _terminalPayment = false;
-                    });
-                  }
-                }
-              : null,
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(0, 56),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-            backgroundColor:
-                isSelected ? cs.primary : cs.surfaceContainerHighest,
-            foregroundColor: labelColor,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              iconChild,
-              const SizedBox(height: 4),
-              Text(
-                label,
-                style: TextStyle(fontSize: 13, color: labelColor),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
-      ),
+    return AtriaCheckoutChoiceButton(
+      buttonKey: key,
+      label: label,
+      selected: isSelected,
+      enabled: _paymentsEnabled,
+      icon: _paymentIcon(method),
+      iconAccentColor: _paymentAccentColor(cs, method),
+      onPressed: () {
+        if (onSelect != null) {
+          onSelect();
+        } else {
+          setState(() {
+            _paymentMethod = method;
+            _terminalPayment = false;
+          });
+        }
+      },
     );
   }
 }

@@ -4,7 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pos_app/config/store_config.dart';
 import 'package:pos_app/di/pos_composition.dart';
 import 'package:pos_app/main.dart' as app;
+import 'package:pos_app/theme/appearance_preference_store.dart';
 import 'package:pos_app/scanner/scanner_ingress.dart';
+
+import 'login_test_helpers.dart';
+import 'pump_test_helpers.dart';
 
 /// Separado de `scanner_ble_ui_test` para evitar interferencia de tickers entre casos.
 void main() {
@@ -36,21 +40,19 @@ void main() {
     final payload = (created as ApiSuccess<ProductResponse>).data.qrPayload!;
     composition.sessionProvider.clear();
 
-    await app.main(testComposition: composition);
-    await tester.pumpAndSettle();
-
-    await tester.enterText(
-      find.byKey(const Key('login_pin_field')),
-      PosComposition.demoPin,
+    await app.main(
+      testComposition: composition,
+      testAppearanceStore: MemoryAppearancePreferenceStore(),
     );
-    await tester.tap(find.byKey(const Key('login_button')));
-    await tester.pumpAndSettle();
+    await pumpUntilLoginReady(tester);
+
+    await enterLoginViaUi(tester);
 
     await tester.tap(find.byKey(const Key('shift_open_button')));
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
 
     ingress.push(payload);
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
 
     expect(find.byKey(const Key('cart_total_label')), findsOneWidget);
 expect(find.text('\$700'), findsOneWidget);

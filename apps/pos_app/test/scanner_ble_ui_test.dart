@@ -4,8 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pos_app/config/store_config.dart';
 import 'package:pos_app/di/pos_composition.dart';
 import 'package:pos_app/main.dart' as app;
+import 'package:pos_app/theme/appearance_preference_store.dart';
 import 'package:pos_app/scanner/ble_central_scanner_ingress.dart';
 import 'package:pos_app/screens/sale_screen.dart';
+
+import 'login_test_helpers.dart';
+import 'pump_test_helpers.dart';
+
 void main() {
   testWidgets('SC-011-BLE-UI-01 botón conectar muestra código', (tester) async {
     tester.view.physicalSize = const Size(1280, 900);
@@ -25,25 +30,23 @@ void main() {
     await composition.ensureDemoUsers();
     composition.sessionProvider.clear();
 
-    await app.main(testComposition: composition);
-    await tester.pumpAndSettle();
-
-    await tester.enterText(
-      find.byKey(const Key('login_pin_field')),
-      PosComposition.demoPin,
+    await app.main(
+      testComposition: composition,
+      testAppearanceStore: MemoryAppearancePreferenceStore(),
     );
-    await tester.tap(find.byKey(const Key('login_button')));
-    await tester.pumpAndSettle();
+    await pumpUntilLoginReady(tester);
+
+    await enterLoginViaUi(tester);
 
     await tester.tap(find.byKey(const Key('shift_open_button')));
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
 
     await tester.tap(find.byKey(const Key('scanner_connect_button')));
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
 
     expect(find.byKey(const Key('scanner_pairing_code')), findsOneWidget);
     await tester.tap(find.text('Cerrar'));
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
   });
 
   testWidgets('SC-080-01 guía piloto BLE no aparece en Vender', (tester) async {

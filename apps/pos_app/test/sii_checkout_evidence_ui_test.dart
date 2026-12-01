@@ -5,8 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pos_app/config/store_config.dart';
 import 'package:pos_app/di/pos_composition.dart';
 import 'package:pos_app/main.dart' as app;
+import 'package:pos_app/theme/appearance_preference_store.dart';
 
 import 'checkout_test_helpers.dart';
+import 'login_test_helpers.dart';
+import 'pump_test_helpers.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -58,32 +61,30 @@ void main() {
     final productId = (created as ApiSuccess<ProductResponse>).data.id;
     composition.sessionProvider.clear();
 
-    await app.main(testComposition: composition);
-    await tester.pumpAndSettle();
-
-    await tester.enterText(
-      find.byKey(const Key('login_pin_field')),
-      PosComposition.demoPin,
+    await app.main(
+      testComposition: composition,
+      testAppearanceStore: MemoryAppearancePreferenceStore(),
     );
-    await tester.tap(find.byKey(const Key('login_button')));
-    await tester.pumpAndSettle();
+    await pumpUntilLoginReady(tester);
+
+    await enterLoginViaUi(tester);
 
     await tester.tap(find.byKey(const Key('shift_open_button')));
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
 
     final searchField = find.byKey(const Key('product_search_field'));
     await tester.enterText(searchField, 'Pan');
     await tester.tap(find.byKey(const Key('product_search_submit')));
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
 
     final productTile = find.byKey(Key('product_tile_$productId'));
     await tester.tap(productTile);
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
 
     await enterCheckoutSellerCode(tester);
     await chooseCheckoutCash(tester, 500);
     await tester.tap(find.byKey(const Key('confirm_checkout_button')));
-    await tester.pumpAndSettle();
+    await settleIgnoringClock(tester);
 
     expect(find.byKey(const Key('checkout_result_dialog')), findsOneWidget);
     final saleIdLabel = find.byKey(const Key('checkout_sale_id_label'));

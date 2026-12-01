@@ -10,6 +10,7 @@ import '../util/api_failure_handler.dart';
 import 'close_shift_screen.dart';
 import '../scanner/ble_central_scanner_ingress.dart';
 import '../scanner/scanner_connection_state.dart';
+import '../screens/product_stock_list_screen.dart';
 import '../widgets/atria_bordered_panel.dart';
 import '../widgets/atria_sale_top_bar.dart';
 import '../widgets/cart_line_promo_dialog.dart';
@@ -71,9 +72,8 @@ class _SaleScreenState extends State<SaleScreen> {
         if (s == ScannerConnectionState.error) {
           final message = ble.pairingErrorMessage;
           if (message != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(message)),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(message)));
           }
         }
       });
@@ -130,9 +130,8 @@ class _SaleScreenState extends State<SaleScreen> {
             ),
           );
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(e.message)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(e.message)));
         }
     }
   }
@@ -215,13 +214,24 @@ class _SaleScreenState extends State<SaleScreen> {
     await _search();
     if (_searchResults.isEmpty) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Sin productos para: $raw')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Sin productos para: $raw')));
       return;
     }
     if (_searchResults.length == 1) {
       await _addProduct(_searchResults.first);
+    }
+  }
+
+  Future<void> _openProductStock() async {
+    if (!mounted) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ProductStockListScreen(composition: widget.composition),
+      ),
+    );
+    if (mounted) {
+      await _onMenuReturned();
     }
   }
 
@@ -268,9 +278,7 @@ class _SaleScreenState extends State<SaleScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'Ingrese este código en la app escáner del teléfono:',
-              ),
+              const Text('Ingrese este código en la app escáner del teléfono:'),
               const SizedBox(height: 12),
               Text(
                 code,
@@ -317,7 +325,9 @@ class _SaleScreenState extends State<SaleScreen> {
 
   Future<void> _ensureCart() async {
     if (_cartId != null) return;
-    final created = await widget.composition.saleService.createCart(widget.composition.requireStoreId);
+    final created = await widget.composition.saleService.createCart(
+      widget.composition.requireStoreId,
+    );
     switch (created) {
       case ApiSuccess<CreateCartResponse>(data: final data):
         setState(() => _cartId = data.cartId);
@@ -344,7 +354,9 @@ class _SaleScreenState extends State<SaleScreen> {
     final result = await widget.composition.productService
         .listStoreProductCategories(widget.composition.requireStoreId);
     if (!mounted) return;
-    if (result case ApiSuccess<ListStoreProductCategoriesResponse>(data: final data)) {
+    if (result case ApiSuccess<ListStoreProductCategoriesResponse>(
+      data: final data,
+    )) {
       setState(() => _storeCategories = data.items);
     }
   }
@@ -381,9 +393,8 @@ class _SaleScreenState extends State<SaleScreen> {
       case ApiSuccess<CartResponse>():
         await _refreshCart();
       case ApiFailure<CartResponse>(error: final e):
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -401,9 +412,8 @@ class _SaleScreenState extends State<SaleScreen> {
       case ApiSuccess<CartResponse>():
         await _refreshCart();
       case ApiFailure<CartResponse>(error: final e):
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -426,9 +436,8 @@ class _SaleScreenState extends State<SaleScreen> {
         setState(() => _cart = data);
       case ApiFailure<CartResponse>(error: final e):
         if (handleApiFailure(context, widget.composition, e)) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -445,9 +454,8 @@ class _SaleScreenState extends State<SaleScreen> {
       case ApiSuccess<void>():
         await _refreshCart();
       case ApiFailure<void>(error: final e):
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -455,8 +463,9 @@ class _SaleScreenState extends State<SaleScreen> {
     CheckoutResponse response, {
     String? terminalVoucherRef,
   }) async {
-    final folioLine =
-        response.folio != null ? 'Folio: ${response.folio}' : null;
+    final folioLine = response.folio != null
+        ? 'Folio: ${response.folio}'
+        : null;
     final paymentLines = response.payments
         .map((p) => '${p.method}: \$${p.amountClp}')
         .join('\n');
@@ -471,13 +480,9 @@ class _SaleScreenState extends State<SaleScreen> {
           children: [
             Text('Total: \$${response.totalClp}'),
             if (response.payments.length > 1) ...[
-              Text(
-                paymentLines,
-                key: const Key('checkout_result_payments'),
-              ),
+              Text(paymentLines, key: const Key('checkout_result_payments')),
             ],
-            if (response.changeClp > 0)
-              Text('Vuelto: \$${response.changeClp}'),
+            if (response.changeClp > 0) Text('Vuelto: \$${response.changeClp}'),
             Text(
               'Fecha: ${formatChileDateTime(DateTime.parse(response.createdAt))}',
             ),
@@ -530,7 +535,9 @@ class _SaleScreenState extends State<SaleScreen> {
       ),
     );
 
-    final created = await widget.composition.saleService.createCart(widget.composition.requireStoreId);
+    final created = await widget.composition.saleService.createCart(
+      widget.composition.requireStoreId,
+    );
     if (created case ApiSuccess<CreateCartResponse>(data: final data)) {
       setState(() {
         _cartId = data.cartId;
@@ -546,9 +553,7 @@ class _SaleScreenState extends State<SaleScreen> {
   @override
   Widget build(BuildContext context) {
     if (!_templateResolved) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     final cart = _cart;
@@ -560,26 +565,19 @@ class _SaleScreenState extends State<SaleScreen> {
         CheckoutTemplatePolicy.requiresSellerCodeTemplate(tpl);
     final allowsInvoiceCheckout =
         CheckoutTemplatePolicy.allowsInvoiceCheckoutTemplate(tpl);
-    final allowsCardPayments =
-        tpl.hasFeature(PosFeature.cardPaymentCheckout);
-    final allowsTransbankTerminal =
-        tpl.hasFeature(PosFeature.transbankIntegration);
-    final showProductStock = role != null &&
-        AuthPolicy.allows(role, Permission.consultarStock);
+    final allowsCardPayments = tpl.hasFeature(PosFeature.cardPaymentCheckout);
+    final allowsTransbankTerminal = tpl.hasFeature(
+      PosFeature.transbankIntegration,
+    );
+    final showProductStock =
+        role != null && AuthPolicy.allows(role, Permission.consultarStock);
     final canApplyPromos = _canApplyPromotions(role);
 
     final cartHasLines = cart != null && cart.lines.isNotEmpty;
     final totalClp = cart?.totalClp ?? 0;
 
     Widget? scannerAction;
-    if (widget.composition.companionLanServer != null) {
-      scannerAction = TextButton.icon(
-        key: const Key('companion_qr_vender_button'),
-        onPressed: _openCompanionQr,
-        icon: const Icon(Icons.qr_code),
-        label: const Text('Companion WiFi'),
-      );
-    } else if (_bleIngress != null) {
+    if (_bleIngress != null) {
       scannerAction = TextButton.icon(
         key: const Key('scanner_connect_button'),
         onPressed: _openScannerPairing,
@@ -588,299 +586,267 @@ class _SaleScreenState extends State<SaleScreen> {
       );
     }
 
+    final commandBar = AtriaSaleCommandBar(
+      composition: widget.composition,
+      clock: widget.composition.trustedClock,
+      visibleEntries: visibleMenu,
+      showProductStock: showProductStock,
+      onOpenProducts: showProductStock ? _openProductStock : null,
+      onChangeSession: _changeSession,
+      onMenuReturned: _onMenuReturned,
+      scannerAction: scannerAction,
+      onCompanionQr: widget.composition.companionLanServer != null
+          ? _openCompanionQr
+          : null,
+      lowStockAlertCount: _lowStockAlerts.length,
+      onLowStockAlerts: _lowStockAlerts.isEmpty ? null : _openLowStockAlerts,
+    );
+
     return Scaffold(
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AtriaSaleCommandBar(
-            composition: widget.composition,
-            clock: widget.composition.trustedClock,
-            visibleEntries: visibleMenu,
-            showProductStock: showProductStock,
-            onChangeSession: _changeSession,
-            onMenuReturned: _onMenuReturned,
-            scannerAction: scannerAction,
-            lowStockAlertCount: _lowStockAlerts.length,
-            onLowStockAlerts:
-                _lowStockAlerts.isEmpty ? null : _openLowStockAlerts,
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: AtriaBorderedPanel(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (widget.lastShiftOpenedAt != null)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: Text(
-                                key: const Key('shift_open_time_label'),
-                                'Turno abierto: ${formatChileDateTime(DateTime.parse(widget.lastShiftOpenedAt!))}',
-                                style: Theme.of(context).textTheme.bodySmall,
+      body: SaleWorkspaceLayout(
+        barLeft: commandBar.leadingSlot(context),
+        barRight: commandBar.trailingSlot(context),
+        bodyLeft: AtriaBorderedPanel(
+          key: const Key('sale_catalog_panel'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (widget.lastShiftOpenedAt != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    key: const Key('shift_open_time_label'),
+                    'Turno abierto: ${formatChileDateTime(DateTime.parse(widget.lastShiftOpenedAt!))}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              if (_storeCategories.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      FilterChip(
+                        key: const Key('sale_category_filter_all'),
+                        label: const Text('Todas'),
+                        selected: _selectedCategoryId == null,
+                        onSelected: (_) {
+                          setState(() => _selectedCategoryId = null);
+                          unawaited(_search());
+                        },
+                      ),
+                      ..._storeCategories.map(
+                        (c) => Padding(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: FilterChip(
+                            key: Key('sale_category_filter_${c.id}'),
+                            label: Text(c.name),
+                            selected: _selectedCategoryId == c.id,
+                            onSelected: (_) {
+                              setState(() => _selectedCategoryId = c.id);
+                              unawaited(_search());
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
+              TextField(
+                key: const Key('product_search_field'),
+                controller: _searchController,
+                decoration: InputDecoration(
+                  hintText: 'Buscar o escanear...',
+                  suffixIcon: IconButton(
+                    key: const Key('product_search_submit'),
+                    icon: const Icon(Icons.search),
+                    onPressed: _search,
+                  ),
+                ),
+                onSubmitted: (_) => _search(),
+              ),
+              if (_loading) const LinearProgressIndicator(),
+              if (_searchResults.isNotEmpty)
+                SizedBox(
+                  height: 140,
+                  child: ListView.builder(
+                    itemCount: _searchResults.length,
+                    itemBuilder: (context, index) {
+                      final p = _searchResults[index];
+                      final isLow = _lowStockProductIds.contains(p.id);
+                      return ListTile(
+                        key: Key('product_tile_${p.id}'),
+                        title: Row(
+                          children: [
+                            Expanded(child: Text(p.name)),
+                            if (isLow)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 8),
+                                child: Chip(
+                                  key: Key('product_low_stock_badge_${p.id}'),
+                                  label: const Text('Bajo'),
+                                  visualDensity: VisualDensity.compact,
+                                  padding: EdgeInsets.zero,
+                                  labelStyle: const TextStyle(fontSize: 11),
+                                ),
                               ),
+                          ],
+                        ),
+                        subtitle: Text(
+                          [
+                            if (p.categoryName != null &&
+                                p.categoryName!.isNotEmpty)
+                              p.categoryName!,
+                            if (p.brand != null && p.brand!.isNotEmpty)
+                              p.brand!,
+                            '\$${p.salePriceClp} · stock ${p.stock}',
+                          ].join(' · '),
+                        ),
+                        onTap: () => _addProduct(p),
+                      );
+                    },
+                  ),
+                ),
+              Expanded(
+                child: !cartHasLines
+                    ? Center(
+                        child: Column(
+                          key: const Key('sale_cart_empty_state'),
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.shopping_cart_outlined,
+                              size: 56,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
                             ),
-                          if (_storeCategories.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            Text(
+                              'El carrito está vacío.',
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
                             const SizedBox(height: 4),
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
+                            Text(
+                              'Busca o escanea productos para comenzar.',
+                              style: Theme.of(context).textTheme.bodySmall,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      )
+                    : ListView.builder(
+                        itemCount: cart!.lines.length,
+                        itemBuilder: (context, index) {
+                          final line = cart.lines[index];
+                          return Card(
+                            key: Key('cart_line_${line.lineId}'),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
                               child: Row(
                                 children: [
-                                  FilterChip(
-                                    key: const Key('sale_category_filter_all'),
-                                    label: const Text('Todas'),
-                                    selected: _selectedCategoryId == null,
-                                    onSelected: (_) {
-                                      setState(() => _selectedCategoryId = null);
-                                      unawaited(_search());
-                                    },
-                                  ),
-                                  ..._storeCategories.map(
-                                    (c) => Padding(
-                                      padding: const EdgeInsets.only(left: 6),
-                                      child: FilterChip(
-                                        key: Key('sale_category_filter_${c.id}'),
-                                        label: Text(c.name),
-                                        selected: _selectedCategoryId == c.id,
-                                        onSelected: (_) {
-                                          setState(() => _selectedCategoryId = c.id);
-                                          unawaited(_search());
-                                        },
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                          ],
-                          TextField(
-                            key: const Key('product_search_field'),
-                            controller: _searchController,
-                            decoration: InputDecoration(
-                              hintText: 'Buscar o escanear...',
-                              suffixIcon: IconButton(
-                                key: const Key('product_search_submit'),
-                                icon: const Icon(Icons.search),
-                                onPressed: _search,
-                              ),
-                            ),
-                            onSubmitted: (_) => _search(),
-                          ),
-                          if (_loading) const LinearProgressIndicator(),
-                          if (_searchResults.isNotEmpty)
-                            SizedBox(
-                              height: 140,
-                              child: ListView.builder(
-                                itemCount: _searchResults.length,
-                                itemBuilder: (context, index) {
-                                  final p = _searchResults[index];
-                                  final isLow =
-                                      _lowStockProductIds.contains(p.id);
-                                  return ListTile(
-                                    key: Key('product_tile_${p.id}'),
-                                    title: Row(
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Expanded(child: Text(p.name)),
-                                        if (isLow)
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 8),
-                                            child: Chip(
-                                              key: Key(
-                                                'product_low_stock_badge_${p.id}',
-                                              ),
-                                              label: const Text('Bajo'),
-                                              visualDensity:
-                                                  VisualDensity.compact,
-                                              padding: EdgeInsets.zero,
-                                              labelStyle:
-                                                  const TextStyle(fontSize: 11),
+                                        Text(
+                                          line.name,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium,
+                                        ),
+                                        Text('\$${line.unitPriceClp} c/u'),
+                                        if (line.discountClp > 0)
+                                          Text(
+                                            key: Key(
+                                              'cart_line_discount_${line.lineId}',
+                                            ),
+                                            'Descuento: -\$${line.discountClp}',
+                                            style: TextStyle(
+                                              color: Colors.green.shade800,
                                             ),
                                           ),
                                       ],
                                     ),
-                                    subtitle: Text(
-                                      [
-                                        if (p.categoryName != null &&
-                                            p.categoryName!.isNotEmpty)
-                                          p.categoryName!,
-                                        if (p.brand != null && p.brand!.isNotEmpty)
-                                          p.brand!,
-                                        '\$${p.salePriceClp} · stock ${p.stock}',
-                                      ].join(' · '),
+                                  ),
+                                  if (canApplyPromos)
+                                    IconButton(
+                                      key: Key(
+                                        'cart_line_promo_${line.lineId}',
+                                      ),
+                                      tooltip: 'Promoción',
+                                      onPressed: () =>
+                                          _openLinePromo(line.lineId),
+                                      icon: const Icon(
+                                        Icons.local_offer_outlined,
+                                      ),
                                     ),
-                                    onTap: () => _addProduct(p),
-                                  );
-                                },
+                                  IconButton(
+                                    key: Key(
+                                      'cart_line_qty_minus_${line.lineId}',
+                                    ),
+                                    onPressed: line.quantity > 1
+                                        ? () => _updateLineQuantity(
+                                            line.lineId,
+                                            line.quantity - 1,
+                                          )
+                                        : null,
+                                    icon: const Icon(Icons.remove),
+                                  ),
+                                  Text(
+                                    key: Key(
+                                      'cart_line_qty_label_${line.lineId}',
+                                    ),
+                                    '${line.quantity}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
+                                  ),
+                                  IconButton(
+                                    key: Key(
+                                      'cart_line_qty_plus_${line.lineId}',
+                                    ),
+                                    onPressed: () => _updateLineQuantity(
+                                      line.lineId,
+                                      line.quantity + 1,
+                                    ),
+                                    icon: const Icon(Icons.add),
+                                  ),
+                                  IconButton(
+                                    key: Key('cart_line_remove_${line.lineId}'),
+                                    tooltip: 'Quitar',
+                                    onPressed: () => _removeLine(line.lineId),
+                                    icon: const Icon(Icons.delete_outline),
+                                  ),
+                                ],
                               ),
                             ),
-                          Expanded(
-                            child: !cartHasLines
-                                ? Center(
-                                    child: Column(
-                                      key: const Key('sale_cart_empty_state'),
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          Icons.shopping_cart_outlined,
-                                          size: 56,
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onSurfaceVariant,
-                                        ),
-                                        const SizedBox(height: 12),
-                                        Text(
-                                          'El carrito está vacío.',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleSmall,
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          'Busca o escanea productos para comenzar.',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall,
-                                          textAlign: TextAlign.center,
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                : ListView.builder(
-                                    itemCount: cart!.lines.length,
-                                    itemBuilder: (context, index) {
-                                      final line = cart.lines[index];
-                                      return Card(
-                                        key: Key('cart_line_${line.lineId}'),
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 8,
-                                            vertical: 4,
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      line.name,
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .titleMedium,
-                                                    ),
-                                                    Text(
-                                                      '\$${line.unitPriceClp} c/u',
-                                                    ),
-                                                    if (line.discountClp > 0)
-                                                      Text(
-                                                        key: Key(
-                                                          'cart_line_discount_${line.lineId}',
-                                                        ),
-                                                        'Descuento: -\$${line.discountClp}',
-                                                        style: TextStyle(
-                                                          color: Colors
-                                                              .green.shade800,
-                                                        ),
-                                                      ),
-                                                  ],
-                                                ),
-                                              ),
-                                              if (canApplyPromos)
-                                                IconButton(
-                                                  key: Key(
-                                                    'cart_line_promo_${line.lineId}',
-                                                  ),
-                                                  tooltip: 'Promoción',
-                                                  onPressed: () =>
-                                                      _openLinePromo(
-                                                    line.lineId,
-                                                  ),
-                                                  icon: const Icon(
-                                                    Icons.local_offer_outlined,
-                                                  ),
-                                                ),
-                                              IconButton(
-                                                key: Key(
-                                                  'cart_line_qty_minus_${line.lineId}',
-                                                ),
-                                                onPressed: line.quantity > 1
-                                                    ? () => _updateLineQuantity(
-                                                          line.lineId,
-                                                          line.quantity - 1,
-                                                        )
-                                                    : null,
-                                                icon: const Icon(Icons.remove),
-                                              ),
-                                              Text(
-                                                key: Key(
-                                                  'cart_line_qty_label_${line.lineId}',
-                                                ),
-                                                '${line.quantity}',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .titleMedium,
-                                              ),
-                                              IconButton(
-                                                key: Key(
-                                                  'cart_line_qty_plus_${line.lineId}',
-                                                ),
-                                                onPressed: () =>
-                                                    _updateLineQuantity(
-                                                  line.lineId,
-                                                  line.quantity + 1,
-                                                ),
-                                                icon: const Icon(Icons.add),
-                                              ),
-                                              IconButton(
-                                                key: Key(
-                                                  'cart_line_remove_${line.lineId}',
-                                                ),
-                                                tooltip: 'Quitar',
-                                                onPressed: () =>
-                                                    _removeLine(line.lineId),
-                                                icon: const Icon(
-                                                  Icons.delete_outline,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                          ),
-                        ],
+                          );
+                        },
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: AtriaBorderedPanel(
-                      child: CheckoutPanel(
-                        composition: widget.composition,
-                        cartId: _cartId,
-                        totalClp: totalClp,
-                        enabled: cartHasLines,
-                        requiresSellerCode: requiresSellerCode,
-                        allowsInvoiceCheckout: allowsInvoiceCheckout,
-                        allowsCardPayments: allowsCardPayments,
-                        allowsTransbankTerminal: allowsTransbankTerminal,
-                        onSuccess: _onCheckoutSuccess,
-                      ),
-                    ),
-                  ),
-                ],
               ),
-            ),
+            ],
           ),
-        ],
+        ),
+        bodyRight: AtriaBorderedPanel(
+          child: CheckoutPanel(
+            composition: widget.composition,
+            cartId: _cartId,
+            totalClp: totalClp,
+            enabled: cartHasLines,
+            requiresSellerCode: requiresSellerCode,
+            allowsInvoiceCheckout: allowsInvoiceCheckout,
+            allowsCardPayments: allowsCardPayments,
+            allowsTransbankTerminal: allowsTransbankTerminal,
+            onSuccess: _onCheckoutSuccess,
+          ),
+        ),
       ),
     );
   }

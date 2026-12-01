@@ -31,7 +31,7 @@ class OperationModeSegment extends StatelessWidget {
               key: manualKey,
               child: const Text('Manual'),
             ),
-            icon: const Icon(Icons.edit_outlined, size: 20),
+            icon: const Icon(Icons.edit_outlined, size: 24),
           ),
           ButtonSegment<bool>(
             value: true,
@@ -39,7 +39,7 @@ class OperationModeSegment extends StatelessWidget {
               key: scanKey,
               child: const Text('Por escaneo'),
             ),
-            icon: const Icon(Icons.qr_code_scanner_outlined, size: 20),
+            icon: const Icon(Icons.qr_code_scanner_outlined, size: 24),
           ),
         ],
         selected: {scanSelected},

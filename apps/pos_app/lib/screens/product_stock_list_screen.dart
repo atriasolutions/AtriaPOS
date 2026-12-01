@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../di/pos_composition.dart';
 import '../export/qr_labels_pdf.dart';
+import '../theme/atria_touch_targets.dart';
 import '../menu/pos_menu_ui.dart';
 import '../util/api_failure_handler.dart';
 import 'product_create_screen.dart';
@@ -133,32 +134,53 @@ class _ProductStockListScreenState extends State<ProductStockListScreen> {
       );
     }
 
+    final scheme = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Stock de productos'),
         actions: [
-          if (_showNewProduct)
-            IconButton(
-              key: const Key('product_stock_categories_button'),
-              tooltip: 'Categorías',
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => StoreProductCategoriesScreen(
-                      composition: widget.composition,
+          if (_showNewProduct) ...[
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: OutlinedButton.icon(
+                key: const Key('product_stock_categories_button'),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => StoreProductCategoriesScreen(
+                        composition: widget.composition,
+                      ),
                     ),
+                  );
+                },
+                style: atriaOutlinedButtonStyle(cs: scheme),
+                icon: const Icon(Icons.category_outlined, size: 20),
+                label: const Text('Categorías'),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: FilledButton.icon(
+                key: const Key('product_stock_new_button'),
+                onPressed: _openCreateProduct,
+                style: atriaFilledButtonStyle(
+                  cs: scheme,
+                  background: scheme.secondary,
+                  foreground: scheme.onSecondary,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                ).copyWith(
+                  minimumSize: WidgetStateProperty.all(
+                    const Size(0, kAppBarActionButtonHeight),
                   ),
-                );
-              },
-              icon: const Icon(Icons.category_outlined),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  visualDensity: VisualDensity.compact,
+                ),
+                icon: const Icon(Icons.add, size: 20),
+                label: const Text('Nuevo producto'),
+              ),
             ),
-          if (_showNewProduct)
-            TextButton.icon(
-              key: const Key('product_stock_new_button'),
-              onPressed: _openCreateProduct,
-              icon: const Icon(Icons.add),
-              label: const Text('Nuevo producto'),
-            ),
+          ],
           IconButton(
             key: const Key('product_stock_export_pdf'),
             tooltip: 'Exportar etiquetas QR',
