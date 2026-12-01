@@ -2,6 +2,8 @@
 
 Guía paso a paso para probar **companion WiFi** en tienda o laboratorio. Sin secretos en repo.
 
+**Estado piloto producción (HTTP + foto):** **CERRADO** 2026-12-01 — evidencia [`slice_202_companion_html_pilot.md`](../test/acceptance/slice_202_companion_html_pilot.md). Sin incidencias reportadas.
+
 **Relacionado:** RF-098 · acceptance `slice_99_pos_qr.md` … `slice_103_*` · spike cámara [`companion-web-camera-http-spike.md`](companion-web-camera-http-spike.md).
 
 ---

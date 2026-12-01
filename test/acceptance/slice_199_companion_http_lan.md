@@ -22,3 +22,8 @@ Entonces prepareCompanionQr bloquea QR (TLS o no)
 ```
 
 Tests: `companion_qr_tls_test.dart`, `companion_pwa_root_test.dart`, `companion_lan_server_test.dart`.
+
+## Cierre
+
+- [x] SC-199-01…03 automatizados
+- [x] Piloto celular: [`slice_202_companion_html_pilot.md`](slice_202_companion_html_pilot.md)

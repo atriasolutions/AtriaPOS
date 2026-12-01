@@ -14,7 +14,7 @@
 - [x] `verify-companion-lan.ps1` (SC-115-01…03)
 - [x] Runbooks actualizados
 - [x] Acceptance smoke + esta acta
-- [ ] Piloto manual celular (operador)
+- [x] Piloto manual celular (operador) — camino producción HTTP+foto en [`slice_202_companion_html_pilot.md`](slice_202_companion_html_pilot.md); HTTPS legacy opt-in
 
 ## Registro piloto manual
 

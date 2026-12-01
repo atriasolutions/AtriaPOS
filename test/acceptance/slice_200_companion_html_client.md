@@ -29,3 +29,8 @@ Entonces campo escribir código y Enviar código
 ```
 
 Tests: `apps/pos_app/test/companion_html_static_test.dart`, smoke runbook.
+
+## Cierre
+
+- [x] SC-200-01…04 (automatizado + piloto)
+- [x] [`slice_202_companion_html_pilot.md`](slice_202_companion_html_pilot.md)

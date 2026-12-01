@@ -241,10 +241,11 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 195 | SLICE-195 | Core/POS | Categorías tienda + filtro Vender | RF-100 | SC-195-* ✅ |
 | 196 | SLICE-196 | Core/POS | Ficha producto: últimas recepciones | RF-085 | SC-196-* ✅ |
 | 197 | SLICE-197 | Core/POS | Umbral stock bajo en alta | RF-022 | SC-197-* ✅ |
-| 198 | SLICE-198 | Docs | Gate companion HTML HTTP+foto | RF-098 | SC-198-DOC-* |
-| 199 | SLICE-199 | POS/Adapters | Companion LAN HTTP default + QR | RF-098 | SC-199-* |
-| 200 | SLICE-200 | Web | Cliente `companion_html` foto+decode | RF-098 | SC-200-* |
-| 201 | SLICE-201 | Ops | Script, CI, runbook companion HTML | RF-098 | SC-201-* |
+| 198 | SLICE-198 | Docs | Gate companion HTML HTTP+foto | RF-098 | SC-198-DOC-* ✅ |
+| 199 | SLICE-199 | POS/Adapters | Companion LAN HTTP default + QR | RF-098 | SC-199-* ✅ |
+| 200 | SLICE-200 | Web | Cliente `companion_html` foto+decode | RF-098 | SC-200-* ✅ |
+| 201 | SLICE-201 | Ops | Script, CI, runbook companion HTML | RF-098 | SC-201-* ✅ |
+| 202 | SLICE-202 | Ops | Piloto companion HTML celular | RF-098 | SC-202 PILOT ✅ |
 
 Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183 y **190 (R7)** cerrados en documentación; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191.
 

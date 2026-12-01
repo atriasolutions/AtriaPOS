@@ -20,3 +20,8 @@ ci-local no exige flutter build web para companion
 ```
 
 Tests: `companion_lan_config` candidates, `companion_html_static_test`.
+
+## Cierre
+
+- [x] SC-201-01…03
+- [x] [`slice_202_companion_html_pilot.md`](slice_202_companion_html_pilot.md)

@@ -24,3 +24,8 @@ Entonces piloto HTTP+foto sin pasos obligatorios de CA
 ```
 
 Evidencia: `docs/decisiones/DEC-companion-https.md`, `docs/07-contratos-api-publica.md`, `runbooks/companion-lan-manual-pilot.md`.
+
+## Cierre
+
+- [x] SC-198-DOC-01…03
+- [x] Acta piloto: [`slice_202_companion_html_pilot.md`](slice_202_companion_html_pilot.md)
