@@ -64,6 +64,28 @@ void main() {
       expect(response.statusCode, 200);
     });
 
+    test('SC-199-02 sirve index de staticRoot', () async {
+      final root = await Directory.systemTemp.createTemp('sc199_html_');
+      addTearDown(() => root.delete(recursive: true));
+      await File('${root.path}${Platform.pathSeparator}index.html').writeAsString(
+        '<html><body>Fotografiar código</body></html>',
+      );
+      final staticServer = CompanionLanServer(
+        companionService: service,
+        liveRegistry: liveRegistry,
+        host: InternetAddress.loopbackIPv4.address,
+        port: 0,
+        staticRoot: root,
+      );
+      await staticServer.start();
+      addTearDown(() => staticServer.stop());
+      final uri = staticServer.baseUri.replace(path: '/companion/');
+      final response = await HttpClient().getUrl(uri).then((r) => r.close());
+      expect(response.statusCode, 200);
+      final body = await response.transform(utf8.decoder).join();
+      expect(body, contains('Fotografiar código'));
+    });
+
     test('SC-107-03 GET /c/{code} redirige a PWA', () async {
       const storeId = 't1';
       final offer = await service.createPairingOffer(

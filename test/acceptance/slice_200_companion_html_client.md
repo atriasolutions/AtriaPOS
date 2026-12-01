@@ -1,0 +1,31 @@
+# SLICE-200 — Cliente companion_html
+
+## SC-200-01 — Auto-pair
+
+```gherkin
+Dado URL /companion/?storeId&mode&pairingCode
+Entonces POST pair y WebSocket activo sin botón Emparejar
+```
+
+## SC-200-02 — Foto
+
+```gherkin
+Dado sesión conectada
+Entonces input capture=environment y CTA Fotografiar código
+```
+
+## SC-200-03 — Decode y envío
+
+```gherkin
+Cuando la foto tiene un código
+Entonces WS scan se envía automáticamente
+```
+
+## SC-200-04 — Manual
+
+```gherkin
+Cuando falla la lectura
+Entonces campo escribir código y Enviar código
+```
+
+Tests: `apps/pos_app/test/companion_html_static_test.dart`, smoke runbook.

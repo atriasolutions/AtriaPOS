@@ -64,12 +64,12 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-056 | P0 | Companion web WiFi en LAN | ✅ | [Gate R4-B](decisiones/DEC-gate-r4-b-bloque-b.md) | SLICE-95 |
 | DEC-057 | P0 | Emparejamiento 1 slot + QR por flujo | ✅ | [Gate R4-B](decisiones/DEC-gate-r4-b-bloque-b.md) | SLICE-96 |
 | DEC-058 | P1 | WS scan + ScannerIngress | ✅ | [Gate R4-B](decisiones/DEC-gate-r4-b-bloque-b.md) | SLICE-98 |
-| DEC-059 | P0 | Companion HTTPS local + CA instalable | ✅ | [Companion HTTPS](decisiones/DEC-companion-https.md) | SLICE-109 |
+| DEC-059 | P0 | Companion LAN HTTP default; HTTPS+CA opt-in | ✅ | [Companion HTTPS](decisiones/DEC-companion-https.md) | SLICE-109, 198–199 |
 | DEC-060 | P0 | QR con enlace corto `/c/{codigo}` | ✅ | [Companion HTTPS](decisiones/DEC-companion-https.md) | SLICE-107 |
-| DEC-061 | P0 | Cámara opcional; manual si falla | ✅ | [Companion HTTPS](decisiones/DEC-companion-https.md) | SLICE-110 |
+| DEC-061 | P0 | Foto nativa + manual; getUserMedia opt-in | ✅ | [Companion HTTPS](decisiones/DEC-companion-https.md) | SLICE-110, 200 |
 | DEC-062 | P1 | USB y Wi-Fi, misma IP activa | ✅ | [Companion HTTPS](decisiones/DEC-companion-https.md) | SLICE-109 |
 | DEC-063 | P0 | App Android LAN, cámara nativa, sin CA en el teléfono | ✅ | [Companion Android](decisiones/DEC-companion-android.md) | SLICE-116 |
-| DEC-065 | P0 | Companion armed: un envío por toque Escanear (Android + PWA) | ✅ | [Armed scan](decisiones/DEC-companion-armed-scan.md) | SLICE-131, 137 |
+| DEC-065 | P0 | Armed Android/PWA; foto HTML auto-send | ✅ | [Armed scan](decisiones/DEC-companion-armed-scan.md) | SLICE-131, 137, 200 |
 | DEC-066 | P0 | Pausa código vendedor en checkout Atria | ✅ | [Pausa vendedor](decisiones/DEC-066-pausa-codigo-vendedor.md) | SLICE-144 |
 | DEC-067 | P0 | Perfil operativo por tienda (R5) | ✅ | [Perfil tienda](decisiones/DEC-067-perfil-operativo-tienda.md) | SLICE-161+ |
 | DEC-068 | P1 | Fiado y promos fuera de R5 | ✅ | [Fiado fuera](decisiones/DEC-068-fiado-fuera-r5.md) | SLICE-161 |

@@ -9,6 +9,30 @@ import 'package:pos_app/widgets/companion_qr_panel.dart';
 
 void main() {
   test(
+    'SC-199-03 sin cliente bloquea prepareCompanionQr en HTTP',
+    () async {
+      final priorTls = PosComposition.lanCompanionTls;
+      CompanionLanConfig.resolveWebRootOverride = () => null;
+      CompanionLanConfig.lanPortOverrideForTests = 0;
+      PosComposition.lanCompanionTls = false;
+      final composition = PosComposition.memory();
+      try {
+        await composition.ensureDemoStore();
+        final state =
+            await composition.prepareCompanionQr(CompanionMode.vender);
+        expect(state, isNotNull);
+        expect(state!.blockedReason, CompanionQrBlockedReason.pwaMissing);
+      } finally {
+        await composition.close();
+        PosComposition.lanCompanionTls = priorTls;
+        CompanionLanConfig.resolveWebRootOverride = null;
+        CompanionLanConfig.lanPortOverrideForTests = null;
+      }
+    },
+    skip: !Platform.isWindows ? 'Solo Windows' : false,
+  );
+
+  test(
     'SC-113-04 sin PWA bloquea prepareCompanionQr',
     () async {
       final priorTls = PosComposition.lanCompanionTls;
@@ -39,6 +63,6 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('companion_pwa_missing')), findsOneWidget);
-    expect(find.textContaining('prepare-companion-pwa.ps1'), findsOneWidget);
+    expect(find.textContaining('prepare-companion-html.ps1'), findsOneWidget);
   });
 }

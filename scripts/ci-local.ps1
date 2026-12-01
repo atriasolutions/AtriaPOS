@@ -1,4 +1,4 @@
-# Paridad local con .github/workflows/ci.yml (SC-026-01)
+﻿# Paridad local con .github/workflows/ci.yml (SC-026-01)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -49,4 +49,5 @@ Invoke-Step 'companion_web' {
 }
 
 Write-Host 'All suites passed (core, adapters, pos_app, scanner_companion, companion_web).' -ForegroundColor Green
+Write-Host 'Companion HTML (default): apps/companion_html — sin flutter build web obligatorio.' -ForegroundColor DarkGray
 exit 0

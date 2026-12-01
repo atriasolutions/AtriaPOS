@@ -2,7 +2,7 @@ import 'dart:io';
 
 /// Rutas y red para piloto companion en smartphone (LAN).
 abstract final class CompanionLanConfig {
-  /// Carpeta `companion_web/build/web` (--dart-define=COMPANION_WEB_ROOT).
+  /// Carpeta del cliente servido en `/companion/` (`companion_html` o PWA build).
   static const webRootFromEnvironment = String.fromEnvironment(
     'COMPANION_WEB_ROOT',
     defaultValue: '',
@@ -73,6 +73,10 @@ abstract final class CompanionLanConfig {
     try {
       var dir = File(Platform.resolvedExecutable).parent;
       for (var i = 0; i < 10; i++) {
+        final html = Directory(
+          '${dir.path}${Platform.pathSeparator}apps${Platform.pathSeparator}companion_html',
+        );
+        if (_isValidWebBuild(html)) return html;
         final web = Directory(
           '${dir.path}${Platform.pathSeparator}apps${Platform.pathSeparator}companion_web${Platform.pathSeparator}build${Platform.pathSeparator}web',
         );
@@ -81,6 +85,10 @@ abstract final class CompanionLanConfig {
           '${dir.path}${Platform.pathSeparator}companion_web${Platform.pathSeparator}build${Platform.pathSeparator}web',
         );
         if (_isValidWebBuild(web2)) return web2;
+        final html2 = Directory(
+          '${dir.path}${Platform.pathSeparator}companion_html',
+        );
+        if (_isValidWebBuild(html2)) return html2;
         dir = dir.parent;
       }
     } catch (_) {}
@@ -91,6 +99,10 @@ abstract final class CompanionLanConfig {
     final cwd = Directory.current.path;
     final sep = Platform.pathSeparator;
     return [
+      '$cwd${sep}..${sep}..${sep}apps${sep}companion_html',
+      '$cwd${sep}apps${sep}companion_html',
+      '$cwd${sep}companion_html',
+      '$cwd${sep}..${sep}..${sep}apps${sep}companion_web${sep}build${sep}web',
       '$cwd${sep}apps${sep}companion_web${sep}build${sep}web',
       '$cwd${sep}companion_web${sep}build${sep}web',
     ];

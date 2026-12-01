@@ -1430,7 +1430,7 @@ Implementación: `TransbankSandboxPaymentTerminalGateway` + `HttpTransbankTermin
 
 ### Companion LAN (RF-098, SLICE-96+)
 
-Servidor embebido en `pos_app`; **HTTPS** en producción (DEC-059, SLICE-109), puerto **8765**; prefijo API `/v0/`.
+Servidor embebido en `pos_app`; **HTTP** por defecto (DEC-059 enmienda SLICE-198); **HTTPS** opcional (`COMPANION_LAN_TLS=true`); puerto **8765**; prefijo API `/v0/`.
 
 #### `POST /v0/stores/{storeId}/companion/pair`
 
@@ -1455,17 +1455,17 @@ Servidor embebido en `pos_app`; **HTTPS** en producción (DEC-059, SLICE-109), p
 
 Errores: código inválido/expirado → `VALIDACION`; modo distinto al ofrecido → `VALIDACION`.
 
-#### `GET /companion/atria-ca.pem` (SLICE-109)
+#### `GET /companion/atria-ca.pem` (SLICE-109, solo TLS)
 
 Certificado para confianza en el celular (`application/x-pem-file`).
 
-#### `GET /companion/instalar-certificado`
+#### `GET /companion/instalar-certificado` (solo TLS)
 
 HTML breve en español con enlace al PEM.
 
 #### `WebSocket /v0/ws/companion?token=…`
 
-En HTTPS el cliente usa **wss**.
+En HTTP el cliente usa **ws**; en HTTPS, **wss**.
 
 Cliente → servidor:
 
@@ -1492,19 +1492,21 @@ Oferta inexistente o expirada → **404** (texto breve en español).
 
 #### QR en POS (payload, no endpoint)
 
-`https://{host}:{port}/c/A7K9M2` (enlace corto; el celular sigue el redirect a `/companion/?…`).
+`http://{host}:{port}/c/A7K9M2` (default) o `https://…` con TLS (enlace corto; redirect a `/companion/?…`).
 
-**Tests:** `SC-096-*`, `SC-107-*`, `companion_lan_server_test.dart`, e2e SLICE-99–101.
+**Tests:** `SC-096-*`, `SC-107-*`, `companion_lan_server_test.dart`, e2e SLICE-99–101, SC-199-*.
 
-#### PWA `/companion/` (SLICE-108, SLICE-110, DEC-061)
+#### Cliente `/companion/` (SLICE-200, DEC-061)
 
-Tras el redirect con query de emparejamiento: **auto-pair**, modo en español, sin UUID de tienda en pantalla. Con sesión activa: **visor de cámara opcional** (HTTPS) que envía el mismo mensaje WS `scan` que el ingreso manual; si la cámara falla, sin caja vacía — mensaje breve y campo manual obligatorio. Reintento de emparejamiento solo si falla la conexión.
+Carpeta servida por defecto: **`apps/companion_html`**. Tras el redirect: **auto-pair**, modo en español, sin UUID en pantalla. Sesión activa: **Fotografiar código** (`capture=environment`), decode local (BarcodeDetector / zxing-wasm), envío WS `scan`; **escribir código** como respaldo. Sin `getUserMedia` en el camino feliz.
 
-Build obligatorio con `--base-href=/companion/` en `companion_web` (script `prepare-companion-pwa.ps1`). Sin `index.html` en la carpeta servida, el POS **no muestra QR** en HTTPS (SLICE-113, clave UI `companion_pwa_missing`).
+Sin `index.html` en el root servido, el POS **no muestra QR** (SLICE-113/199, clave UI `companion_pwa_missing`).
 
-**Tests:** `SC-108-*`, `SC-110-*` en `apps/companion_web/test/`; `SC-113-*`, `SC-114-*` en `pos_app`.
+**Legacy PWA:** `apps/companion_web` + `prepare-companion-pwa.ps1` solo con HTTPS / visor live.
 
-Al arrancar, el certificado servidor companion se emite para la IPv4 anunciada (misma que el QR). Instalación CA: UI `companion_ca_install_hint` → `GET /companion/instalar-certificado`.
+**Tests:** `SC-200-*`, `companion_html_static_test.dart`; `SC-108-*`, `SC-110-*` en `companion_web`; `SC-113-*`, `SC-114-*`, `SC-199-*` en `pos_app`.
+
+Con TLS: certificado por IPv4 anunciada; CA opcional en UI `companion_ca_install_hint`.
 
 #### Oferta de emparejamiento (in-process, POS)
 

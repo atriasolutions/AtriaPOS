@@ -168,6 +168,17 @@ class _CompanionQrPanelState extends State<CompanionQrPanel> {
               style: Theme.of(context).textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),
+            if (state.launchUrl != null &&
+                state.launchUrl!.startsWith('http://')) ...[
+              const SizedBox(height: 8),
+              Text(
+                'Escanee el QR con la cámara del celular. '
+                'Misma red Wi‑Fi o USB tethering.',
+                key: const Key('companion_http_scan_hint'),
+                style: Theme.of(context).textTheme.bodySmall,
+                textAlign: TextAlign.center,
+              ),
+            ],
             if (state.caInstallUrl != null) ...[
               const SizedBox(height: 12),
               CompanionCaInstallHint(installUrl: state.caInstallUrl!),
@@ -256,16 +267,16 @@ class CompanionPwaMissingInstructions extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Falta el build de Companion (PWA).', style: style),
+        Text('Falta el cliente Companion en la caja.', style: style),
         const SizedBox(height: 8),
         Text(
-          '1. En la raíz del repo ejecute .\\scripts\\prepare-companion-pwa.ps1',
+          'Compruebe que existe apps\\companion_html\\index.html en este equipo '
+          'o ejecute .\\scripts\\prepare-companion-html.ps1.',
           style: style,
         ),
         Text(
-          '2. Arranque el POS con el comando que imprime el script '
-          '(COMPANION_WEB_ROOT y puerto 8765).',
-          style: style,
+          'Modo PWA legacy: prepare-companion-pwa.ps1 y COMPANION_LAN_TLS=true.',
+          style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
         Text(

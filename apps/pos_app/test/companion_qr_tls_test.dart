@@ -229,6 +229,40 @@ void main() {
     },
   );
 
+  test(
+    'SC-199-01 prepareCompanionQr HTTP sin caInstallUrl',
+    () async {
+      final priorTls = PosComposition.lanCompanionTls;
+      final priorHost = CompanionLanConfig.advertisedHostOverrideForTests;
+      final root = await Directory.systemTemp.createTemp('sc199_html_');
+      addTearDown(() => root.delete(recursive: true));
+      await File(
+        '${root.path}${Platform.pathSeparator}index.html',
+      ).writeAsString('<html></html>');
+      CompanionLanConfig.resolveWebRootOverride = () => root;
+      CompanionLanConfig.advertisedHostOverrideForTests = '192.168.1.10';
+      CompanionLanConfig.lanPortOverrideForTests = 0;
+      PosComposition.lanCompanionTls = false;
+      final composition = PosComposition.memory();
+      try {
+        await composition.ensureDemoStore();
+        final state =
+            await composition.prepareCompanionQr(CompanionMode.vender);
+        expect(state, isNotNull);
+        expect(state!.caInstallUrl, isNull);
+        expect(state.launchUrl, startsWith('http://'));
+        expect(state.launchUrl, contains('/c/'));
+      } finally {
+        await composition.close();
+        PosComposition.lanCompanionTls = priorTls;
+        CompanionLanConfig.advertisedHostOverrideForTests = priorHost;
+        CompanionLanConfig.resolveWebRootOverride = null;
+        CompanionLanConfig.lanPortOverrideForTests = null;
+      }
+    },
+    skip: Platform.isWindows ? null : 'Solo Windows',
+  );
+
   testWidgets('SC-127-01 panel muestra companion_advertised_host', (
     tester,
   ) async {

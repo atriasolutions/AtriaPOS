@@ -5,6 +5,7 @@ import 'package:core/api/api.dart';
 import 'package:core/application/application.dart';
 import 'package:core/domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pos_app/config/companion_lan_config.dart';
 import 'package:pos_app/config/store_config.dart';
 import 'package:pos_app/di/pos_composition.dart';
 import 'package:pos_app/scanner/lan_scanner_ingress.dart';
@@ -14,6 +15,11 @@ void main() {
   setUpAll(() {
     PosComposition.lanCompanionTls = false;
     PosComposition.companionAdvertisedHost = '127.0.0.1';
+    CompanionLanConfig.lanPortOverrideForTests = 0;
+  });
+
+  tearDownAll(() {
+    CompanionLanConfig.lanPortOverrideForTests = null;
   });
 
   test('SC-099-01 prepareCompanionQr inicia servidor', () async {

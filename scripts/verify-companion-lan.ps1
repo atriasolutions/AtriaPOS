@@ -1,10 +1,12 @@
-﻿# Smoke companion LAN en la PC (SLICE-115). Requiere POS en ejecución con TLS en puerto 8765.
+﻿# Smoke companion LAN en la PC (SLICE-115 / SLICE-201). POS en ejecución, puerto 8765.
 param(
     [Parameter()]
     [string]$TargetHost = '127.0.0.1',
 
     [Parameter()]
     [int]$Port = 8765,
+
+    [switch]$UseTls,
 
     [switch]$SkipTlsVerify = $true
 )
@@ -38,12 +40,15 @@ function Test-CompanionPwaIndex {
     Write-Host "SC-115-02 GET $Base/companion/" -ForegroundColor Cyan
     $body = Get-CompanionBody -Url "$Base/companion/"
     if ($body -eq 'No encontrado' -or $body.Trim() -eq 'No encontrado') {
-        throw 'PWA ausente (No encontrado). Ejecute prepare-companion-pwa.ps1 y reinicie el POS con COMPANION_WEB_ROOT.'
+        throw 'Cliente ausente (No encontrado). Compruebe apps/companion_html o prepare-companion-html.ps1.'
     }
-    if ($body -notmatch '(?i)<html' -and $body -notmatch 'base href') {
-        throw "Respuesta /companion/ no parece HTML de la PWA. Inicio: $($body.Substring(0, [Math]::Min(80, $body.Length)))"
+    if ($body -notmatch '(?i)<html') {
+        throw "Respuesta /companion/ no parece HTML. Inicio: $($body.Substring(0, [Math]::Min(80, $body.Length)))"
     }
-    Write-Host '  OK PWA index' -ForegroundColor Green
+    if ($body -notmatch 'Fotografiar código') {
+        throw 'Companion HTML esperado: falta CTA Fotografiar código.'
+    }
+    Write-Host '  OK companion index' -ForegroundColor Green
 }
 
 function Test-CompanionCaHelp {
@@ -60,7 +65,7 @@ function Test-CompanionCaHelp {
 }
 
 try {
-    $scheme = 'https'
+    $scheme = if ($UseTls) { 'https' } else { 'http' }
     $base = "${scheme}://${TargetHost}:${Port}"
     Write-Host "== Companion LAN smoke ($base) ==" -ForegroundColor Yellow
     if (-not (Get-Command curl.exe -ErrorAction SilentlyContinue)) {
@@ -68,7 +73,9 @@ try {
     }
     Test-CompanionHealth -Base $base
     Test-CompanionPwaIndex -Base $base
-    Test-CompanionCaHelp -Base $base
+    if ($UseTls) {
+        Test-CompanionCaHelp -Base $base
+    }
     Write-Host ''
     Write-Host 'Smoke companion LAN: OK (siguiente paso: piloto en celular).' -ForegroundColor Green
     exit 0
@@ -76,6 +83,6 @@ try {
 catch {
     Write-Host ''
     Write-Host "Smoke companion LAN: FALLO — $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host 'Compruebe: POS en ejecución, puerto 8765, prepare-companion-pwa.ps1 y firewall.' -ForegroundColor Yellow
+    Write-Host 'Compruebe: POS en ejecución, puerto 8765, companion_html y firewall.' -ForegroundColor Yellow
     exit 1
 }

@@ -47,20 +47,22 @@ Guía paso a paso para probar **companion WiFi** en tienda o laboratorio. Sin se
 | Usuario supervisor | `usr_supervisor` |
 | Usuario dueño | `usr_dueno` |
 
-### Piloto smartphone (recomendado)
+### Piloto smartphone (recomendado, SLICE-200)
 
-Un solo script prepara la PWA y te indica cómo levantar el POS:
+Por defecto el POS sirve **`apps/companion_html`** por HTTP — sin build Flutter ni certificado en el celular.
 
 ```powershell
 cd <raíz del repo>
-.\scripts\prepare-companion-pwa.ps1
+.\scripts\prepare-companion-html.ps1   # opcional: verifica vendor zxing
 ```
 
-Luego ejecuta el comando que imprime el script (incluye `COMPANION_WEB_ROOT` y puerto **8765**).
+Arranque POS en Windows: el companion LAN escucha en **8765** (HTTP). Prueba en el celular: `http://{IP-PC}:8765/health`.
 
-Si el diálogo QR del POS muestra **«Falta el build de Companion (PWA)»** (clave `companion_pwa_missing`), no habrá QR hasta ejecutar el script y reiniciar el POS con los `--dart-define` indicados.
+Si el diálogo QR muestra **«Falta el cliente Companion»** (`companion_pwa_missing`), compruebe que existe `apps/companion_html/index.html` en el despliegue.
 
-El **certificado TLS** se emite al arrancar el POS con la IPv4 que se mostrará en el QR. Si cambia el adaptador (USB ↔ Wi‑Fi), **reinicie el POS** o use `COMPANION_LAN_HOST`. El diálogo QR incluye el enlace a instalar la CA y avisa si la IP no coincide con el certificado guardado.
+**TLS legacy (PWA Flutter + visor cámara navegador):** `prepare-companion-pwa.ps1` + `--dart-define=COMPANION_LAN_TLS=true` + CA (`companion-lan-install-ca.md`).
+
+Si cambia el adaptador (USB ↔ Wi‑Fi), **reinicie el POS** o use `COMPANION_LAN_HOST`.
 
 - El QR usa **IPv4 LAN auto** en cada apertura del diálogo (línea **Red: …**). Contrastar con `ipconfig`. Forzar IP: `--dart-define=COMPANION_LAN_HOST=192.168.0.25`
 - **Actualizar código** regenera emparejamiento e IP; el código no cambia solo al refrescar el estado del celular (SLICE-130).
@@ -79,17 +81,17 @@ Opcional: `.\scripts\verify-companion-lan.ps1 -TargetHost 192.168.42.129` si pru
 
 ### Firewall Windows
 
-- Permitir entrada **TCP** en el puerto **8765** (piloto HTTPS por defecto).
+- Permitir entrada **TCP** en el puerto **8765** (HTTP o HTTPS según modo).
 - Regla sugerida: “Atria Companion LAN” → puerto **8765** → redes **privadas** only.
 
 ---
 
 ## 2. Arranque del POS
 
-1. Preferido: `.\scripts\prepare-companion-pwa.ps1` y el `flutter run` que imprime (HTTPS, `COMPANION_WEB_ROOT`, puerto **8765**).
+1. Preferido: `flutter run -d windows` en `apps/pos_app` (companion HTTP + `companion_html` en repo).
 2. Si es primera vez: bootstrap tienda demo (flujo normal de la app) o asegúrate de tener tienda activa.
 3. **Iniciar sesión** (supervisor o dueño) y **abrir turno** para flujo Vender.
-4. Abre **Companion WiFi** (botón con QR) en pantalla Vender — debe aparecer código alfanumérico, URL corta `https://{ip}:8765/c/{código}` y bloque de instalación de CA (`companion_ca_install_hint`).
+4. Abre **Companion WiFi** (botón con QR) en pantalla Vender — código alfanumérico y URL `http://{ip}:8765/c/{código}` (sin bloque CA en HTTP).
 
 **Smoke en PC (obligatorio antes del celular):** `.\scripts\verify-companion-lan.ps1` — ver [`slice_115_companion_pilot_smoke.md`](../test/acceptance/slice_115_companion_pilot_smoke.md).
 
@@ -97,14 +99,16 @@ Opcional: `.\scripts\verify-companion-lan.ps1 -TargetHost 192.168.42.129` si pru
 
 ## 3. Abrir el companion en el celular
 
-### 3a — PWA en navegador (Chrome / Brave)
+### 3a — Cliente web en navegador (Chrome / Brave)
 
-1. **Primera vez:** copie del diálogo POS la URL `https://{IP}:8765/companion/instalar-certificado` e instale la CA (ver [`companion-lan-install-ca.md`](companion-lan-install-ca.md)).
-2. En el POS: **Companion WiFi** → escanee el QR (enlace corto `https://{IP}:8765/c/{código}`).
-3. El navegador redirige a `/companion/?storeId=…&mode=…&pairingCode=…` y carga la PWA (auto-empareja).
-4. Estado “Conectado” en la PWA; en el POS, chip de celular en diálogo QR cuando el WebSocket está activo (SLICE-111).
+1. En el POS: **Companion WiFi** → escanee el QR (`http://{IP}:8765/c/{código}`).
+2. Redirect a `/companion/?…` → auto-empareja.
+3. Pulsa **Fotografiar código** → cámara del sistema → decode → envío a la caja.
+4. En el POS, chip de celular en diálogo QR con WebSocket activo (SLICE-111).
 
-Si emparejar falla: revise smoke PC, IP, firewall, CA instalada, aviso `companion_cert_ip_mismatch`, expiración del código (**30 min**, doc 23b) o QR regenerado.
+Si la foto no lee: **Escribir código** + **Enviar código**. Si falla conexión: misma red, firewall 8765, código expirado (**30 min**).
+
+**HTTPS legacy:** instale CA antes del QR (`companion-lan-install-ca.md`).
 
 ### 3b — App Android (`scanner_companion`, DEC-063)
 
@@ -118,7 +122,7 @@ Build e instalación: [`companion-android-apk.md`](companion-android-apk.md).
 | B4 | **Salir de la caja** | Vuelve a **Conectar a la caja** |
 | B5 | **Más opciones** → pegar enlace `https://{IP}:8765/c/{código}` | Empareja sin leer QR |
 
-En Vender (caso A), la PWA y la app Android exigen pulsar **Escanear** tras leer el código con la cámara (DEC-065). El campo manual sigue usando **Enviar escaneo**.
+En Vender (caso A), la **app Android** exige pulsar **Escanear** (DEC-065 armed). El **cliente HTML** envía automático tras foto con un solo código. Manual: **Enviar código**.
 
 ---
 

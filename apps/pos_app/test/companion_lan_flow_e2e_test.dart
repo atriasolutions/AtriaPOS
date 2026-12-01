@@ -5,6 +5,7 @@ import 'package:core/api/api.dart';
 import 'package:core/domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:pos_app/config/companion_lan_config.dart';
 import 'package:pos_app/config/store_config.dart';
 import 'package:pos_app/di/pos_composition.dart';
 
@@ -16,6 +17,11 @@ void main() {
   setUpAll(() {
     PosComposition.lanCompanionTls = false;
     PosComposition.companionAdvertisedHost = '127.0.0.1';
+    CompanionLanConfig.lanPortOverrideForTests = 0;
+  });
+
+  tearDownAll(() {
+    CompanionLanConfig.lanPortOverrideForTests = null;
   });
 
   test('SC-112-01 vender scan llega a búsqueda de producto', () async {

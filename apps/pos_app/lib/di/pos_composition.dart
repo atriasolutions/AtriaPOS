@@ -87,8 +87,11 @@ class PosComposition {
   /// Companion LAN como escáner por defecto en Windows (SLICE-104).
   static bool lanCompanionDefault = true;
 
-  /// HTTPS en companion LAN (DEC-059); tests usan `false`.
-  static bool lanCompanionTls = true;
+  /// HTTPS en companion LAN (DEC-059 enmienda SLICE-199); default HTTP.
+  static bool lanCompanionTls = const bool.fromEnvironment(
+    'COMPANION_LAN_TLS',
+    defaultValue: false,
+  );
 
   /// Host anunciado en QR; vacío = autodetectar en `prepareCompanionQr`.
   static String companionAdvertisedHost = '';
@@ -355,7 +358,7 @@ class PosComposition {
     await ensureCompanionLanServerStarted();
     final server = companionLanServer;
     if (server == null) return null;
-    if (lanCompanionTls && !CompanionLanConfig.hasValidCompanionWebBuild()) {
+    if (!CompanionLanConfig.hasValidCompanionWebBuild()) {
       return CompanionQrState.blocked(
         reason: CompanionQrBlockedReason.pwaMissing,
         serverRunning: server.isRunning,
@@ -416,12 +419,17 @@ class PosComposition {
   ) {
     final resolveScan = ResolveScanCode(products);
     if (!lanCompanionTls) {
+      final port = CompanionLanConfig.lanPortOverrideForTests ??
+          (CompanionLanConfig.lanPort > 0
+              ? CompanionLanConfig.lanPort
+              : CompanionLanConstants.defaultPort);
       return CompanionLanServer(
         companionService: service,
         liveRegistry: liveRegistry,
         resolveScanCode: resolveScan,
-        host: InternetAddress.loopbackIPv4.address,
-        port: 0,
+        host: CompanionLanConfig.bindHost,
+        port: port,
+        staticRoot: CompanionLanConfig.resolveCompanionWebRoot(),
       );
     }
     final certIp = CompanionLanConfig.resolveAdvertisedHostSync();

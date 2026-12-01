@@ -1,0 +1,8 @@
+{
+  "name": "companion_html",
+  "private": true,
+  "description": "Vendor zxing-wasm for offline barcode decode",
+  "dependencies": {
+    "zxing-wasm": "^2.0.0"
+  }
+}

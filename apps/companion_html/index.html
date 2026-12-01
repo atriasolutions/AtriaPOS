@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atria Companion</title>
+  <link rel="stylesheet" href="css/companion.css">
+</head>
+<body>
+  <header class="app-bar">
+    <h1>Atria Companion</h1>
+  </header>
+  <main id="app" class="main">
+    <p id="companion_status_label" class="status">Conectando…</p>
+    <p id="companion_mode_label" class="mode hidden"></p>
+    <p id="companion_error_label" class="error hidden"></p>
+
+    <div id="pair_actions" class="stack hidden">
+      <button type="button" id="companion_pair_button" class="btn primary">Reintentar</button>
+    </div>
+
+    <section id="scan_section" class="stack hidden">
+      <h2 id="scan_title">En la caja</h2>
+      <input
+        id="photo_input"
+        type="file"
+        accept="image/*"
+        capture="environment"
+        hidden
+      >
+      <button type="button" id="photo_button" class="btn primary large">
+        Fotografiar código
+      </button>
+      <p id="decode_status" class="hint hidden"></p>
+      <div id="multi_pick" class="chip-list hidden"></div>
+      <p id="last_ack" class="ack hidden"></p>
+
+      <details class="manual">
+        <summary>Escribir código</summary>
+        <label for="manual_code">Código de barras</label>
+        <input id="manual_code" type="text" inputmode="numeric" autocomplete="off">
+        <button type="button" id="manual_send" class="btn secondary">
+          Enviar código
+        </button>
+      </details>
+
+      <button type="button" id="leave_box" class="btn text">Salir de la caja</button>
+    </section>
+
+    <section id="connect_fallback" class="stack hidden">
+      <h2>Conectar a la caja</h2>
+      <p>Use el QR en la caja o pegue el enlace.</p>
+      <label for="paste_link">Dirección del enlace</label>
+      <input id="paste_link" type="url" inputmode="url" autocomplete="off">
+      <button type="button" id="use_link" class="btn primary">Usar este enlace</button>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

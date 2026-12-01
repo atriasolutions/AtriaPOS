@@ -130,6 +130,20 @@ void main() {
     expect(endpoint.interfaceName, contains('NDIS'));
   });
 
+  test('SC-201-01 candidatos incluyen companion_html del repo', () {
+    final cwd = Directory.current.path;
+    final sep = Platform.pathSeparator;
+    final html = '$cwd${sep}..${sep}..${sep}apps${sep}companion_html';
+    final index = File('$html${sep}index.html');
+    if (!index.existsSync()) return;
+    final selected = CompanionLanConfig.selectCompanionWebRoot(
+      environmentRoot: '',
+      candidates: [html],
+    );
+    expect(selected, isNotNull);
+    expect(selected!.path, contains('companion_html'));
+  });
+
   test('SC-128-01 Ethernet 10.x gana sobre VMware en la misma red', () {
     final vmware = CompanionLanConfig.companionLanScoreInterface(
       'VMware Network Adapter VMnet8',

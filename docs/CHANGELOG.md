@@ -6,6 +6,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-201: Empaquetado `companion_html`, `prepare-companion-html.ps1`, CI y runbook sin build Flutter obligatorio; SC-201-*.
+- SLICE-200: Cliente web estático `apps/companion_html` — pair auto, foto nativa, decode, WS scan; SC-200-*.
+- SLICE-199: Companion LAN HTTP por defecto, sirve `companion_html`, QR sin CA; SC-199-*.
+- SLICE-198: Gate companion HTML — DEC-059/061 enmienda, contratos, acceptance; SC-198-DOC-*.
 - SLICE-197: `lowStockThreshold` en `CreateProduct` / alta POS; SC-197-*.
 - SLICE-196: `ListProductReceiptHistory`, ficha producto con últimas recepciones (guía, lote, vencimiento); SC-196-*.
 - SLICE-195: Categorías internas por tienda (`store_product_categories`, `products.category_id` Drift v30), filtro Vender y UI gestión; SC-195-*.

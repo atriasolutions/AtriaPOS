@@ -19,4 +19,4 @@
 
 ## Impacto
 
-`companion_armed_scan.dart` en Android (`scanner_companion`) y PWA (`companion_web`), runbooks piloto LAN/APK. Sin cambio de contrato WebSocket.
+`companion_armed_scan.dart` en Android (`scanner_companion`) y PWA legacy (`companion_web`). Cliente **`companion_html`**: auto-envío tras foto (un código); si hay varios códigos en la imagen, el operador elige cuál enviar. Sin cambio de contrato WebSocket.
