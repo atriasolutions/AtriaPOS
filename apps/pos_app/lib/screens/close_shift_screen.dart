@@ -127,7 +127,9 @@ class _CloseShiftScreenState extends State<CloseShiftScreen> {
     final lines = <String>[];
     for (final entry in totals.entries) {
       if (entry.value > 0) {
-        lines.add('${entry.key}: \$${entry.value}');
+        lines.add(
+          '${PaymentMethod.displayLabelForApi(entry.key)}: \$${entry.value}',
+        );
       }
     }
     if (lines.isEmpty) return 'Medios de pago: sin ventas';

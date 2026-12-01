@@ -29,7 +29,7 @@ class OperationModeSegment extends StatelessWidget {
             value: false,
             label: KeyedSubtree(
               key: manualKey,
-              child: const Text('Manual'),
+              child: const Text('A mano'),
             ),
             icon: const Icon(Icons.edit_outlined, size: 24),
           ),

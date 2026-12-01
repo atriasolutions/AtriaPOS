@@ -73,7 +73,7 @@ class _StockInsightsScreenState extends State<StockInsightsScreen> {
     final cs = theme.colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Stock insights')),
+      appBar: AppBar(title: const Text('Análisis de stock')),
       body: RefreshIndicator(
         onRefresh: _refresh,
         child: _loading
@@ -107,7 +107,7 @@ class _StockInsightsScreenState extends State<StockInsightsScreen> {
                               const SizedBox(height: 8),
                               Text(
                                 'Período ranking: ${insights.periodDays} días. '
-                                'Umbral default: ${insights.defaultLowStockThreshold} u.',
+                                'Umbral por defecto: ${insights.defaultLowStockThreshold} u.',
                                 key: const Key('stock_insights_period'),
                               ),
                             ],

@@ -25,7 +25,7 @@ class ApplyStoreOperationalPreset {
       UpdateStoreOperationalConfigInput(
         storeId: input.storeId,
         patch: preset.overrides,
-        eventSummary: 'Preset ${preset.id.apiValue} aplicado',
+        eventSummary: 'Atajo «${preset.displayName}» aplicado',
       ),
     );
   }

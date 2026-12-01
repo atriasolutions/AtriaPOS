@@ -230,7 +230,7 @@ class AtriaSaleCommandBar extends StatelessWidget {
               if (onCompanionQr != null)
                 IconButton(
                   key: const Key('companion_qr_vender_button'),
-                  tooltip: 'Companion WiFi',
+                  tooltip: 'Escáner celular (Wi‑Fi)',
                   iconSize: _kSaleChromeIconSize,
                   onPressed: onCompanionQr,
                   icon: const Icon(Icons.qr_code),

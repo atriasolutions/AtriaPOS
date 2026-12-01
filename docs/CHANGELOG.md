@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ## [Unreleased]
 
+### Changed
+
+- UX: etiquetas de usuario en español Chile (códigos de venta, respaldo, atajos de configuración, medios de pago y estados DTE en pantalla).
+
 ### Added
 
 - SLICE-203–209 (R8 Ola 1): Gate doc 28; `PrintSaleReceipt` + `ReceiptPrinter`; UI ticket/reimprimir; ESC/POS; backup/restore ZIP dueño; HID cuña + `ScanDedupGate`; acceptance SC-203…209.

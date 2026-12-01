@@ -278,7 +278,7 @@ class _SaleScreenState extends State<SaleScreen> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Companion WiFi — Vender'),
+        title: const Text('Escáner celular (Wi‑Fi) — Vender'),
         content: SizedBox(
           width: 320,
           child: SingleChildScrollView(
@@ -510,7 +510,10 @@ class _SaleScreenState extends State<SaleScreen> {
         ? 'Folio: ${response.folio}'
         : null;
     final paymentLines = response.payments
-        .map((p) => '${p.method}: \$${p.amountClp}')
+        .map(
+          (p) =>
+              '${PaymentMethod.displayLabelForApi(p.method)}: \$${p.amountClp}',
+        )
         .join('\n');
     await showDialog<void>(
       context: context,
@@ -529,16 +532,18 @@ class _SaleScreenState extends State<SaleScreen> {
             Text(
               'Fecha: ${formatChileDateTime(DateTime.parse(response.createdAt))}',
             ),
-            Text('Boleta: ${response.dteStatus}'),
+            Text(
+              'Boleta: ${DteStatus.displayLabelForApi(response.dteStatus)}',
+            ),
             if (folioLine != null) Text(folioLine),
             Text(
               key: const Key('checkout_sale_id_label'),
-              'Venta (sale_id): ${response.saleId}',
+              'Código de venta: ${response.saleId}',
             ),
             if (terminalVoucherRef != null && terminalVoucherRef.isNotEmpty)
               Text(
                 key: const Key('checkout_result_voucher'),
-                'Voucher terminal: $terminalVoucherRef',
+                'Comprobante del terminal: $terminalVoucherRef',
               ),
             if (response.lowStockAlertsAfterSale.isNotEmpty) ...[
               const SizedBox(height: 12),
@@ -572,11 +577,13 @@ class _SaleScreenState extends State<SaleScreen> {
               ScaffoldMessenger.of(ctx).showSnackBar(
                 const SnackBar(
                   key: Key('checkout_sale_id_copied_snackbar'),
-                  content: Text('sale_id copiado al portapapeles.'),
+                  content: Text(
+                    'Código de venta copiado al portapapeles.',
+                  ),
                 ),
               );
             },
-            child: const Text('Copiar sale_id'),
+            child: const Text('Copiar código'),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),

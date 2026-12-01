@@ -378,7 +378,7 @@ class _InventoryCloseScreenState extends State<InventoryCloseScreen> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Companion WiFi — Conteo'),
+        title: const Text('Escáner celular (Wi‑Fi) — Conteo'),
         content: SizedBox(
           width: 320,
           child: SingleChildScrollView(

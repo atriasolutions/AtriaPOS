@@ -13,4 +13,15 @@ enum DteStatus {
       orElse: () => DteStatus.pendienteDte,
     );
   }
+
+  /// Etiqueta UI plantilla Atria POS.
+  String get displayLabelAtriaPos => switch (this) {
+        DteStatus.emitida => 'Emitida',
+        DteStatus.pendienteDte => 'Pendiente de envío al SII',
+        DteStatus.rechazadaSii => 'Rechazada por el SII',
+      };
+
+  static String displayLabelForApi(String value) {
+    return fromApi(value).displayLabelAtriaPos;
+  }
 }

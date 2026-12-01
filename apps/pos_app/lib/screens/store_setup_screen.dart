@@ -1,4 +1,5 @@
 import 'package:core/api/api.dart';
+import 'package:core/domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -66,7 +67,10 @@ class _StoreSetupScreenState extends State<StoreSetupScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             key: const Key('store_setup_success_snackbar'),
-            content: Text('Tienda creada. Bienvenido, ${data.role}.'),
+            content: Text(
+              'Tienda creada. Bienvenido, '
+              '${UserRole.fromApi(data.role).displayLabelAtriaPos}.',
+            ),
           ),
         );
         widget.onCompleted();

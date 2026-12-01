@@ -59,7 +59,7 @@ final storeConfigToggleDefs = <StoreConfigToggleDef>[
     key: Key('store_config_invoice'),
     section: StoreConfigSection.ventas,
     title: 'Factura en cobro',
-    subtitle: 'Permite emitir factura desde el checkout.',
+    subtitle: 'Permite emitir factura desde el cobro.',
     feature: 'invoiceCheckout',
     patch: _invoicePatch,
     overrideValue: _invoiceOverride,

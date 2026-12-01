@@ -41,7 +41,7 @@ class StoreOperationalPresetRegistry {
   static final List<StoreOperationalPresetDefinition> _catalog = [
     StoreOperationalPresetDefinition(
       id: StoreOperationalPresetId.retailAlimentos,
-      displayName: 'Retail alimentos',
+      displayName: 'Alimentos',
       description: 'Guía/lote, caducidad, cierre inventario y DTE.',
       overrides: const StoreOperationalOverrides(
         receiptRequiresGuiaLote: true,
@@ -71,7 +71,7 @@ class StoreOperationalPresetRegistry {
     ),
     StoreOperationalPresetDefinition(
       id: StoreOperationalPresetId.mayorista,
-      displayName: 'Mayorista B2B',
+      displayName: 'Mayorista empresas',
       description: 'Factura, guía/lote y código vendedor en cobro.',
       overrides: const StoreOperationalOverrides(
         sellerCodeRequired: true,
@@ -83,7 +83,7 @@ class StoreOperationalPresetRegistry {
       id: StoreOperationalPresetId.negocioBarrio,
       displayName: 'Negocio de barrio',
       description:
-          'Almacén de barrio: barcode obligatorio, guía/lote, caducidad en ingreso y DTE; cierre inventario OFF.',
+          'Almacén de barrio: código de barras obligatorio, guía/lote, caducidad en ingreso y DTE; cierre inventario desactivado.',
       overrides: const StoreOperationalOverrides(
         barcodeRequired: true,
         receiptRequiresGuiaLote: true,

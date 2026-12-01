@@ -78,7 +78,10 @@ class _UserCreateScreenState extends State<UserCreateScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             key: const Key('user_create_success_snackbar'),
-            content: Text('Usuario creado: ${data.displayName} (${data.role}).'),
+            content: Text(
+              'Usuario creado: ${data.displayName} '
+              '(${UserRole.fromApi(data.role).displayLabelAtriaPos}).',
+            ),
           ),
         );
         if (Navigator.of(context).canPop()) {

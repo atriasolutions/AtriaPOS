@@ -23,7 +23,7 @@ class _PosDataBackupScreenState extends State<PosDataBackupScreen> {
   Future<void> _exportBackup() async {
     final dbPath = _dbPath;
     if (dbPath == null) {
-      _snack('Backup no disponible en modo memoria de prueba.');
+      _snack('Respaldo no disponible en modo memoria de prueba.');
       return;
     }
     final stamp = DateTime.now();
@@ -33,7 +33,7 @@ class _PosDataBackupScreenState extends State<PosDataBackupScreen> {
     final location = await getSaveLocation(
       suggestedName: suggested,
       acceptedTypeGroups: const [
-        XTypeGroup(label: 'ZIP', extensions: ['zip']),
+        XTypeGroup(label: 'Archivo ZIP', extensions: ['zip']),
       ],
     );
     if (location == null) return;
@@ -49,7 +49,7 @@ class _PosDataBackupScreenState extends State<PosDataBackupScreen> {
         _lastExportAt = manifest.createdAt;
       });
       _snack(
-        'Backup guardado.\nSHA-256: ${manifest.sha256}\n${location.path}',
+        'Respaldo guardado.\nHuella SHA-256: ${manifest.sha256}\n${location.path}',
         key: const Key('pos_backup_export_ok'),
       );
     } on Object catch (e) {
@@ -63,12 +63,12 @@ class _PosDataBackupScreenState extends State<PosDataBackupScreen> {
   Future<void> _restoreBackup() async {
     final dbPath = _dbPath;
     if (dbPath == null) {
-      _snack('Restore no disponible en modo memoria de prueba.');
+      _snack('Restauración no disponible en modo memoria de prueba.');
       return;
     }
     final files = await openFiles(
       acceptedTypeGroups: const [
-        XTypeGroup(label: 'ZIP', extensions: ['zip']),
+        XTypeGroup(label: 'Archivo ZIP', extensions: ['zip']),
       ],
     );
     if (files.isEmpty) return;
@@ -92,7 +92,7 @@ class _PosDataBackupScreenState extends State<PosDataBackupScreen> {
       );
     } on Object catch (e) {
       if (!mounted) return;
-      _snack('Restore falló: $e');
+      _snack('La restauración falló: $e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -116,8 +116,8 @@ class _PosDataBackupScreenState extends State<PosDataBackupScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Exporta o restaura la base SQLite del POS en este equipo. '
-              'No incluye certificados .pfx (reinstálalos tras restore si aplica).',
+              'Exporta o restaura la base de datos del POS en este equipo. '
+              'No incluye certificados .pfx (reinstálalos tras restaurar si aplica).',
             ),
             if (dbPath != null) ...[
               const SizedBox(height: 12),
@@ -125,19 +125,19 @@ class _PosDataBackupScreenState extends State<PosDataBackupScreen> {
             ],
             if (_lastExportPath != null) ...[
               const SizedBox(height: 12),
-              Text('Último export: $_lastExportPath ($_lastExportAt)'),
+              Text('Última exportación: $_lastExportPath ($_lastExportAt)'),
             ],
             const SizedBox(height: 24),
             FilledButton(
               key: const Key('pos_backup_export_button'),
               onPressed: _busy ? null : _exportBackup,
-              child: const Text('Exportar backup ZIP'),
+              child: const Text('Exportar respaldo (.zip)'),
             ),
             const SizedBox(height: 12),
             OutlinedButton(
               key: const Key('pos_backup_restore_button'),
               onPressed: _busy ? null : _restoreBackup,
-              child: const Text('Restaurar desde ZIP…'),
+              child: const Text('Restaurar desde archivo…'),
             ),
             if (_busy) const LinearProgressIndicator(),
           ],
@@ -171,7 +171,7 @@ class _RestoreConfirmDialogState extends State<_RestoreConfirmDialog> {
     final ok = _controller.text.trim() == _phrase;
     return AlertDialog(
       key: const Key('pos_backup_restore_confirm_dialog'),
-      title: const Text('Confirmar restore'),
+      title: const Text('Confirmar restauración'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

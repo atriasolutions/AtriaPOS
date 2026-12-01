@@ -96,7 +96,7 @@ class _StoreConfigScreenState extends State<StoreConfigScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const Key('store_config_preset_confirm_dialog'),
-        title: Text('Aplicar preset «${preset.displayName}»'),
+        title: Text('Aplicar atajo «${preset.displayName}»'),
         content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +141,7 @@ class _StoreConfigScreenState extends State<StoreConfigScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             key: const Key('store_config_preset_applied_snackbar'),
-            content: Text('Preset «${preset.displayName}» aplicado'),
+            content: Text('Atajo «${preset.displayName}» aplicado'),
           ),
         );
       case ApiFailure<StoreOperationalConfigResponse>(error: final e):
@@ -212,7 +212,7 @@ class _StoreConfigScreenState extends State<StoreConfigScreen> {
                       const SizedBox(height: 16),
                       AtriaSectionHeader(
                         key: const Key('store_config_presets_section'),
-                        title: 'Presets por rubro',
+                        title: 'Atajos por tipo de negocio',
                         accentColor: scheme.primary,
                       ),
                       Padding(

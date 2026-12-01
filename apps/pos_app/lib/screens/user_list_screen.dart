@@ -1,4 +1,5 @@
 import 'package:core/api/api.dart';
+import 'package:core/domain/domain.dart';
 import 'package:flutter/material.dart';
 
 import '../di/pos_composition.dart';
@@ -93,7 +94,10 @@ class _UserListScreenState extends State<UserListScreen> {
                     return ListTile(
                       key: Key('users_list_tile_${user.id}'),
                       title: Text(user.displayName),
-                      subtitle: Text('${user.username} · ${user.role}'),
+                      subtitle: Text(
+                        '${user.username} · '
+                        '${UserRole.fromApi(user.role).displayLabelAtriaPos}',
+                      ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => _openEdit(user),
                     );

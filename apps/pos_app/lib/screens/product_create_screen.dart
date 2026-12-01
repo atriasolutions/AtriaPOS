@@ -290,7 +290,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       controller: _lowStockThresholdController,
       decoration: const InputDecoration(
         labelText: 'Umbral stock bajo (opcional)',
-        helperText: 'Vacío = default 5 unidades para alertas RF-022',
+        helperText: 'Vacío = por defecto 5 unidades para alertas de stock bajo',
         border: OutlineInputBorder(),
       ),
       keyboardType: TextInputType.number,

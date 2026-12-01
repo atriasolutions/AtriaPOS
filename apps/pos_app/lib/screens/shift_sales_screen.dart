@@ -122,7 +122,8 @@ class _ShiftSalesScreenState extends State<ShiftSalesScreen> {
                           key: Key('shift_sale_tile_${item.saleId}'),
                           title: Text('Total \$${item.totalClp}'),
                           subtitle: Text(
-                            '${item.status} · ${item.dteStatus}$folio',
+                            '${SaleStatus.displayLabelForApi(item.status)} · '
+                            '${DteStatus.displayLabelForApi(item.dteStatus)}$folio',
                           ),
                           trailing: _canVoid(item)
                               ? Row(

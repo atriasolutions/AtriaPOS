@@ -55,6 +55,6 @@ void main() {
     await tester.tap(find.byKey(const Key('audit_trail_apply_button')));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Preset retail_alimentos'), findsOneWidget);
+    expect(find.textContaining('Atajo «Alimentos»'), findsOneWidget);
   });
 }

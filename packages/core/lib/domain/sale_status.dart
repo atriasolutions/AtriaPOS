@@ -15,4 +15,18 @@ enum SaleStatus {
     }
     throw ValidationFailure('Estado de venta no válido: $value');
   }
+
+  /// Etiqueta UI plantilla Atria POS.
+  String get displayLabelAtriaPos => switch (this) {
+        SaleStatus.confirmada => 'Confirmada',
+        SaleStatus.anulada => 'Anulada',
+      };
+
+  static String displayLabelForApi(String value) {
+    try {
+      return fromApi(value).displayLabelAtriaPos;
+    } on ValidationFailure {
+      return value;
+    }
+  }
 }

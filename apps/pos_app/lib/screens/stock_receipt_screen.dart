@@ -359,7 +359,7 @@ class _StockReceiptScreenState extends State<StockReceiptScreen> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Companion WiFi — Ingreso'),
+        title: const Text('Escáner celular (Wi‑Fi) — Ingreso'),
         content: SizedBox(
           width: 320,
           child: SingleChildScrollView(

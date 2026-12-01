@@ -91,8 +91,8 @@ void main() {
     expect(saleIdLabel, findsOneWidget);
 
     final labelText = tester.widget<Text>(saleIdLabel).data!;
-    expect(labelText, startsWith('Venta (sale_id): '));
-    final saleId = labelText.replaceFirst('Venta (sale_id): ', '');
+    expect(labelText, startsWith('Código de venta: '));
+    final saleId = labelText.replaceFirst('Código de venta: ', '');
     expect(saleId.trim(), isNotEmpty);
 
     await tester.tap(find.byKey(const Key('checkout_copy_sale_id_button')));
@@ -103,6 +103,9 @@ void main() {
       find.byKey(const Key('checkout_sale_id_copied_snackbar')),
       findsOneWidget,
     );
-    expect(find.text('sale_id copiado al portapapeles.'), findsOneWidget);
+    expect(
+      find.text('Código de venta copiado al portapapeles.'),
+      findsOneWidget,
+    );
   });
 }

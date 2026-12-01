@@ -173,7 +173,7 @@ class _CompanionQrPanelState extends State<CompanionQrPanel> {
               const SizedBox(height: 8),
               Text(
                 'Escanee el QR con la cámara del celular. '
-                'Misma red Wi‑Fi o USB tethering.',
+                'Misma red Wi‑Fi o compartir internet por USB.',
                 key: const Key('companion_http_scan_hint'),
                 style: Theme.of(context).textTheme.bodySmall,
                 textAlign: TextAlign.center,

@@ -14,7 +14,7 @@ void main() {
         storeId: storeId,
         actorUserId: 'u_dueno',
         occurredAt: now,
-        summary: 'Preset retail_alimentos aplicado',
+        summary: 'Atajo «Alimentos» aplicado',
       ),
     );
     final audit = GetAuditTrail(
@@ -33,6 +33,6 @@ void main() {
     );
     expect(trail.items, hasLength(1));
     expect(trail.items.single.category, AuditCategory.configuracion);
-    expect(trail.items.single.summary, contains('retail_alimentos'));
+    expect(trail.items.single.summary, contains('Alimentos'));
   });
 }

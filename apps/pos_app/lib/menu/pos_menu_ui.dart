@@ -198,7 +198,7 @@ String menuLabelFor(PosMenuEntry entry) {
     PosMenuEntry.stockAdjust => 'Ajuste de stock',
     PosMenuEntry.stockReceipt => 'Ingreso existencias',
     PosMenuEntry.inventoryClose => 'Cierre inventario',
-    PosMenuEntry.stockInsights => 'Stock insights',
+    PosMenuEntry.stockInsights => 'Análisis de stock',
     PosMenuEntry.productCreate => 'Nuevo producto',
     PosMenuEntry.userManagement => 'Usuarios',
     PosMenuEntry.storeConfig => 'Configuración tienda',
