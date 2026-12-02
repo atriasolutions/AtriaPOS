@@ -15,6 +15,7 @@ import '../screens/product_exchange_screen.dart';
 import '../screens/shift_sales_screen.dart';
 import '../screens/stock_adjust_screen.dart';
 import '../screens/stock_insights_screen.dart';
+import '../screens/restock_suggestions_screen.dart';
 import '../screens/stock_receipt_screen.dart';
 import '../screens/options_screen.dart';
 import '../screens/pos_data_backup_screen.dart';
@@ -46,7 +47,8 @@ PosMenuCategory categoryFor(PosMenuEntry entry) {
     PosMenuEntry.stockAdjust ||
     PosMenuEntry.stockReceipt ||
     PosMenuEntry.inventoryClose ||
-    PosMenuEntry.stockInsights =>
+    PosMenuEntry.stockInsights ||
+    PosMenuEntry.restockSuggestions =>
       PosMenuCategory.inventario,
   PosMenuEntry.userManagement ||
     PosMenuEntry.storeConfig ||
@@ -123,6 +125,7 @@ IconData menuIconFor(PosMenuEntry entry) {
     PosMenuEntry.stockReceipt => Icons.move_to_inbox_outlined,
     PosMenuEntry.inventoryClose => Icons.inventory_2_outlined,
     PosMenuEntry.stockInsights => Icons.insights_outlined,
+    PosMenuEntry.restockSuggestions => Icons.playlist_add_check_outlined,
     PosMenuEntry.productCreate => Icons.add_box_outlined,
     PosMenuEntry.userManagement => Icons.people_outline,
     PosMenuEntry.storeConfig => Icons.storefront_outlined,
@@ -145,6 +148,7 @@ const posMenuDisplayOrder = <PosMenuEntry>[
   PosMenuEntry.stockReceipt,
   PosMenuEntry.inventoryClose,
   PosMenuEntry.stockInsights,
+  PosMenuEntry.restockSuggestions,
   PosMenuEntry.productCreate,
   PosMenuEntry.userManagement,
   PosMenuEntry.storeConfig,
@@ -177,6 +181,7 @@ String popupValueFor(PosMenuEntry entry) {
     PosMenuEntry.stockReceipt => 'stock_receipt',
     PosMenuEntry.inventoryClose => 'inventory_close',
     PosMenuEntry.stockInsights => 'stock_insights',
+    PosMenuEntry.restockSuggestions => 'restock_suggestions',
     PosMenuEntry.productCreate => 'product',
     PosMenuEntry.userManagement => 'users',
     PosMenuEntry.storeConfig => 'store_config',
@@ -199,6 +204,7 @@ String menuLabelFor(PosMenuEntry entry) {
     PosMenuEntry.stockReceipt => 'Ingreso existencias',
     PosMenuEntry.inventoryClose => 'Cierre inventario',
     PosMenuEntry.stockInsights => 'Análisis de stock',
+    PosMenuEntry.restockSuggestions => 'Lista de reposición',
     PosMenuEntry.productCreate => 'Nuevo producto',
     PosMenuEntry.userManagement => 'Usuarios',
     PosMenuEntry.storeConfig => 'Configuración tienda',
@@ -222,6 +228,8 @@ Key menuItemKeyFor(PosMenuEntry entry) {
     PosMenuEntry.stockReceipt => const Key('operation_menu_stock_receipt'),
     PosMenuEntry.inventoryClose => const Key('operation_menu_inventory_close'),
     PosMenuEntry.stockInsights => const Key('operation_menu_stock_insights'),
+    PosMenuEntry.restockSuggestions =>
+      const Key('operation_menu_restock_suggestions'),
     PosMenuEntry.productCreate => const Key('operation_menu_product'),
     PosMenuEntry.userManagement => const Key('operation_menu_users'),
     PosMenuEntry.storeConfig => const Key('operation_menu_store_config'),
@@ -252,6 +260,8 @@ Future<void> navigateForMenuEntry(
     PosMenuEntry.inventoryClose =>
       InventoryCloseScreen(composition: composition),
     PosMenuEntry.stockInsights => StockInsightsScreen(composition: composition),
+    PosMenuEntry.restockSuggestions =>
+      RestockSuggestionsScreen(composition: composition),
     PosMenuEntry.productCreate => ProductCreateScreen(composition: composition),
     PosMenuEntry.userManagement => UserListScreen(composition: composition),
     PosMenuEntry.storeConfig => StoreConfigScreen(composition: composition),

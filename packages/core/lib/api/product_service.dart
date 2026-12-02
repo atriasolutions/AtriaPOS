@@ -45,6 +45,8 @@ class ProductService {
         _search = SearchProducts(repository),
         _list = ListStoreProducts(repository, sessions),
         _listLowStockAlerts = ListLowStockAlerts(repository, sessions),
+        _listRestockSuggestions =
+            ListRestockSuggestions(repository, sessions),
         _listCategories = ListStoreProductCategories(categories, sessions),
         _createCategory = CreateStoreProductCategory(categories, sessions),
         _setCatalogHidden = SetProductCatalogHidden(repository, sessions),
@@ -62,6 +64,7 @@ class ProductService {
   final SearchProducts _search;
   final ListStoreProducts _list;
   final ListLowStockAlerts _listLowStockAlerts;
+  final ListRestockSuggestions _listRestockSuggestions;
   final ListStoreProductCategories _listCategories;
   final CreateStoreProductCategory _createCategory;
   final SetProductCatalogHidden _setCatalogHidden;
@@ -240,6 +243,46 @@ class ProductService {
                 ),
               )
               .toList(),
+        ),
+        statusCode: 200,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
+  Future<ApiResult<RestockSuggestionsResponse>> listRestockSuggestions(
+    StoreId storeId,
+  ) async {
+    try {
+      final snapshot = await _listRestockSuggestions(storeId);
+      return ApiSuccess(
+        RestockSuggestionsResponse(
+          asOf: snapshot.asOfUtc.toIso8601String(),
+          defaultLowStockThreshold: snapshot.defaultLowStockThreshold,
+          items: [
+            for (final i in snapshot.items)
+              RestockSuggestionItemResponse(
+                productId: i.productId,
+                name: i.name,
+                stock: i.stock,
+                lowStockThreshold: i.lowStockThreshold,
+                suggestedQty: i.suggestedQty,
+              ),
+          ],
         ),
         statusCode: 200,
       );

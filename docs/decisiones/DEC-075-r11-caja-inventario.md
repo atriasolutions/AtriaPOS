@@ -35,4 +35,4 @@ Programa activo: R11, slices 229–233. SII live / Kora siguen en [`20b`](../20b
 - [x] docs/16 (fila DEC-075)
 - [x] docs/34 plan y gate R11
 - [x] docs/10 filas 229–233
-- [x] docs/04 / 07 — hold (231) y void+lote (230); reposición en 232
+- [x] docs/04 / 07 — hold (231), void+lote (230), reposición (232)

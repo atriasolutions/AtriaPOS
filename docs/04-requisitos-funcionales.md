@@ -124,6 +124,7 @@ Umbral por producto o global (`lowStockThreshold` por producto o default tienda)
 
 - **RF-087 (SLICE-67):** consulta supervisor/dueño — listado bajo umbral y ranking; sin alerta persistente al cajero.
 - **R6 Ola 2 (DEC-071, SLICE-181/182):** estado **visible al operador** en venta u operación (badge o lista); mismo umbral efectivo que RF-087; sin duplicar ranking ni push omnicanal.
+- **SLICE-232 (DEC-075):** lista de reposición `suggestedQty = umbral − stock` (sin OC ni proveedor).
 
 Materializado hoy solo en RF-087; alertas push fuera de MVP.
 

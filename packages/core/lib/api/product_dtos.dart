@@ -187,3 +187,31 @@ class LowStockAlertsResponse {
   final int alertCount;
   final List<LowStockAlertItemResponse> items;
 }
+
+class RestockSuggestionItemResponse {
+  const RestockSuggestionItemResponse({
+    required this.productId,
+    required this.name,
+    required this.stock,
+    required this.lowStockThreshold,
+    required this.suggestedQty,
+  });
+
+  final String productId;
+  final String name;
+  final int stock;
+  final int lowStockThreshold;
+  final int suggestedQty;
+}
+
+class RestockSuggestionsResponse {
+  const RestockSuggestionsResponse({
+    required this.asOf,
+    required this.defaultLowStockThreshold,
+    required this.items,
+  });
+
+  final String asOf;
+  final int defaultLowStockThreshold;
+  final List<RestockSuggestionItemResponse> items;
+}

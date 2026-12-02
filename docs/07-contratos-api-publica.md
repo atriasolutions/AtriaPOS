@@ -1474,6 +1474,28 @@ Tras **checkout** exitoso, `CheckoutResponse.lowStockAlertsAfterSale` incluye al
 
 **SLICE-182 (UI):** `SaleScreen` — badge `sale_low_stock_alerts_button`, hoja `low_stock_alerts_sheet`, chip búsqueda `product_low_stock_badge_*`, diálogo post-venta `checkout_low_stock_alert_*`. Tests `low_stock_alerts_ui_e2e_test`.
 
+### `GET /v0/stores/{storeId}/products/restock-suggestions` (RF-022 ext., SLICE-232, DEC-075)
+
+Lista **pedir X** = `max(0, umbral efectivo − stock)`. **No** es orden de compra ni ficha de proveedor. Solo ítems con `suggestedQty` > 0. Permiso `consultarReportes`.
+
+```json
+{
+  "asOf": "2026-12-02T18:00:00.000Z",
+  "defaultLowStockThreshold": 5,
+  "items": [
+    {
+      "productId": "p1",
+      "name": "Pan",
+      "stock": 2,
+      "lowStockThreshold": 5,
+      "suggestedQty": 3
+    }
+  ]
+}
+```
+
+Orden: `suggestedQty` descendente, luego nombre. In-process: `ProductService.listRestockSuggestions`. UI: menú Operación **Lista de reposición**. Tests SC-232-*.
+
 ---
 
 ## API-015 — Terminal de pago (RF-099, SLICE-184)

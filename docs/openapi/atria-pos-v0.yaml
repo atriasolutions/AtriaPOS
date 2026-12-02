@@ -979,6 +979,30 @@ paths:
           description: NO_ENCONTRADO
         '409':
           description: CONFLICTO
+  /v0/stores/{storeId}/products/restock-suggestions:
+    get:
+      tags: [API-001]
+      operationId: get_v0_stores__storeId__products_restock_suggestions
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/products/restock-suggestions`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
   /v0/stores/{storeId}/products/search:
     get:
       tags: [API-001]

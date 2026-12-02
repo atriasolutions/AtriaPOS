@@ -49,7 +49,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 | ID | Tema | Límite (no salir) | RF | Esfuerzo |
 |----|------|-------------------|-----|----------|
 | B-1 | **Hold** (carro en espera) | Máx. 3/turno; etiqueta; **no** cotización; SLICE-231 ✅ | RF-030 ext. | Core + UI |
-| B-2 | **Lista de reposición** | Pedir ≈ max(0, umbral − stock); **sin** OC ni proveedor | RF-022 / RF-087 ext. (RF-111) | Core + UI |
+| B-2 | **Lista de reposición** | Pedir = umbral − stock; **sin** OC; SLICE-232 ✅ | RF-022 ext. | Core + UI |
 | B-3 | **PLU corto** interno | Campo opcional + búsqueda local; no catálogo global | RF-010/011 ext. | Core + UI |
 | B-4 | Cliente habitual **factura** | Extender `InvoiceCustomer`; RUT/nombre; **sin** saldo ni historial loyalty | API factura existente | Core + UI |
 | B-5 | **Margen por producto** | `costClp`; reporte supervisor; sin BI | RF-061 [S] | Core + UI |
