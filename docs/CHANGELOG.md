@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-219: Stock por lote — `ProductLotStockRepository`, ingreso actualiza saldo, `listProductLotStock`, Drift v34; SC-219-*.
 - SLICE-218: Peso/dimensiones informativos — `SetProductPhysicalSpecs`, Drift v33, API RF-109; SC-218-*.
 - SLICE-217: UI foto SKU — ficha/alta/Vender, `ProductPhotoView`, selector archivo; `ProductSearchItem.photoLocalPath`; SC-217-UI.
 - SLICE-216: Foto producto local — `ProductPhotoStorage`, `SetProductPhoto`, Drift v32, API photo, runbook; SC-216-*.

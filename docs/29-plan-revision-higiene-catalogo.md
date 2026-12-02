@@ -1,7 +1,7 @@
 # 29 — Revisión R9 · Higiene, catálogo P2 y plataforma
 
 **Estado:** Gate A ✅ (211–213); Gate B doc ✅ (215). Código activo **216+**. SLICE-214 N/A.  
-**Próximo código:** SLICE-219 (stock por lote).  
+**Próximo código:** SLICE-220 (FEFO checkout).  
 **Gate B:** [`30-gate-catalogo-p2.md`](30-gate-catalogo-p2.md).  
 **Acta inventario:** 2026-12-02 (actualizada gate 215).
 
@@ -60,7 +60,7 @@ Matriz discovery: [`26-discovery-negocio-barrio.md`](26-discovery-negocio-barrio
 | 216 | SLICE-216 | Core | Foto local por SKU | RF-108 | SC-216-* ✅ |
 | 217 | SLICE-217 | POS | Foto en alta y Vender | RF-108 | SC-217-UI ✅ |
 | 218 | SLICE-218 | Core | Peso/dimensiones (datos; sin venta por kg) | RF-109 | SC-218-* ✅ |
-| 219 | SLICE-219 | Core | Stock por lote | RF-085 ext. | SC-219-* |
+| 219 | SLICE-219 | Core | Stock por lote | RF-085 ext. | SC-219-* ✅ |
 | 220 | SLICE-220 | Core | FEFO en checkout | RF-085 ext. | SC-220-* |
 
 **DEC-009 (enmienda SLICE-215):** stock en unidades enteras; peso solo informativo en ficha; cobro no por kg.

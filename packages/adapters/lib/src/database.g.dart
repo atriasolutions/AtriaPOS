@@ -12030,6 +12030,375 @@ class StoreProductCategoriesCompanion
   }
 }
 
+class $ProductLotBalancesTable extends ProductLotBalances
+    with TableInfo<$ProductLotBalancesTable, ProductLotBalanceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProductLotBalancesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<String> productId = GeneratedColumn<String>(
+    'product_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lotRefMeta = const VerificationMeta('lotRef');
+  @override
+  late final GeneratedColumn<String> lotRef = GeneratedColumn<String>(
+    'lot_ref',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quantityMeta = const VerificationMeta(
+    'quantity',
+  );
+  @override
+  late final GeneratedColumn<int> quantity = GeneratedColumn<int>(
+    'quantity',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lotExpiryMeta = const VerificationMeta(
+    'lotExpiry',
+  );
+  @override
+  late final GeneratedColumn<String> lotExpiry = GeneratedColumn<String>(
+    'lot_expiry',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    storeId,
+    productId,
+    lotRef,
+    quantity,
+    lotExpiry,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'product_lot_balances';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProductLotBalanceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storeIdMeta);
+    }
+    if (data.containsKey('product_id')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('lot_ref')) {
+      context.handle(
+        _lotRefMeta,
+        lotRef.isAcceptableOrUnknown(data['lot_ref']!, _lotRefMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lotRefMeta);
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(
+        _quantityMeta,
+        quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_quantityMeta);
+    }
+    if (data.containsKey('lot_expiry')) {
+      context.handle(
+        _lotExpiryMeta,
+        lotExpiry.isAcceptableOrUnknown(data['lot_expiry']!, _lotExpiryMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {storeId, productId, lotRef};
+  @override
+  ProductLotBalanceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProductLotBalanceRow(
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      )!,
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_id'],
+      )!,
+      lotRef: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lot_ref'],
+      )!,
+      quantity: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity'],
+      )!,
+      lotExpiry: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lot_expiry'],
+      ),
+    );
+  }
+
+  @override
+  $ProductLotBalancesTable createAlias(String alias) {
+    return $ProductLotBalancesTable(attachedDatabase, alias);
+  }
+}
+
+class ProductLotBalanceRow extends DataClass
+    implements Insertable<ProductLotBalanceRow> {
+  final String storeId;
+  final String productId;
+  final String lotRef;
+  final int quantity;
+  final String? lotExpiry;
+  const ProductLotBalanceRow({
+    required this.storeId,
+    required this.productId,
+    required this.lotRef,
+    required this.quantity,
+    this.lotExpiry,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['store_id'] = Variable<String>(storeId);
+    map['product_id'] = Variable<String>(productId);
+    map['lot_ref'] = Variable<String>(lotRef);
+    map['quantity'] = Variable<int>(quantity);
+    if (!nullToAbsent || lotExpiry != null) {
+      map['lot_expiry'] = Variable<String>(lotExpiry);
+    }
+    return map;
+  }
+
+  ProductLotBalancesCompanion toCompanion(bool nullToAbsent) {
+    return ProductLotBalancesCompanion(
+      storeId: Value(storeId),
+      productId: Value(productId),
+      lotRef: Value(lotRef),
+      quantity: Value(quantity),
+      lotExpiry: lotExpiry == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lotExpiry),
+    );
+  }
+
+  factory ProductLotBalanceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProductLotBalanceRow(
+      storeId: serializer.fromJson<String>(json['storeId']),
+      productId: serializer.fromJson<String>(json['productId']),
+      lotRef: serializer.fromJson<String>(json['lotRef']),
+      quantity: serializer.fromJson<int>(json['quantity']),
+      lotExpiry: serializer.fromJson<String?>(json['lotExpiry']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'storeId': serializer.toJson<String>(storeId),
+      'productId': serializer.toJson<String>(productId),
+      'lotRef': serializer.toJson<String>(lotRef),
+      'quantity': serializer.toJson<int>(quantity),
+      'lotExpiry': serializer.toJson<String?>(lotExpiry),
+    };
+  }
+
+  ProductLotBalanceRow copyWith({
+    String? storeId,
+    String? productId,
+    String? lotRef,
+    int? quantity,
+    Value<String?> lotExpiry = const Value.absent(),
+  }) => ProductLotBalanceRow(
+    storeId: storeId ?? this.storeId,
+    productId: productId ?? this.productId,
+    lotRef: lotRef ?? this.lotRef,
+    quantity: quantity ?? this.quantity,
+    lotExpiry: lotExpiry.present ? lotExpiry.value : this.lotExpiry,
+  );
+  ProductLotBalanceRow copyWithCompanion(ProductLotBalancesCompanion data) {
+    return ProductLotBalanceRow(
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      productId: data.productId.present ? data.productId.value : this.productId,
+      lotRef: data.lotRef.present ? data.lotRef.value : this.lotRef,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+      lotExpiry: data.lotExpiry.present ? data.lotExpiry.value : this.lotExpiry,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductLotBalanceRow(')
+          ..write('storeId: $storeId, ')
+          ..write('productId: $productId, ')
+          ..write('lotRef: $lotRef, ')
+          ..write('quantity: $quantity, ')
+          ..write('lotExpiry: $lotExpiry')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(storeId, productId, lotRef, quantity, lotExpiry);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProductLotBalanceRow &&
+          other.storeId == this.storeId &&
+          other.productId == this.productId &&
+          other.lotRef == this.lotRef &&
+          other.quantity == this.quantity &&
+          other.lotExpiry == this.lotExpiry);
+}
+
+class ProductLotBalancesCompanion
+    extends UpdateCompanion<ProductLotBalanceRow> {
+  final Value<String> storeId;
+  final Value<String> productId;
+  final Value<String> lotRef;
+  final Value<int> quantity;
+  final Value<String?> lotExpiry;
+  final Value<int> rowid;
+  const ProductLotBalancesCompanion({
+    this.storeId = const Value.absent(),
+    this.productId = const Value.absent(),
+    this.lotRef = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.lotExpiry = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProductLotBalancesCompanion.insert({
+    required String storeId,
+    required String productId,
+    required String lotRef,
+    required int quantity,
+    this.lotExpiry = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : storeId = Value(storeId),
+       productId = Value(productId),
+       lotRef = Value(lotRef),
+       quantity = Value(quantity);
+  static Insertable<ProductLotBalanceRow> custom({
+    Expression<String>? storeId,
+    Expression<String>? productId,
+    Expression<String>? lotRef,
+    Expression<int>? quantity,
+    Expression<String>? lotExpiry,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (storeId != null) 'store_id': storeId,
+      if (productId != null) 'product_id': productId,
+      if (lotRef != null) 'lot_ref': lotRef,
+      if (quantity != null) 'quantity': quantity,
+      if (lotExpiry != null) 'lot_expiry': lotExpiry,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProductLotBalancesCompanion copyWith({
+    Value<String>? storeId,
+    Value<String>? productId,
+    Value<String>? lotRef,
+    Value<int>? quantity,
+    Value<String?>? lotExpiry,
+    Value<int>? rowid,
+  }) {
+    return ProductLotBalancesCompanion(
+      storeId: storeId ?? this.storeId,
+      productId: productId ?? this.productId,
+      lotRef: lotRef ?? this.lotRef,
+      quantity: quantity ?? this.quantity,
+      lotExpiry: lotExpiry ?? this.lotExpiry,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (productId.present) {
+      map['product_id'] = Variable<String>(productId.value);
+    }
+    if (lotRef.present) {
+      map['lot_ref'] = Variable<String>(lotRef.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<int>(quantity.value);
+    }
+    if (lotExpiry.present) {
+      map['lot_expiry'] = Variable<String>(lotExpiry.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductLotBalancesCompanion(')
+          ..write('storeId: $storeId, ')
+          ..write('productId: $productId, ')
+          ..write('lotRef: $lotRef, ')
+          ..write('quantity: $quantity, ')
+          ..write('lotExpiry: $lotExpiry, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -12068,6 +12437,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $ShiftCashMovementsTable(this);
   late final $StoreProductCategoriesTable storeProductCategories =
       $StoreProductCategoriesTable(this);
+  late final $ProductLotBalancesTable productLotBalances =
+      $ProductLotBalancesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -12094,6 +12465,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     storeConfigEvents,
     shiftCashMovements,
     storeProductCategories,
+    productLotBalances,
   ];
 }
 
@@ -18237,6 +18609,230 @@ typedef $$StoreProductCategoriesTableProcessedTableManager =
       StoreProductCategoryRow,
       PrefetchHooks Function()
     >;
+typedef $$ProductLotBalancesTableCreateCompanionBuilder =
+    ProductLotBalancesCompanion Function({
+      required String storeId,
+      required String productId,
+      required String lotRef,
+      required int quantity,
+      Value<String?> lotExpiry,
+      Value<int> rowid,
+    });
+typedef $$ProductLotBalancesTableUpdateCompanionBuilder =
+    ProductLotBalancesCompanion Function({
+      Value<String> storeId,
+      Value<String> productId,
+      Value<String> lotRef,
+      Value<int> quantity,
+      Value<String?> lotExpiry,
+      Value<int> rowid,
+    });
+
+class $$ProductLotBalancesTableFilterComposer
+    extends Composer<_$AppDatabase, $ProductLotBalancesTable> {
+  $$ProductLotBalancesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get productId => $composableBuilder(
+    column: $table.productId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lotRef => $composableBuilder(
+    column: $table.lotRef,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quantity => $composableBuilder(
+    column: $table.quantity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lotExpiry => $composableBuilder(
+    column: $table.lotExpiry,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ProductLotBalancesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProductLotBalancesTable> {
+  $$ProductLotBalancesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get productId => $composableBuilder(
+    column: $table.productId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lotRef => $composableBuilder(
+    column: $table.lotRef,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quantity => $composableBuilder(
+    column: $table.quantity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lotExpiry => $composableBuilder(
+    column: $table.lotExpiry,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ProductLotBalancesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProductLotBalancesTable> {
+  $$ProductLotBalancesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get storeId =>
+      $composableBuilder(column: $table.storeId, builder: (column) => column);
+
+  GeneratedColumn<String> get productId =>
+      $composableBuilder(column: $table.productId, builder: (column) => column);
+
+  GeneratedColumn<String> get lotRef =>
+      $composableBuilder(column: $table.lotRef, builder: (column) => column);
+
+  GeneratedColumn<int> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  GeneratedColumn<String> get lotExpiry =>
+      $composableBuilder(column: $table.lotExpiry, builder: (column) => column);
+}
+
+class $$ProductLotBalancesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProductLotBalancesTable,
+          ProductLotBalanceRow,
+          $$ProductLotBalancesTableFilterComposer,
+          $$ProductLotBalancesTableOrderingComposer,
+          $$ProductLotBalancesTableAnnotationComposer,
+          $$ProductLotBalancesTableCreateCompanionBuilder,
+          $$ProductLotBalancesTableUpdateCompanionBuilder,
+          (
+            ProductLotBalanceRow,
+            BaseReferences<
+              _$AppDatabase,
+              $ProductLotBalancesTable,
+              ProductLotBalanceRow
+            >,
+          ),
+          ProductLotBalanceRow,
+          PrefetchHooks Function()
+        > {
+  $$ProductLotBalancesTableTableManager(
+    _$AppDatabase db,
+    $ProductLotBalancesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProductLotBalancesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProductLotBalancesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProductLotBalancesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> storeId = const Value.absent(),
+                Value<String> productId = const Value.absent(),
+                Value<String> lotRef = const Value.absent(),
+                Value<int> quantity = const Value.absent(),
+                Value<String?> lotExpiry = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProductLotBalancesCompanion(
+                storeId: storeId,
+                productId: productId,
+                lotRef: lotRef,
+                quantity: quantity,
+                lotExpiry: lotExpiry,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String storeId,
+                required String productId,
+                required String lotRef,
+                required int quantity,
+                Value<String?> lotExpiry = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProductLotBalancesCompanion.insert(
+                storeId: storeId,
+                productId: productId,
+                lotRef: lotRef,
+                quantity: quantity,
+                lotExpiry: lotExpiry,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProductLotBalancesTable, ProductLotBalanceRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ProductLotBalancesTable,
+                    ProductLotBalanceRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProductLotBalancesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProductLotBalancesTable,
+      ProductLotBalanceRow,
+      $$ProductLotBalancesTableFilterComposer,
+      $$ProductLotBalancesTableOrderingComposer,
+      $$ProductLotBalancesTableAnnotationComposer,
+      $$ProductLotBalancesTableCreateCompanionBuilder,
+      $$ProductLotBalancesTableUpdateCompanionBuilder,
+      (
+        ProductLotBalanceRow,
+        BaseReferences<
+          _$AppDatabase,
+          $ProductLotBalancesTable,
+          ProductLotBalanceRow
+        >,
+      ),
+      ProductLotBalanceRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -18286,4 +18882,6 @@ class $AppDatabaseManager {
         _db,
         _db.storeProductCategories,
       );
+  $$ProductLotBalancesTableTableManager get productLotBalances =>
+      $$ProductLotBalancesTableTableManager(_db, _db.productLotBalances);
 }

@@ -59,6 +59,28 @@ void main() {
     expect(data.lotRef, 'L-1');
   });
 
+  test('SC-219-API lista saldos por lote tras ingreso', () async {
+    final productId = await createPan();
+    await inventoryService.recordStockReceipt(
+      storeId,
+      productId,
+      const StockReceiptRequest(
+        quantity: 6,
+        guideRef: 'GD-2',
+        lotRef: 'L-219',
+        lotExpiry: '2028-01-01T00:00:00.000Z',
+      ),
+    );
+    final lots = await inventoryService.listProductLotStock(storeId, productId);
+    expect(lots, isA<ApiSuccess<ListProductLotStockResponse>>());
+    final items =
+        (lots as ApiSuccess<ListProductLotStockResponse>).data.items;
+    expect(items, hasLength(1));
+    expect(items.first.lotRef, 'L-219');
+    expect(items.first.quantity, 6);
+    expect(items.first.lotExpiry, isNotNull);
+  });
+
   test('SC-085-05 adjustments RECEPCION → 400', () async {
     final productId = await createPan();
     final result = await inventoryService.adjustStock(

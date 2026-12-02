@@ -38,6 +38,7 @@ export 'receipt_document.dart';
 export 'product.dart';
 export 'product_photo_policy.dart';
 export 'product_physical_specs.dart';
+export 'product_lot_balance.dart';
 export 'product_sales_rank.dart';
 export 'top_sales_period_policy.dart';
 export 'product_qr.dart';

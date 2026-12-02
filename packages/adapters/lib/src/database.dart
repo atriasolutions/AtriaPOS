@@ -68,6 +68,18 @@ class Products extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+@DataClassName('ProductLotBalanceRow')
+class ProductLotBalances extends Table {
+  TextColumn get storeId => text().named('store_id')();
+  TextColumn get productId => text().named('product_id')();
+  TextColumn get lotRef => text().named('lot_ref')();
+  IntColumn get quantity => integer()();
+  TextColumn get lotExpiry => text().named('lot_expiry').nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {storeId, productId, lotRef};
+}
+
 @DataClassName('StockMovementRow')
 class StockMovements extends Table {
   TextColumn get id => text()();
@@ -380,12 +392,13 @@ class DteFolioCounters extends Table {
   StoreConfigEvents,
   ShiftCashMovements,
   StoreProductCategories,
+  ProductLotBalances,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 33;
+  int get schemaVersion => 34;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -591,6 +604,9 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
             await m.addColumn(products, products.lengthCm);
             await m.addColumn(products, products.widthCm);
             await m.addColumn(products, products.heightCm);
+          }
+          if (from < 34) {
+            await m.createTable(productLotBalances);
           }
         },
       );

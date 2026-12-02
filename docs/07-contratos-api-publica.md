@@ -142,6 +142,27 @@ Requiere `configurarCatalogo`. Campos opcionales informativos (DEC-009-R9): gram
 
 ---
 
+### `GET /v0/stores/{storeId}/products/{productId}/lot-stock` (RF-085 ext., SLICE-219)
+
+Requiere `consultarStock`. Saldos vigentes por lote (`quantity` > 0), orden **FEFO** (caducidad ascendente).
+
+**Response 200** — `ListProductLotStockResponse`:
+
+```json
+{
+  "productId": "prod_01",
+  "items": [
+    { "lotRef": "L-EARLY", "quantity": 6, "lotExpiry": "2027-03-01T00:00:00.000Z" }
+  ]
+}
+```
+
+Actualizado en cada `recordStockReceipt` / confirm scan con `lotRef` no vacío. SLICE-220 consumirá estos saldos en checkout.
+
+**Tests:** SC-219-* en `product_lot_stock_test.dart`, `stock_receipt_api_test.dart`, `drift_product_lot_stock_test.dart`.
+
+---
+
 ### `GET /v0/stores/{storeId}/products` (RF-091, SLICE-79)
 
 Lista catálogo de la tienda con stock (solo lectura).

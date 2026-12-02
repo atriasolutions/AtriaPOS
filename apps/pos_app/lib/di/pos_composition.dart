@@ -174,6 +174,7 @@ class PosComposition {
     final products = DriftProductRepository(db);
     final sales = DriftSaleRepository(db);
     final movements = DriftStockMovementRepository(db);
+    final productLotStock = DriftProductLotStockRepository(db);
     final shifts = DriftShiftRepository(db);
     final shiftCashMovements = DriftShiftCashMovementRepository(db);
     final collaborators = DriftCollaboratorRepository(db);
@@ -294,6 +295,7 @@ class PosComposition {
         storeRepository: storeRepo,
         productRepository: products,
         stockMovementRepository: movements,
+        productLotStockRepository: productLotStock,
         shiftRepository: shifts,
         saleRepository: sales,
         inventoryCloseRepository: DriftInventoryCloseRepository(db),
@@ -304,6 +306,7 @@ class PosComposition {
         scanSessions: scanSessions,
         products: products,
         stockMovements: movements,
+        productLotStockRepository: productLotStock,
         shiftRepository: shifts,
         saleRepository: sales,
         inventoryCloseRepository: DriftInventoryCloseRepository(db),

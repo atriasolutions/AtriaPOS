@@ -9,6 +9,7 @@ class InventoryService {
     StoreRepository? storeRepository,
     ProductRepository? productRepository,
     StockMovementRepository? stockMovementRepository,
+    ProductLotStockRepository? productLotStockRepository,
     ShiftRepository? shiftRepository,
     SaleRepository? saleRepository,
     InventoryCloseRepository? inventoryCloseRepository,
@@ -18,6 +19,8 @@ class InventoryService {
     final products = productRepository ?? InMemoryProductRepository();
     final movements =
         stockMovementRepository ?? InMemoryStockMovementRepository();
+    final lotStock =
+        productLotStockRepository ?? InMemoryProductLotStockRepository();
     final shifts = shiftRepository ?? InMemoryShiftRepository();
     final sales = saleRepository ?? InMemorySaleRepository();
     final inventoryCloses =
@@ -27,10 +30,12 @@ class InventoryService {
     final adjustStock = AdjustStock(products, movements, sessions);
     final listReceiptHistory =
         ListProductReceiptHistory(products, movements, sessions);
+    final listLotStock = ListProductLotStock(products, lotStock, sessions);
     return InventoryService._(
       stores,
       products,
       movements,
+      lotStock,
       sessions,
       adjustStock,
       GetInventoryClosePreview(shifts, products, sales, sessions),
@@ -43,6 +48,7 @@ class InventoryService {
         sessions,
       ),
       listReceiptHistory,
+      listLotStock,
     );
   }
 
@@ -50,11 +56,13 @@ class InventoryService {
     StoreRepository stores,
     ProductRepository products,
     StockMovementRepository movements,
+    ProductLotStockRepository lotStock,
     SessionProvider sessions,
     AdjustStock adjustStock,
     GetInventoryClosePreview getPreview,
     CloseInventory closeInventory,
     ListProductReceiptHistory listReceiptHistory,
+    ListProductLotStock listLotStock,
   )   : _getStock = GetProductStock(products),
         _adjustStock = adjustStock,
         _recordStockReceipt = RecordStockReceipt(
@@ -62,10 +70,12 @@ class InventoryService {
           products,
           movements,
           sessions,
+          lotStock,
         ),
         _getInventoryClosePreview = getPreview,
         _closeInventory = closeInventory,
-        _listReceiptHistory = listReceiptHistory;
+        _listReceiptHistory = listReceiptHistory,
+        _listLotStock = listLotStock;
 
   final GetProductStock _getStock;
   final AdjustStock _adjustStock;
@@ -73,6 +83,7 @@ class InventoryService {
   final GetInventoryClosePreview _getInventoryClosePreview;
   final CloseInventory _closeInventory;
   final ListProductReceiptHistory _listReceiptHistory;
+  final ListProductLotStock _listLotStock;
 
   Future<ApiResult<ListProductReceiptHistoryResponse>> listProductReceiptHistory(
     StoreId storeId,
@@ -167,6 +178,50 @@ class InventoryService {
       return ApiFailure(
         ApiErrorBody(code: e.code, message: e.message),
         statusCode: 400,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
+  Future<ApiResult<ListProductLotStockResponse>> listProductLotStock(
+    StoreId storeId,
+    ProductId productId,
+  ) async {
+    try {
+      final items = await _listLotStock(storeId, productId);
+      return ApiSuccess(
+        ListProductLotStockResponse(
+          productId: productId,
+          items: items
+              .map(
+                (i) => ProductLotStockItemResponse(
+                  lotRef: i.lotRef,
+                  quantity: i.quantity,
+                  lotExpiry: i.lotExpiry?.toIso8601String(),
+                ),
+              )
+              .toList(),
+        ),
+        statusCode: 200,
       );
     } on NotFoundFailure catch (e) {
       return ApiFailure(

@@ -10,6 +10,7 @@ class ScanSessionService {
     ScanSessionRepository? scanSessions,
     ProductRepository? products,
     StockMovementRepository? stockMovements,
+    ProductLotStockRepository? productLotStockRepository,
     ShiftRepository? shiftRepository,
     SaleRepository? saleRepository,
     InventoryCloseRepository? inventoryCloseRepository,
@@ -19,13 +20,16 @@ class ScanSessionService {
     final sessions = scanSessions ?? InMemoryScanSessionRepository();
     final prods = products ?? InMemoryProductRepository();
     final movements = stockMovements ?? InMemoryStockMovementRepository();
+    final lotStock =
+        productLotStockRepository ?? InMemoryProductLotStockRepository();
     final shifts = shiftRepository ?? InMemoryShiftRepository();
     final sales = saleRepository ?? InMemorySaleRepository();
     final inventoryCloses =
         inventoryCloseRepository ?? InMemoryInventoryCloseRepository();
     final provider =
         sessionProvider ?? InMemorySessionProvider.supervisor();
-    final recordReceipt = RecordStockReceipt(stores, prods, movements, provider);
+    final recordReceipt =
+        RecordStockReceipt(stores, prods, movements, provider, lotStock);
     final adjustStock = AdjustStock(prods, movements, provider);
     final closeInventory = CloseInventory(
       shifts,

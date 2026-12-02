@@ -26,6 +26,28 @@ class ListProductReceiptHistoryResponse {
   final List<ProductReceiptHistoryItemResponse> items;
 }
 
+class ProductLotStockItemResponse {
+  const ProductLotStockItemResponse({
+    required this.lotRef,
+    required this.quantity,
+    this.lotExpiry,
+  });
+
+  final String lotRef;
+  final int quantity;
+  final String? lotExpiry;
+}
+
+class ListProductLotStockResponse {
+  const ListProductLotStockResponse({
+    required this.productId,
+    required this.items,
+  });
+
+  final String productId;
+  final List<ProductLotStockItemResponse> items;
+}
+
 class StockResponse {
   const StockResponse({
     required this.productId,

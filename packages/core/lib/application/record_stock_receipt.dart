@@ -1,5 +1,7 @@
 import '../domain/domain.dart';
 import 'auth_helpers.dart';
+import 'in_memory_product_lot_stock_repository.dart';
+import 'ports/product_lot_stock_repository.dart';
 import 'ports/product_repository.dart';
 import 'ports/session_provider.dart';
 import 'ports/stock_movement_repository.dart';
@@ -44,13 +46,15 @@ class RecordStockReceipt {
     this._stores,
     this._products,
     this._movements,
-    this._sessions,
-  );
+    this._sessions, [
+    ProductLotStockRepository? lotStock,
+  ]) : _lotStock = lotStock ?? InMemoryProductLotStockRepository();
 
   final StoreRepository _stores;
   final ProductRepository _products;
   final StockMovementRepository _movements;
   final SessionProvider _sessions;
+  final ProductLotStockRepository _lotStock;
 
   Future<RecordStockReceiptResult> call(RecordStockReceiptInput input) async {
     final session = requireActiveSession(_sessions);
@@ -112,6 +116,15 @@ class RecordStockReceipt {
     final updated = product.applyStockDelta(input.quantity);
     await _products.save(updated);
     await _movements.save(movement);
+    if (lotRef.isNotEmpty) {
+      await _lotStock.applyReceiptIncrement(
+        storeId: input.storeId,
+        productId: input.productId,
+        lotRef: lotRef,
+        quantity: input.quantity,
+        lotExpiry: lotExpiry,
+      );
+    }
 
     return RecordStockReceiptResult(
       productId: updated.id,
