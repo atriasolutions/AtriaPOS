@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-222: OpenAPI v0 desde doc 07 — `docs/openapi/atria-pos-v0.yaml`, build/check scripts, CI; DEC-037; SC-222-*.
 - SLICE-221: Gate plataforma DEC-026 — doc 31, DEC-026-plataforma-r9, RNF-003, runbook Windows; SC-221-DOC.
 - SLICE-220: FEFO en checkout — `applySaleConsumptionFefo`, movimientos por lote, validación stock lote; SC-220-*.
 - SLICE-219: Stock por lote — `ProductLotStockRepository`, ingreso actualiza saldo, `listProductLotStock`, Drift v34; SC-219-*.

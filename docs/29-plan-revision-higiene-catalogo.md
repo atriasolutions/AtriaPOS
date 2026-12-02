@@ -1,7 +1,7 @@
 # 29 — Revisión R9 · Higiene, catálogo P2 y plataforma
 
-**Estado:** Gate A ✅; Gate B ✅ (210–220); Gate C doc **221** ✅. SLICE-214 N/A.  
-**Próximo código:** SLICE-222 (OpenAPI, DEC-037).  
+**Estado:** Gate A ✅; Gate B ✅ (210–220); **Gate C ✅** (221–222). SLICE-214 N/A. R9 hygiene cerrado en doc 10.  
+**Próximo código:** fuera de R9 (programa fiscal doc 20b) salvo mantenimiento.  
 **Gate B:** [`30-gate-catalogo-p2.md`](30-gate-catalogo-p2.md). **Gate C:** [`31-gate-plataforma-r9.md`](31-gate-plataforma-r9.md).  
 **Acta inventario:** 2026-12-02 (actualizada gate 215).
 
@@ -33,7 +33,7 @@ R8 Olas 2–3 de [`28-plan-revision-operacion-tienda.md`](28-plan-revision-opera
 |--------|-----------|--------|
 | Gate A | 211–213 ✅ | 214 N/A (DEC-038) |
 | Gate B | 215–220 ✅ | Ver doc 30 |
-| Gate C | 221 ✅ · 222 pendiente | DEC-026 + OpenAPI |
+| Gate C | 221–222 ✅ | DEC-026 + OpenAPI |
 | Ops | Push 3 commits | Solo a pedido |
 | Tests | e2e HID | No bloquea (sin hardware) |
 | Parqueado | Impresora/HID/BLE, Transbank live, SII/Kora, fiado, RF-013, pesables | DEC-030/031 abiertas |
@@ -70,7 +70,7 @@ Matriz discovery: [`26-discovery-negocio-barrio.md`](26-discovery-negocio-barrio
 | # | Slice | Capa | Entregable | DEC | DoD |
 |---|-------|------|------------|-----|-----|
 | 221 | SLICE-221 | Docs | Windows POS canónico; companion móvil | DEC-026 | SC-221-DOC ✅ |
-| 222 | SLICE-222 | Ops | OpenAPI desde contrato 07 | DEC-037 | SC-222-* |
+| 222 | SLICE-222 | Ops | OpenAPI desde contrato 07 | DEC-037 | SC-222-* ✅ |
 
 DEC-030 (orden cobro vs DTE) y DEC-031 (Kora) quedan con programa fiscal (doc 20b).
 

@@ -43,7 +43,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-034 | P0 | Inyección dependencias core | ✅ | [DEC-ui-slice6](decisiones/DEC-ui-slice6.md) + [DEC-005](decisiones/DEC-005-api-in-process.md) | SLICE-7 |
 | DEC-035 | P1 | Soft delete productos | ✅ | [R9 soft delete](decisiones/DEC-035-018-r9.md) | SLICE-211–212 |
 | DEC-036 | P1 | Backup ZIP local + restore | ✅ | [R8 backup](decisiones/DEC-027-028-036-r8.md) | SLICE-207–208 |
-| DEC-037 | P2 | OpenAPI desde contrato 07 | ✅ | [R9 OpenAPI](decisiones/DEC-026-037-r9.md) | SLICE-222 |
+| DEC-037 | P2 | OpenAPI desde contrato 07 | ✅ | [DEC-037 R9](decisiones/DEC-037-openapi-r9.md) | SLICE-222 ✅ |
 | DEC-038 | P1 | Auditoría campos mínimos | ✅ | [Checklist R9](decisiones/DEC-038-auditoria-r9.md) | SLICE-214 N/A |
 | DEC-039 | P0 | DEC ya en Gate 1 (D1–D7) | ✅ | 12, 14 | — |
 | DEC-040 | P3 | Multi-tienda un dispositivo | ⏸ | — | F7 |

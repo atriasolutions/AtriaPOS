@@ -176,7 +176,7 @@ Códigos error: `VALIDACION`, `STOCK_INSUFICIENTE`, `TURNO_CERRADO`, `PENDIENTE_
 | `slice_01_catalogo.md` | `test/acceptance/` | Por crear (SLICE-1) |
 | `docs/CHANGELOG.md` | docs | Por crear (SLICE-0) |
 | Matriz RF↔pantallas UI | nuevo o anexo 04 | No existe |
-| OpenAPI machine-readable | export desde 07 | No existe |
+| OpenAPI machine-readable | `docs/openapi/atria-pos-v0.yaml` | SLICE-222 ✅ |
 
 ---
 

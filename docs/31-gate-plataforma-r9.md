@@ -1,6 +1,6 @@
 # 31 — Gate plataforma R9 (Gate C, slice 221)
 
-**Estado:** 221 ✅ · **222** pendiente (OpenAPI).  
+**Estado:** Gate C **221–222** ✅.  
 **Prerrequisito:** Gate B código 216–220 ✅ ([`30-gate-catalogo-p2.md`](30-gate-catalogo-p2.md)).  
 **Plan madre:** [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md).
 
@@ -29,7 +29,8 @@ Fijar **dónde corre el POS** y **dónde corre el companion** en R9, sin ambigü
 - [x] Doc 31 (este archivo) y fila 221 ✅ en doc 10.
 - [x] RNF-003 acotado a DEC-026.
 - [x] Runbook Windows piloto.
-- [x] Próximo slice documentado: **222**.
+- [x] OpenAPI DEC-037 (`docs/openapi`, scripts check + CI).
+- [x] Gate C R9 cerrado.
 
 ## Referencias
 

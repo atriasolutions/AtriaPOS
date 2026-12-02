@@ -1,0 +1,1554 @@
+openapi: 3.0.3
+info:
+  title: Atria POS API pública
+  description: |
+    Derivado de docs/07-contratos-api-publica.md. Fuente legible humana doc 07;
+    este archivo es contrato machine-readable (DEC-037). API in-process en MVP.
+  version: v0
+  contact:
+    name: Atria Solutions SpA
+externalDocs:
+  description: Contrato canónico (markdown)
+  url: ../07-contratos-api-publica.md
+servers:
+  - url: http://127.0.0.1:8765
+    description: Companion LAN embebido en pos_app (DEC-026)
+  - url: in-process://core
+    description: Servicios Dart in-process (MVP)
+tags:
+  - name: API-001
+    description: Productos
+  - name: API-002
+    description: Carro y venta
+  - name: API-003
+    description: Turno y cierre
+  - name: API-004
+    description: Inventario
+  - name: API-005
+    description: Cola DTE
+  - name: API-006
+    description: Autenticación
+  - name: API-007
+    description: Tienda
+  - name: API-008
+    description: Reportes
+  - name: API-009
+    description: Auditoría
+  - name: API-010
+    description: Certificado fiscal
+  - name: API-011
+    description: Colaboradores
+  - name: API-012
+    description: Movimientos efectivo
+  - name: API-013
+    description: Export CSV
+  - name: API-014
+    description: Alertas stock
+  - name: API-015
+    description: Terminal y Transbank sandbox
+  - name: Companion
+    description: RF-098 LAN
+paths:
+  /c/{pairingCode}:
+    get:
+      tags: [Companion]
+      operationId: get_c__pairingCode
+      summary: Ver doc 07 — `GET /c/{pairingCode}`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /companion/atria-ca.pem:
+    get:
+      tags: [Companion]
+      operationId: get_companion_atria_ca.pem
+      summary: Ver doc 07 — `GET /companion/atria-ca.pem`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /companion/instalar-certificado:
+    get:
+      tags: [Companion]
+      operationId: get_companion_instalar_certificado
+      summary: Ver doc 07 — `GET /companion/instalar-certificado`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/auth/login:
+    post:
+      tags: [API-006]
+      operationId: post_v0_auth_login
+      summary: Ver doc 07 — `POST /v0/auth/login`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/auth/end-session:
+    post:
+      tags: [API-006]
+      operationId: post_v0_stores__storeId__auth_end_session
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/auth/end-session`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/carts:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__carts
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/carts`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/carts/{cartId}:
+    get:
+      tags: [API-002]
+      operationId: get_v0_stores__storeId__carts__cartId
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/carts/{cartId}`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/carts/{cartId}/checkout:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__carts__cartId__checkout
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/carts/{cartId}/checkout`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/carts/{cartId}/lines:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__carts__cartId__lines
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/carts/{cartId}/lines`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/carts/{cartId}/lines/{lineId}:
+    delete:
+      tags: [API-002]
+      operationId: delete_v0_stores__storeId__carts__cartId__lines__lineId
+      summary: Ver doc 07 — `DELETE /v0/stores/{storeId}/carts/{cartId}/lines/{lineId}`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    patch:
+      tags: [API-002]
+      operationId: patch_v0_stores__storeId__carts__cartId__lines__lineId
+      summary: Ver doc 07 — `PATCH /v0/stores/{storeId}/carts/{cartId}/lines/{lineId}`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/carts/{cartId}/promotions:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__carts__cartId__promotions
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/carts/{cartId}/promotions`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/collaborators:
+    get:
+      tags: [API-011]
+      operationId: get_v0_stores__storeId__collaborators
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/collaborators`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    post:
+      tags: [API-011]
+      operationId: post_v0_stores__storeId__collaborators
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/collaborators`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/collaborators/{id}:
+    delete:
+      tags: [API-011]
+      operationId: delete_v0_stores__storeId__collaborators__id
+      summary: Ver doc 07 — `DELETE /v0/stores/{storeId}/collaborators/{id}`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    patch:
+      tags: [API-011]
+      operationId: patch_v0_stores__storeId__collaborators__id
+      summary: Ver doc 07 — `PATCH /v0/stores/{storeId}/collaborators/{id}`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/collaborators/active:
+    get:
+      tags: [API-011]
+      operationId: get_v0_stores__storeId__collaborators_active
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/collaborators/active`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/companion/pair:
+    post:
+      tags: [Companion]
+      operationId: post_v0_stores__storeId__companion_pair
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/companion/pair`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/dte-queue:
+    get:
+      tags: [API-005]
+      operationId: get_v0_stores__storeId__dte_queue
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/dte-queue`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/dte-queue/retry:
+    post:
+      tags: [API-005]
+      operationId: post_v0_stores__storeId__dte_queue_retry
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/dte-queue/retry`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/fiscal/certificate:
+    get:
+      tags: [API-010]
+      operationId: get_v0_stores__storeId__fiscal_certificate
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/fiscal/certificate`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/inventory-close/preview:
+    get:
+      tags: [API-004]
+      operationId: get_v0_stores__storeId__inventory_close_preview
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/inventory-close/preview`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/inventory-closes:
+    post:
+      tags: [API-004]
+      operationId: post_v0_stores__storeId__inventory_closes
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/inventory-closes`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/pos-template:
+    get:
+      tags: [API-007]
+      operationId: get_v0_stores__storeId__pos_template
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/pos-template`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products:
+    get:
+      tags: [API-001]
+      operationId: get_v0_stores__storeId__products
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/products`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    post:
+      tags: [API-001]
+      operationId: post_v0_stores__storeId__products
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/products`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/{productId}/adjustments:
+    post:
+      tags: [API-004]
+      operationId: post_v0_stores__storeId__products__productId__adjustments
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/products/{productId}/adjustments`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/{productId}/catalog-hidden:
+    patch:
+      tags: [API-001]
+      operationId: patch_v0_stores__storeId__products__productId__catalog_hidden
+      summary: Ver doc 07 — `PATCH /v0/stores/{storeId}/products/{productId}/catalog-hidden`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/{productId}/lot-stock:
+    get:
+      tags: [API-001]
+      operationId: get_v0_stores__storeId__products__productId__lot_stock
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/products/{productId}/lot-stock`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/{productId}/photo:
+    delete:
+      tags: [API-001]
+      operationId: delete_v0_stores__storeId__products__productId__photo
+      summary: Ver doc 07 — `DELETE /v0/stores/{storeId}/products/{productId}/photo`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    get:
+      tags: [API-001]
+      operationId: get_v0_stores__storeId__products__productId__photo
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/products/{productId}/photo`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    put:
+      tags: [API-001]
+      operationId: put_v0_stores__storeId__products__productId__photo
+      summary: Ver doc 07 — `PUT /v0/stores/{storeId}/products/{productId}/photo`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/{productId}/physical-specs:
+    put:
+      tags: [API-001]
+      operationId: put_v0_stores__storeId__products__productId__physical_specs
+      summary: Ver doc 07 — `PUT /v0/stores/{storeId}/products/{productId}/physical-specs`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/{productId}/stock:
+    get:
+      tags: [API-004]
+      operationId: get_v0_stores__storeId__products__productId__stock
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/products/{productId}/stock`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/{productId}/stock-receipts:
+    post:
+      tags: [API-004]
+      operationId: post_v0_stores__storeId__products__productId__stock_receipts
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/products/{productId}/stock-receipts`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/low-stock-alerts:
+    get:
+      tags: [API-014]
+      operationId: get_v0_stores__storeId__products_low_stock_alerts
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/products/low-stock-alerts`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/products/search:
+    get:
+      tags: [API-001]
+      operationId: get_v0_stores__storeId__products_search
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/products/search`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/reports/audit-trail:
+    get:
+      tags: [API-008]
+      operationId: get_v0_stores__storeId__reports_audit_trail
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/reports/audit-trail`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/reports/daily:
+    get:
+      tags: [API-008]
+      operationId: get_v0_stores__storeId__reports_daily
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/reports/daily`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/reports/sales-export:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__reports_sales_export
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/reports/sales-export`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/reports/stock-insights:
+    get:
+      tags: [API-004]
+      operationId: get_v0_stores__storeId__reports_stock_insights
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/reports/stock-insights`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/sales/{saleId}/credit-notes:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__sales__saleId__credit_notes
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/sales/{saleId}/credit-notes`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/sales/{saleId}/product-exchange-context:
+    get:
+      tags: [API-002]
+      operationId: get_v0_stores__storeId__sales__saleId__product_exchange_context
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/sales/{saleId}/product-exchange-context`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/sales/{saleId}/product-exchanges:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__sales__saleId__product_exchanges
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/sales/{saleId}/product-exchanges`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/sales/{saleId}/void:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__sales__saleId__void
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/sales/{saleId}/void`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/scan-sessions:
+    post:
+      tags: [API-004]
+      operationId: post_v0_stores__storeId__scan_sessions
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/scan-sessions`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/scan-sessions/{sessionId}:
+    get:
+      tags: [API-004]
+      operationId: get_v0_stores__storeId__scan_sessions__sessionId
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/scan-sessions/{sessionId}`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/scan-sessions/{sessionId}/cancel:
+    post:
+      tags: [API-004]
+      operationId: post_v0_stores__storeId__scan_sessions__sessionId__cancel
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/scan-sessions/{sessionId}/cancel`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/scan-sessions/{sessionId}/confirm:
+    post:
+      tags: [API-004]
+      operationId: post_v0_stores__storeId__scan_sessions__sessionId__confirm
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/scan-sessions/{sessionId}/confirm`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/scan-sessions/{sessionId}/confirm-count:
+    post:
+      tags: [API-004]
+      operationId: post_v0_stores__storeId__scan_sessions__sessionId__confirm_count
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/scan-sessions/{sessionId}/confirm-count`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/scan-sessions/{sessionId}/scans:
+    post:
+      tags: [API-004]
+      operationId: post_v0_stores__storeId__scan_sessions__sessionId__scans
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/scan-sessions/{sessionId}/scans`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/shifts/{shiftId}/cash-movements:
+    get:
+      tags: [API-003]
+      operationId: get_v0_stores__storeId__shifts__shiftId__cash_movements
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/shifts/{shiftId}/cash-movements`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    post:
+      tags: [API-003]
+      operationId: post_v0_stores__storeId__shifts__shiftId__cash_movements
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/shifts/{shiftId}/cash-movements`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/shifts/{shiftId}/close:
+    post:
+      tags: [API-003]
+      operationId: post_v0_stores__storeId__shifts__shiftId__close
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/shifts/{shiftId}/close`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/shifts/open:
+    get:
+      tags: [API-003]
+      operationId: get_v0_stores__storeId__shifts_open
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/shifts/open`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    post:
+      tags: [API-003]
+      operationId: post_v0_stores__storeId__shifts_open
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/shifts/open`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/shifts/open/sales:
+    get:
+      tags: [API-002]
+      operationId: get_v0_stores__storeId__shifts_open_sales
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/shifts/open/sales`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/store-operational-config:
+    get:
+      tags: [API-007]
+      operationId: get_v0_stores__storeId__store_operational_config
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/store-operational-config`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+    patch:
+      tags: [API-007]
+      operationId: patch_v0_stores__storeId__store_operational_config
+      summary: Ver doc 07 — `PATCH /v0/stores/{storeId}/store-operational-config`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/active:
+    get:
+      tags: [API-007]
+      operationId: get_v0_stores_active
+      summary: Ver doc 07 — `GET /v0/stores/active`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/bootstrap:
+    post:
+      tags: [API-007]
+      operationId: post_v0_stores_bootstrap
+      summary: Ver doc 07 — `POST /v0/stores/bootstrap`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v1/charges:
+    post:
+      tags: [API-015]
+      operationId: post_v1_charges
+      summary: Ver doc 07 — `POST /v1/charges`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+components:
+  schemas:
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - VALIDACION
+                - NO_AUTORIZADO
+                - NO_ENCONTRADO
+                - CONFLICTO
+                - DTE_NO_DISPONIBLE
+                - TURNO_CERRADO
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: true

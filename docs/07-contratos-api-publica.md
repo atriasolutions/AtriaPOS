@@ -4,6 +4,8 @@ Superficie bajo **pruebas de comportamiento**. Convención REST interna (app →
 
 **Versión:** `v0` (pre-implementación).
 
+**OpenAPI (SLICE-222):** [`openapi/atria-pos-v0.yaml`](openapi/atria-pos-v0.yaml) — derivado de este archivo; validar con `scripts/check-openapi-contract.ps1`.
+
 ## Errores estándar
 
 ```json

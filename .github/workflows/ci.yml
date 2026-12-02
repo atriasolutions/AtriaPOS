@@ -20,6 +20,9 @@ jobs:
       - name: Dart SDK check
         run: dart --version
 
+      - name: SLICE-222 — OpenAPI paridad doc 07
+        run: pwsh -NoProfile -File scripts/check-openapi-contract.ps1
+
       - name: SLICE-57 — sin nombres propios
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep

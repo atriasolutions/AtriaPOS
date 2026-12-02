@@ -18,6 +18,11 @@ Invoke-Step 'check-no-person-names' {
     & (Join-Path $root 'scripts\check-no-person-names.ps1')
 }
 
+Invoke-Step 'check-openapi-contract' {
+    Set-Location $root
+    & (Join-Path $root 'scripts\check-openapi-contract.ps1')
+}
+
 Invoke-Step 'core' {
     Set-Location (Join-Path $root 'packages\core')
     dart pub get
