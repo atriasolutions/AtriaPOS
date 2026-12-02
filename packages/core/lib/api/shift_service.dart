@@ -11,6 +11,7 @@ class ShiftService {
     ShiftCashMovementRepository? shiftCashMovementRepository,
     SessionProvider? sessionProvider,
     TrustedClock? clock,
+    CartRepository? cartRepository,
   }) {
     final shifts = shiftRepository ?? InMemoryShiftRepository();
     final sales = saleRepository ?? InMemorySaleRepository();
@@ -25,6 +26,7 @@ class ShiftService {
       cashMovements,
       sessions,
       trustedClock,
+      cartRepository,
     );
   }
 
@@ -34,9 +36,10 @@ class ShiftService {
     ShiftCashMovementRepository cashMovements,
     SessionProvider sessions,
     TrustedClock clock,
+    CartRepository? carts,
   )   : _open = OpenShift(shifts, clock),
         _getOpen = GetOpenShift(shifts),
-        _close = CloseShift(shifts, sales, cashMovements, sessions, clock),
+        _close = CloseShift(shifts, sales, cashMovements, sessions, clock, carts),
         _recordCashMovement = RecordShiftCashMovement(
           shifts,
           sales,

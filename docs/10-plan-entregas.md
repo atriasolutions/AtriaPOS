@@ -274,7 +274,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 228 | SLICE-228 | Docs | Cierre gate R10 | DEC-074 | SC-228-DOC ✅ |
 | 229 | SLICE-229 | Docs | Gate R11 caja/inventario | DEC-075 | SC-229-DOC ✅ |
 | 230 | SLICE-230 | Core | Restaurar lotes FEFO al anular | RF-032, RF-085 | SC-230-* ✅ |
-| 231 | SLICE-231 | Core/POS | Hold carrito (máx. N/turno) | RF-030 ext. | SC-231-* |
+| 231 | SLICE-231 | Core/POS | Hold carrito (máx. N/turno) | RF-030 ext. | SC-231-* ✅ |
 | 232 | SLICE-232 | Core/POS | Lista sugerencias reposición | RF-022 ext. | SC-232-* |
 | 233 | SLICE-233 | Docs | Cierre gate R11 | DEC-075 | SC-233-DOC |
 

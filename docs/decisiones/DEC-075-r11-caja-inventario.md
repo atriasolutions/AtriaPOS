@@ -19,7 +19,7 @@ Post-R10 el núcleo cubre mostrador e inventario de una tienda. El inventario [`
 
 ## Decisión
 
-1. **Hold** no es cotización ni preventa: carros `held` ligados al **turno abierto**; tope **1–3** por turno; etiqueta libre; al **cerrar turno** se descartan o se exige retomar (detalle en SLICE-231). Sin sync nube.
+1. **Hold** no es cotización ni preventa: carros `held` ligados al **turno abierto**; tope **3** por turno; etiqueta libre; al **cerrar turno** se **descartan** (SLICE-231). Sin sync nube. Relaja DEC-011 (un flujo activo + hasta 3 en espera, in-memory).
 2. **Reposición** no es orden de compra ni ficha de proveedor: cantidad sugerida = `max(0, umbral efectivo − stock)`.
 3. **Void + lote** es **corrección** de RF-032 y RF-085: la anulación debe restaurar saldos de lote FEFO consumidos en el checkout (hoy solo `product.stock`; ver [`slice_220_fefo_checkout.md`](../../test/acceptance/slice_220_fefo_checkout.md)).
 
@@ -35,4 +35,4 @@ Programa activo: R11, slices 229–233. SII live / Kora siguen en [`20b`](../20b
 - [x] docs/16 (fila DEC-075)
 - [x] docs/34 plan y gate R11
 - [x] docs/10 filas 229–233
-- [ ] docs/04 / 07 — en slices 230–232 si hay contrato
+- [x] docs/04 / 07 — hold (231) y void+lote (230); reposición en 232

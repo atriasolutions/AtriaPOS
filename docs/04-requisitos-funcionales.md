@@ -135,6 +135,8 @@ Materializado hoy solo en RF-087; alertas push fuera de MVP.
 
 Agregar, cambiar cantidad, quitar ítem, ver total.
 
+**SLICE-231 (DEC-075):** hasta **3** carros en espera por turno abierto, con etiqueta libre; no es cotización. Al cerrar el turno se descartan. UI Vender: **En espera** / **Retomar**.
+
 ### RF-082 [M] Carrito editable por roles de venta (SLICE-62)
 
 Complementa RF-030 en revisión 2: operaciones de carro (API-002) requieren **sesión activa** y **`Permission.vender`**.

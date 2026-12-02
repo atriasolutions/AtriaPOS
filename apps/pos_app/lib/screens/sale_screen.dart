@@ -609,6 +609,135 @@ class _SaleScreenState extends State<SaleScreen> {
     await _refreshLowStockAlerts();
   }
 
+  Future<void> _holdCurrentCart() async {
+    final cartId = _cartId;
+    if (cartId == null) return;
+    final labelController = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Dejar en espera'),
+        content: TextField(
+          key: const Key('hold_cart_label_field'),
+          controller: labelController,
+          decoration: const InputDecoration(
+            labelText: 'Etiqueta',
+            hintText: 'En espera',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            key: const Key('hold_cart_confirm_button'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Dejar en espera'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    final result = await widget.composition.saleService.holdCart(
+      widget.composition.requireStoreId,
+      cartId,
+      HoldCartRequest(label: labelController.text),
+    );
+    if (!mounted) return;
+    switch (result) {
+      case ApiSuccess<CartResponse>():
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Carro en espera.')),
+        );
+        final created = await widget.composition.saleService.createCart(
+          widget.composition.requireStoreId,
+        );
+        if (!mounted) return;
+        if (created case ApiSuccess<CreateCartResponse>(data: final data)) {
+          setState(() {
+            _cartId = data.cartId;
+            _cart = null;
+          });
+          await _refreshCart();
+        }
+      case ApiFailure<CartResponse>(error: final err):
+        if (handleApiFailure(context, widget.composition, err)) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(err.message)),
+        );
+    }
+  }
+
+  Future<void> _openHeldCarts() async {
+    final result = await widget.composition.saleService.listHeldCarts(
+      widget.composition.requireStoreId,
+    );
+    if (!mounted) return;
+    switch (result) {
+      case ApiFailure<ListHeldCartsResponse>(error: final err):
+        if (handleApiFailure(context, widget.composition, err)) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(err.message)),
+        );
+        return;
+      case ApiSuccess<ListHeldCartsResponse>(data: final data):
+        if (data.items.isEmpty) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('No hay carros en espera.')),
+          );
+          return;
+        }
+        final selected = await showDialog<String>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Retomar carro'),
+            content: SizedBox(
+              width: 360,
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final item in data.items)
+                    ListTile(
+                      key: Key('held_cart_${item.cartId}'),
+                      title: Text(item.label),
+                      subtitle: Text(
+                        '${item.lineCount} ítems · \$${item.totalClp}',
+                      ),
+                      onTap: () => Navigator.of(ctx).pop(item.cartId),
+                    ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: const Text('Cerrar'),
+              ),
+            ],
+          ),
+        );
+        if (selected == null || !mounted) return;
+        final resumed = await widget.composition.saleService.resumeHeldCart(
+          widget.composition.requireStoreId,
+          selected,
+        );
+        if (!mounted) return;
+        switch (resumed) {
+          case ApiSuccess<CartResponse>(data: final cart):
+            setState(() {
+              _cartId = cart.cartId;
+              _cart = cart;
+            });
+          case ApiFailure<CartResponse>(error: final err):
+            if (handleApiFailure(context, widget.composition, err)) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(err.message)),
+            );
+        }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!_templateResolved) {
@@ -786,6 +915,23 @@ class _SaleScreenState extends State<SaleScreen> {
                     },
                   ),
                 ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  children: [
+                    TextButton(
+                      key: const Key('hold_cart_button'),
+                      onPressed: cartHasLines ? _holdCurrentCart : null,
+                      child: const Text('En espera'),
+                    ),
+                    TextButton(
+                      key: const Key('resume_held_cart_button'),
+                      onPressed: _openHeldCarts,
+                      child: const Text('Retomar'),
+                    ),
+                  ],
+                ),
+              ),
               Expanded(
                 child: !cartHasLines
                     ? Center(

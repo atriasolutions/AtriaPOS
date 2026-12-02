@@ -24,7 +24,11 @@ void main() {
     shifts = InMemoryShiftRepository();
     collaborators = InMemoryCollaboratorRepository();
     await seedDefaultSeller(collaborators, storeId);
-    shiftService = ShiftService(shiftRepository: shifts, saleRepository: sales);
+    shiftService = ShiftService(
+      shiftRepository: shifts,
+      saleRepository: sales,
+      cartRepository: carts,
+    );
     productService = ProductService(repository: products);
     saleService = SaleService(
       cartRepository: carts,
@@ -239,5 +243,23 @@ void main() {
       900,
     );
     expect(applied.data.lines.first.discountClp, 100);
+  });
+
+  test('SC-231-API-01 hold y listHeldCarts', () async {
+    final cartId = await setupPanCart();
+    final held = await saleService.holdCart(
+      storeId,
+      cartId,
+      const HoldCartRequest(label: 'Cola'),
+    );
+    expect(held, isA<ApiSuccess<CartResponse>>());
+    expect((held as ApiSuccess<CartResponse>).data.status, 'HELD');
+    final list = await saleService.listHeldCarts(storeId);
+    expect(list, isA<ApiSuccess<ListHeldCartsResponse>>());
+    final items = (list as ApiSuccess<ListHeldCartsResponse>).data.items;
+    expect(items, hasLength(1));
+    expect(items.single.label, 'Cola');
+    final resumed = await saleService.resumeHeldCart(storeId, cartId);
+    expect((resumed as ApiSuccess<CartResponse>).data.status, 'OPEN');
   });
 }

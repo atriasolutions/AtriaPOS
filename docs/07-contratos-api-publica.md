@@ -358,6 +358,38 @@ Válido también con `FACTURA` + `invoiceReceiver`. `payments` es lista de 1…n
 
 **SLICE-71 (UI RF-082):** pantalla Vender usa `updateLine` y `removeLine` in-process; tests `SC-082-UI-01`…`03` en `cart_editable_ui_e2e_test.dart`.
 
+#### `POST /v0/stores/{storeId}/carts/{cartId}/hold` (RF-030 ext., SLICE-231, DEC-075)
+
+No es cotización ni preventa. El carro pasa a `HELD`, ligado al **turno abierto**. Tope **3** por turno. Etiqueta libre (máx. 40; vacía → `En espera`).
+
+```json
+{ "label": "Rompefila" }
+```
+
+**Response 200** — `CartResponse` con `status: "HELD"`.
+
+- Carro vacío o no abierto → `400 VALIDACION`
+- Ya hay 3 en espera → `409 CONFLICTO`
+- Sin turno → `403 TURNO_CERRADO`
+
+#### `GET /v0/stores/{storeId}/held-carts`
+
+Lista carros `HELD` del turno abierto.
+
+```json
+{
+  "items": [
+    { "cartId": "cart_01", "label": "Rompefila", "totalClp": 1000, "lineCount": 2 }
+  ]
+}
+```
+
+#### `POST /v0/stores/{storeId}/carts/{cartId}/resume`
+
+Retoma un carro `HELD` del turno abierto (`status: "OPEN"`). Al **cerrar turno**, los held se **descartan** (no se retoman).
+
+**Tests:** SC-231-* `hold_cart_test.dart`, `sale_service_test.dart`, UI `hold_cart_ui_e2e_test.dart`.
+
 **SLICE-64 (RF-084)**
 
 - Con `sellerCodeCheckout` en la plantilla, checkout exige `sellerCode` de colaborador activo; ausente/inactivo → `VALIDACION`.

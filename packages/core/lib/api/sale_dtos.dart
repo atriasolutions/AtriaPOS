@@ -31,11 +31,41 @@ class CartResponse {
     required this.cartId,
     required this.lines,
     required this.totalClp,
+    this.status = 'OPEN',
+    this.holdLabel,
   });
 
   final String cartId;
   final List<CartLineResponse> lines;
   final int totalClp;
+  final String status;
+  final String? holdLabel;
+}
+
+class HoldCartRequest {
+  const HoldCartRequest({this.label});
+
+  final String? label;
+}
+
+class HeldCartItemResponse {
+  const HeldCartItemResponse({
+    required this.cartId,
+    required this.label,
+    required this.totalClp,
+    required this.lineCount,
+  });
+
+  final String cartId;
+  final String label;
+  final int totalClp;
+  final int lineCount;
+}
+
+class ListHeldCartsResponse {
+  const ListHeldCartsResponse({required this.items});
+
+  final List<HeldCartItemResponse> items;
 }
 
 class AddCartLineRequest {

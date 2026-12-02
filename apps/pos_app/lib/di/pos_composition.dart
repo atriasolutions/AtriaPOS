@@ -274,6 +274,7 @@ class PosComposition {
         shiftCashMovementRepository: shiftCashMovements,
         sessionProvider: sessions,
         clock: trustedClock,
+        cartRepository: carts,
       ),
       saleService: SaleService(
         cartRepository: carts,

@@ -138,6 +138,9 @@ class SaleService {
           sessions,
           clock,
         ),
+        _holdCart = HoldCart(carts, shifts, sessions),
+        _resumeHeldCart = ResumeHeldCart(carts, shifts, sessions),
+        _listHeldCarts = ListHeldCarts(carts, shifts, sessions),
         _sales = sales;
 
   final CreateCart _createCart;
@@ -154,6 +157,9 @@ class SaleService {
   final RegisterProductExchange _registerProductExchange;
   final GetSaleProductExchangeContext _getSaleProductExchangeContext;
   final IssueCreditNote _issueCreditNote;
+  final HoldCart _holdCart;
+  final ResumeHeldCart _resumeHeldCart;
+  final ListHeldCarts _listHeldCarts;
 
   Future<ApiResult<CreateCartResponse>> createCart(StoreId storeId) async {
     try {
@@ -161,6 +167,136 @@ class SaleService {
       return ApiSuccess(
         CreateCartResponse(cartId: cart.id),
         statusCode: 201,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    }
+  }
+
+  Future<ApiResult<CartResponse>> holdCart(
+    StoreId storeId,
+    CartId cartId, [
+    HoldCartRequest request = const HoldCartRequest(),
+  ]) async {
+    try {
+      final cart = await _holdCart(storeId, cartId, label: request.label);
+      final view = await _getCart(storeId, cart.id);
+      return ApiSuccess(_toCartResponse(view), statusCode: 200);
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on ConflictFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 409,
+      );
+    } on TurnClosedFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    }
+  }
+
+  Future<ApiResult<CartResponse>> resumeHeldCart(
+    StoreId storeId,
+    CartId cartId,
+  ) async {
+    try {
+      final cart = await _resumeHeldCart(storeId, cartId);
+      final view = await _getCart(storeId, cart.id);
+      return ApiSuccess(_toCartResponse(view), statusCode: 200);
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on TurnClosedFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    }
+  }
+
+  Future<ApiResult<ListHeldCartsResponse>> listHeldCarts(
+    StoreId storeId,
+  ) async {
+    try {
+      final carts = await _listHeldCarts(storeId);
+      return ApiSuccess(
+        ListHeldCartsResponse(
+          items: [
+            for (final c in carts)
+              HeldCartItemResponse(
+                cartId: c.id,
+                label: c.holdLabel ?? HoldCartPolicy.defaultLabel,
+                totalClp: saleTotalClp(c.lines),
+                lineCount: c.lines.length,
+              ),
+          ],
+        ),
+        statusCode: 200,
+      );
+    } on TurnClosedFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
       );
     } on CredentialFailure catch (e) {
       return ApiFailure(
@@ -772,6 +908,13 @@ class SaleService {
   CartResponse _toCartResponse(CartView view) => CartResponse(
         cartId: view.cart.id,
         totalClp: view.totalClp,
+        status: switch (view.cart.status) {
+          CartStatus.open => 'OPEN',
+          CartStatus.completed => 'COMPLETED',
+          CartStatus.held => 'HELD',
+          CartStatus.discarded => 'DISCARDED',
+        },
+        holdLabel: view.cart.holdLabel,
         lines: view.cart.lines
             .map(
               (l) => CartLineResponse(

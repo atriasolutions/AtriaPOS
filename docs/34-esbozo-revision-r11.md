@@ -22,7 +22,7 @@ Enriquecer **una tienda** con hold de carrito, anulación coherente con lotes FE
 |---|-------|------|------------|-----|-----|
 | 229 | SLICE-229 | Docs | Gate R11 + DEC-075 | — | SC-229-DOC ✅ |
 | 230 | SLICE-230 | Core | Restaurar lotes FEFO al anular | RF-032 + RF-085 | SC-230-* ✅ |
-| 231 | SLICE-231 | Core/POS | Hold carrito (máx. N/turno, etiqueta) | RF-030 ext. | SC-231-* |
+| 231 | SLICE-231 | Core/POS | Hold carrito (máx. N/turno, etiqueta) | RF-030 ext. | SC-231-* ✅ |
 | 232 | SLICE-232 | Core/POS | `listRestockSuggestions` | RF-022 ext. | SC-232-* |
 | 233 | SLICE-233 | Docs | Cierre gate | — | SC-233-DOC |
 

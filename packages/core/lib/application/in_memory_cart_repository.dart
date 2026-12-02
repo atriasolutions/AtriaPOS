@@ -15,4 +15,16 @@ class InMemoryCartRepository implements CartRepository {
     if (cart == null || cart.storeId != storeId) return null;
     return cart;
   }
+
+  @override
+  Future<List<Cart>> listHeldByShift(StoreId storeId, String shiftId) async {
+    return _carts.values
+        .where(
+          (c) =>
+              c.storeId == storeId &&
+              c.shiftId == shiftId &&
+              c.status == CartStatus.held,
+        )
+        .toList();
+  }
 }

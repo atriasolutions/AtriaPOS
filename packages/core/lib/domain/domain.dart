@@ -11,6 +11,7 @@ export 'certificate_status.dart';
 export 'auth_session.dart';
 export 'chile_datetime_format.dart';
 export 'cart.dart';
+export 'hold_cart_policy.dart';
 export 'permission.dart';
 export 'role_capabilities.dart';
 export 'user.dart';

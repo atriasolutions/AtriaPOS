@@ -241,6 +241,30 @@ paths:
           description: NO_ENCONTRADO
         '409':
           description: CONFLICTO
+  /v0/stores/{storeId}/carts/{cartId}/hold:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__carts__cartId__hold
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/carts/{cartId}/hold`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
   /v0/stores/{storeId}/carts/{cartId}/lines:
     post:
       tags: [API-002]
@@ -317,6 +341,30 @@ paths:
       tags: [API-002]
       operationId: post_v0_stores__storeId__carts__cartId__promotions
       summary: Ver doc 07 — `POST /v0/stores/{storeId}/carts/{cartId}/promotions`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/carts/{cartId}/resume:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__carts__cartId__resume
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/carts/{cartId}/resume`
       responses:
         '200':
           description: Respuesta exitosa (shape en doc 07)
@@ -531,6 +579,30 @@ paths:
       tags: [API-010]
       operationId: get_v0_stores__storeId__fiscal_certificate
       summary: Ver doc 07 — `GET /v0/stores/{storeId}/fiscal/certificate`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '201':
+          description: Creado
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
+        '409':
+          description: CONFLICTO
+  /v0/stores/{storeId}/held-carts:
+    get:
+      tags: [API-001]
+      operationId: get_v0_stores__storeId__held_carts
+      summary: Ver doc 07 — `GET /v0/stores/{storeId}/held-carts`
       responses:
         '200':
           description: Respuesta exitosa (shape en doc 07)

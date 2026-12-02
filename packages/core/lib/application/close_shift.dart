@@ -1,5 +1,6 @@
 import '../domain/domain.dart';
 import 'auth_helpers.dart';
+import 'ports/cart_repository.dart';
 import 'ports/sale_repository.dart';
 import 'ports/session_provider.dart';
 import 'ports/shift_cash_movement_repository.dart';
@@ -33,13 +34,16 @@ class CloseShift {
     this._movements,
     this._sessions, [
     TrustedClock? clock,
-  ]) : _clock = clock ?? MutableTrustedClock();
+    CartRepository? carts,
+  ])  : _clock = clock ?? MutableTrustedClock(),
+        _carts = carts;
 
   final ShiftRepository _shifts;
   final SaleRepository _sales;
   final ShiftCashMovementRepository _movements;
   final SessionProvider _sessions;
   final TrustedClock _clock;
+  final CartRepository? _carts;
 
   Future<ShiftCloseReport> call(
     StoreId storeId,
@@ -78,6 +82,13 @@ class CloseShift {
       closedAt: closedAt,
     );
     await _shifts.save(closed);
+    final carts = _carts;
+    if (carts != null) {
+      final held = await carts.listHeldByShift(storeId, shiftId);
+      for (final cart in held) {
+        await carts.save(cart.markDiscarded());
+      }
+    }
 
     return ShiftCloseReport(
       expectedCashClp: expectedCashClp,
