@@ -46,4 +46,48 @@ class InMemoryProductLotStockRepository implements ProductLotStockRepository {
       ..sort(ProductLotBalance.compareFefo);
     return items;
   }
+
+  @override
+  Future<List<ProductLotSaleAllocation>> applySaleConsumptionFefo({
+    required StoreId storeId,
+    required ProductId productId,
+    required int quantity,
+  }) async {
+    if (quantity <= 0) {
+      throw const ValidationFailure('La cantidad vendida debe ser mayor a cero');
+    }
+    final lots = await listPositiveByProduct(storeId, productId);
+    if (lots.isEmpty) return const [];
+
+  final total = lots.fold<int>(0, (sum, l) => sum + l.quantity);
+    if (total < quantity) {
+      throw InsufficientStockFailure(
+        'No hay stock por lote suficiente',
+        details: {'productId': productId, 'lotStock': total},
+      );
+    }
+
+    var remaining = quantity;
+    final allocations = <ProductLotSaleAllocation>[];
+    for (final lot in lots) {
+      if (remaining <= 0) break;
+      final take = remaining <= lot.quantity ? remaining : lot.quantity;
+      remaining -= take;
+      allocations.add(
+        ProductLotSaleAllocation(
+          lotRef: lot.lotRef,
+          quantity: take,
+          lotExpiry: lot.lotExpiry,
+        ),
+      );
+      final key = _key(storeId, productId, lot.lotRef);
+      final next = lot.withConsumption(take);
+      if (next.quantity == 0) {
+        _byKey.remove(key);
+      } else {
+        _byKey[key] = next;
+      }
+    }
+    return allocations;
+  }
 }

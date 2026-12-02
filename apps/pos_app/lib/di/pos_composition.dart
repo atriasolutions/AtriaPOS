@@ -280,6 +280,7 @@ class PosComposition {
         productRepository: products,
         saleRepository: sales,
         stockMovementRepository: movements,
+        productLotStockRepository: productLotStock,
         shiftRepository: shifts,
         collaboratorRepository: collaborators,
         storeRepository: storeRepo,

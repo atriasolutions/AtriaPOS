@@ -157,7 +157,11 @@ Requiere `consultarStock`. Saldos vigentes por lote (`quantity` > 0), orden **FE
 }
 ```
 
-Actualizado en cada `recordStockReceipt` / confirm scan con `lotRef` no vacío. SLICE-220 consumirá estos saldos en checkout.
+Actualizado en cada `recordStockReceipt` / confirm scan con `lotRef` no vacío.
+
+### FEFO en checkout (SLICE-220)
+
+En `confirmCheckout` / cobro del carrito: si el SKU tiene saldos por lote activos, la venta **debe** poder cubrirse con esos saldos; el descuento sigue orden FEFO y genera movimientos `VENTA` con `lotRef` por tramo. Sin lotes activos, comportamiento anterior (un movimiento sin lote).
 
 **Tests:** SC-219-* en `product_lot_stock_test.dart`, `stock_receipt_api_test.dart`, `drift_product_lot_stock_test.dart`.
 

@@ -10,6 +10,8 @@ import 'ports/dte_queue_repository.dart';
 import 'ports/product_repository.dart';
 import 'ports/sale_repository.dart';
 import 'ports/shift_repository.dart';
+import 'in_memory_product_lot_stock_repository.dart';
+import 'ports/product_lot_stock_repository.dart';
 import 'ports/stock_movement_repository.dart';
 import 'ports/store_repository.dart';
 import 'ports/trusted_clock.dart';
@@ -112,8 +114,10 @@ class ConfirmCheckout {
     this._sessions, [
     TrustedClock? clock,
     InvoiceCustomerRepository? invoiceCustomers,
+    ProductLotStockRepository? lotStock,
   ])  : _clock = clock ?? MutableTrustedClock(),
-        _invoiceCustomers = invoiceCustomers;
+        _invoiceCustomers = invoiceCustomers,
+        _lotStock = lotStock ?? InMemoryProductLotStockRepository();
 
   final CartRepository _carts;
   final ProductRepository _products;
@@ -127,6 +131,7 @@ class ConfirmCheckout {
   final SessionProvider _sessions;
   final TrustedClock _clock;
   final InvoiceCustomerRepository? _invoiceCustomers;
+  final ProductLotStockRepository _lotStock;
 
   Future<ConfirmCheckoutResult> call(ConfirmCheckoutInput input) async {
     final session = requireActiveSession(_sessions);
@@ -223,6 +228,20 @@ class ConfirmCheckout {
           details: {'productId': product.id},
         );
       }
+      final lots =
+          await _lotStock.listPositiveByProduct(input.storeId, line.productId);
+      if (lots.isNotEmpty) {
+        final lotTotal = lots.fold<int>(0, (sum, l) => sum + l.quantity);
+        if (line.quantity > lotTotal) {
+          throw InsufficientStockFailure(
+            'No hay stock por lote suficiente para ${product.name}',
+            details: {
+              'productId': product.id,
+              'lotStock': lotTotal,
+            },
+          );
+        }
+      }
     }
 
     final totalClp = saleTotalClp(cart.lines);
@@ -266,17 +285,40 @@ class ConfirmCheckout {
       }
       final updated = product.applyStockDelta(-line.quantity);
       await _products.save(updated);
-      await _movements.save(
-        StockMovement.record(
-          storeId: input.storeId,
-          productId: line.productId,
-          delta: -line.quantity,
-          reason: StockAdjustmentReason.venta,
-          note: 'Venta ${sale.id}',
-          actorId: actorId,
-          createdAt: sale.createdAt,
-        ),
+      final lotAllocations = await _lotStock.applySaleConsumptionFefo(
+        storeId: input.storeId,
+        productId: line.productId,
+        quantity: line.quantity,
       );
+      if (lotAllocations.isEmpty) {
+        await _movements.save(
+          StockMovement.record(
+            storeId: input.storeId,
+            productId: line.productId,
+            delta: -line.quantity,
+            reason: StockAdjustmentReason.venta,
+            note: 'Venta ${sale.id}',
+            actorId: actorId,
+            createdAt: sale.createdAt,
+          ),
+        );
+      } else {
+        for (final alloc in lotAllocations) {
+          await _movements.save(
+            StockMovement.record(
+              storeId: input.storeId,
+              productId: line.productId,
+              delta: -alloc.quantity,
+              reason: StockAdjustmentReason.venta,
+              note: 'Venta ${sale.id}',
+              actorId: actorId,
+              lotRef: alloc.lotRef,
+              lotExpiry: alloc.lotExpiry,
+              createdAt: sale.createdAt,
+            ),
+          );
+        }
+      }
     }
 
     await _sales.save(sale);

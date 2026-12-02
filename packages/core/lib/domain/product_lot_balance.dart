@@ -18,6 +18,22 @@ class ProductLotBalance {
   final int quantity;
   final DateTime? lotExpiry;
 
+  ProductLotBalance withConsumption(int delta) {
+    if (delta <= 0) {
+      throw const ValidationFailure('El consumo por lote debe ser mayor a cero');
+    }
+    if (delta > quantity) {
+      throw const ValidationFailure('No hay unidades suficientes en el lote');
+    }
+    return ProductLotBalance(
+      storeId: storeId,
+      productId: productId,
+      lotRef: lotRef,
+      quantity: quantity - delta,
+      lotExpiry: lotExpiry,
+    );
+  }
+
   ProductLotBalance withReceipt(int delta, {DateTime? lotExpiry}) {
     if (delta <= 0) {
       throw const ValidationFailure(

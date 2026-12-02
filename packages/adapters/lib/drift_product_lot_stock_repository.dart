@@ -81,4 +81,50 @@ class DriftProductLotStockRepository implements ProductLotStockRepository {
             ? null
             : DateTime.tryParse(row.lotExpiry!)?.toUtc(),
       );
+
+  @override
+  Future<List<ProductLotSaleAllocation>> applySaleConsumptionFefo({
+    required StoreId storeId,
+    required ProductId productId,
+    required int quantity,
+  }) async {
+    if (quantity <= 0) {
+      throw const ValidationFailure('La cantidad vendida debe ser mayor a cero');
+    }
+    final lots = await listPositiveByProduct(storeId, productId);
+    if (lots.isEmpty) return const [];
+
+    final total = lots.fold<int>(0, (sum, l) => sum + l.quantity);
+    if (total < quantity) {
+      throw InsufficientStockFailure(
+        'No hay stock por lote suficiente',
+        details: {'productId': productId, 'lotStock': total},
+      );
+    }
+
+    var remaining = quantity;
+    final allocations = <ProductLotSaleAllocation>[];
+    for (final lot in lots) {
+      if (remaining <= 0) break;
+      final take = remaining <= lot.quantity ? remaining : lot.quantity;
+      remaining -= take;
+      allocations.add(
+        ProductLotSaleAllocation(
+          lotRef: lot.lotRef,
+          quantity: take,
+          lotExpiry: lot.lotExpiry,
+        ),
+      );
+      final nextQty = lot.quantity - take;
+      await (_db.update(_db.productLotBalances)
+            ..where(
+              (t) =>
+                  t.storeId.equals(storeId) &
+                  t.productId.equals(productId) &
+                  t.lotRef.equals(lot.lotRef),
+            ))
+          .write(ProductLotBalancesCompanion(quantity: Value(nextQty)));
+    }
+    return allocations;
+  }
 }

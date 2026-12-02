@@ -263,7 +263,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 217 | SLICE-217 | POS | Foto alta/Vender | RF-108 | SC-217-UI ✅ |
 | 218 | SLICE-218 | Core | Peso/dimensiones ficha | RF-109 | SC-218-* ✅ |
 | 219 | SLICE-219 | Core | Stock por lote | RF-085 | SC-219-* ✅ |
-| 220 | SLICE-220 | Core | FEFO checkout | RF-085 | SC-220-* |
+| 220 | SLICE-220 | Core | FEFO checkout | RF-085 | SC-220-* ✅ |
 | 221 | SLICE-221 | Docs | DEC-026 plataforma | — | SC-221-DOC |
 | 222 | SLICE-222 | Ops | OpenAPI contrato 07 | DEC-037 | SC-222-* |
 

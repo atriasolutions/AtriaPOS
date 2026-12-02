@@ -11,6 +11,7 @@ class SaleService {
     ProductRepository? productRepository,
     SaleRepository? saleRepository,
     StockMovementRepository? stockMovementRepository,
+    ProductLotStockRepository? productLotStockRepository,
     ShiftRepository? shiftRepository,
     DteGateway? dteGateway,
     DteQueueRepository? dteQueueRepository,
@@ -32,6 +33,8 @@ class SaleService {
         creditNoteRepository ?? InMemoryCreditNoteRepository();
     final movements =
         stockMovementRepository ?? InMemoryStockMovementRepository();
+    final lotStock =
+        productLotStockRepository ?? InMemoryProductLotStockRepository();
     final shifts = shiftRepository ?? InMemoryShiftRepository();
     final collaborators =
         collaboratorRepository ?? InMemoryCollaboratorRepository();
@@ -45,6 +48,7 @@ class SaleService {
       products,
       sales,
       movements,
+      lotStock,
       shifts,
       collaborators,
       stores,
@@ -63,6 +67,7 @@ class SaleService {
     ProductRepository products,
     SaleRepository sales,
     StockMovementRepository movements,
+    ProductLotStockRepository lotStock,
     ShiftRepository shifts,
     CollaboratorRepository collaborators,
     StoreRepository stores,
@@ -94,6 +99,7 @@ class SaleService {
           sessions,
           clock,
           invoiceCustomerRepository,
+          lotStock,
         ),
         _voidSale = VoidSale(
           sales,

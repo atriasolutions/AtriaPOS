@@ -14,4 +14,11 @@ abstract class ProductLotStockRepository {
     StoreId storeId,
     ProductId productId,
   );
+
+  /// Descuenta en orden FEFO si hay saldos activos; lista vacía si no hay lotes.
+  Future<List<ProductLotSaleAllocation>> applySaleConsumptionFefo({
+    required StoreId storeId,
+    required ProductId productId,
+    required int quantity,
+  });
 }
