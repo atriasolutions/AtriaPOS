@@ -1,6 +1,9 @@
 # 29 — Revisión R9 · Higiene, catálogo P2 y plataforma
 
 **Estado:** Gate SLICE-210 ✅; slices código **211+** pendientes.  
+**Próximo código:** SLICE-211 (soft delete núcleo). SLICE-214 no aplica.  
+**Acta inventario:** 2026-12-02 (esta sección). Repo `main` adelantado a `origin` (commits R8/UX/210); **sin push** hasta pedido.
+
 **Prerrequisito:** R8 Ola 1 (ticket, backup, HID) cerrada en código; R7 catálogo barrio ✅.  
 **Excluye:** emisión SII, cola DTE, Kora ([`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md)); fiado (DEC-068); piloto hardware **impresora térmica / cuña HID / BLE**; Transbank live; venta por peso (balanza).
 
@@ -22,6 +25,17 @@ flowchart LR
 Cerrar pendientes de **datos e inventario** (ocultar SKU, cifrado local), **catálogo avanzado barrio** (foto, dimensiones, lotes, FEFO) y **decisiones de plataforma** (Windows canónico, OpenAPI), sin bloquear por periféricos ni fiscal.
 
 R8 Olas 2–3 de [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md) se ejecutan aquí.
+
+## Inventario 2026-12-02
+
+| Ámbito | Pendiente | Notas |
+|--------|-----------|--------|
+| Gate A | 211–213 | 214 N/A (DEC-038) |
+| Gate B | 215–220 | Tras cifrado |
+| Gate C | 221–222 | Acta DEC-026 + OpenAPI |
+| Ops | Push 3 commits | Solo a pedido |
+| Tests | e2e HID | No bloquea (sin hardware) |
+| Parqueado | Impresora/HID/BLE, Transbank live, SII/Kora, fiado, RF-013, pesables | DEC-030/031 abiertas |
 
 ## Gate A — Higiene de datos (211–214)
 
