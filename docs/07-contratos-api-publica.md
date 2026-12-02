@@ -124,6 +124,22 @@ Quita referencia y archivo local.
 
 **Tests:** SC-216-* en `set_product_photo_test.dart`, `product_service_test.dart`, `drift_product_repository_test.dart`. Runbook [`runbooks/r9-product-photos.md`](../runbooks/r9-product-photos.md).
 
+### `PUT /v0/stores/{storeId}/products/{productId}/physical-specs` (RF-109, SLICE-218)
+
+Requiere `configurarCatalogo`. Campos opcionales informativos (DEC-009-R9): gramos y largo/ancho/alto en cm. `null` en cualquier campo lo borra.
+
+**Request (in-process `SetProductPhysicalSpecsRequest`)**
+
+```json
+{ "weightGrams": 1000, "lengthCm": 30, "widthCm": 20, "heightCm": 10 }
+```
+
+**Response 200** — `ProductResponse` con los campos actualizados. No altera stock ni checkout.
+
+**Tests:** SC-218-* en `set_product_physical_specs_test.dart`, `product_service_test.dart`, `drift_product_repository_test.dart`.
+
+**Alta:** `CreateProductRequest` acepta los mismos campos opcionales.
+
 ---
 
 ### `GET /v0/stores/{storeId}/products` (RF-091, SLICE-79)

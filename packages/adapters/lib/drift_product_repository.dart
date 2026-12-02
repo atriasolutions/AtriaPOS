@@ -26,6 +26,10 @@ class DriftProductRepository implements ProductRepository {
             lowStockThreshold: Value(product.lowStockThreshold),
             catalogHidden: Value(product.catalogHidden),
             photoLocalPath: Value(product.photoLocalPath),
+            weightGrams: Value(product.weightGrams),
+            lengthCm: Value(product.lengthCm),
+            widthCm: Value(product.widthCm),
+            heightCm: Value(product.heightCm),
           ),
         );
   }
@@ -159,5 +163,9 @@ class DriftProductRepository implements ProductRepository {
         lowStockThreshold: row.lowStockThreshold,
         catalogHidden: row.catalogHidden,
         photoLocalPath: row.photoLocalPath,
+        weightGrams: row.weightGrams,
+        lengthCm: row.lengthCm,
+        widthCm: row.widthCm,
+        heightCm: row.heightCm,
       );
 }

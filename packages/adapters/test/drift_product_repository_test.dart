@@ -88,6 +88,33 @@ void main() {
     expect(reloaded?.photoLocalPath, isNotNull);
   });
 
+  test('SC-218-01 Drift persiste peso y dimensiones', () async {
+    final setSpecs = SetProductPhysicalSpecs(
+      repository,
+      InMemorySessionProvider.supervisor(),
+    );
+    final created = await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Paquete',
+        salePriceClp: 900,
+      ),
+    );
+    await setSpecs(
+      SetProductPhysicalSpecsInput(
+        storeId: storeId,
+        productId: created.id,
+        weightGrams: 450,
+        lengthCm: 12,
+        widthCm: 8,
+        heightCm: 5,
+      ),
+    );
+    final reloaded = await repository.findById(storeId, created.id);
+    expect(reloaded?.weightGrams, 450);
+    expect(reloaded?.lengthCm, 12);
+  });
+
   test('barcode duplicado → CONFLICTO vía caso de uso', () async {
     await createProduct(
       const CreateProductInput(

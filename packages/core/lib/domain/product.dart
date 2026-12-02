@@ -1,4 +1,5 @@
 import 'failures.dart';
+import 'product_physical_specs.dart';
 import 'product_id.dart';
 import 'product_qr.dart';
 import 'store_id.dart';
@@ -20,6 +21,10 @@ class Product {
     this.lowStockThreshold,
     this.catalogHidden = false,
     this.photoLocalPath,
+    this.weightGrams,
+    this.lengthCm,
+    this.widthCm,
+    this.heightCm,
   });
 
   final ProductId id;
@@ -36,6 +41,10 @@ class Product {
   final int? lowStockThreshold;
   final bool catalogHidden;
   final String? photoLocalPath;
+  final int? weightGrams;
+  final int? lengthCm;
+  final int? widthCm;
+  final int? heightCm;
 
   static Product create({
     required ProductId id,
@@ -49,6 +58,10 @@ class Product {
     int? costClp,
     bool blockWhenOutOfStock = true,
     int? lowStockThreshold,
+    int? weightGrams,
+    int? lengthCm,
+    int? widthCm,
+    int? heightCm,
   }) {
     final trimmedName = name.trim();
     if (trimmedName.isEmpty) {
@@ -68,6 +81,12 @@ class Product {
         'El umbral de stock bajo no puede ser negativo',
       );
     }
+    ProductPhysicalSpecs.validate(
+      weightGrams: weightGrams,
+      lengthCm: lengthCm,
+      widthCm: widthCm,
+      heightCm: heightCm,
+    );
 
     return Product(
       id: id,
@@ -83,6 +102,44 @@ class Product {
       blockWhenOutOfStock: blockWhenOutOfStock,
       lowStockThreshold: lowStockThreshold,
       catalogHidden: false,
+      weightGrams: weightGrams,
+      lengthCm: lengthCm,
+      widthCm: widthCm,
+      heightCm: heightCm,
+    );
+  }
+
+  Product withPhysicalSpecs({
+    int? weightGrams,
+    int? lengthCm,
+    int? widthCm,
+    int? heightCm,
+  }) {
+    ProductPhysicalSpecs.validate(
+      weightGrams: weightGrams,
+      lengthCm: lengthCm,
+      widthCm: widthCm,
+      heightCm: heightCm,
+    );
+    return Product(
+      id: id,
+      storeId: storeId,
+      name: name,
+      salePriceClp: salePriceClp,
+      stock: stock,
+      barcode: barcode,
+      brand: brand,
+      categoryId: categoryId,
+      qrPayload: qrPayload,
+      costClp: costClp,
+      blockWhenOutOfStock: blockWhenOutOfStock,
+      lowStockThreshold: lowStockThreshold,
+      catalogHidden: catalogHidden,
+      photoLocalPath: photoLocalPath,
+      weightGrams: weightGrams,
+      lengthCm: lengthCm,
+      widthCm: widthCm,
+      heightCm: heightCm,
     );
   }
 
@@ -103,6 +160,10 @@ class Product {
       lowStockThreshold: lowStockThreshold,
       catalogHidden: hidden,
       photoLocalPath: photoLocalPath,
+      weightGrams: weightGrams,
+      lengthCm: lengthCm,
+      widthCm: widthCm,
+      heightCm: heightCm,
     );
   }
 
@@ -122,6 +183,10 @@ class Product {
       lowStockThreshold: lowStockThreshold,
       catalogHidden: catalogHidden,
       photoLocalPath: path,
+      weightGrams: weightGrams,
+      lengthCm: lengthCm,
+      widthCm: widthCm,
+      heightCm: heightCm,
     );
   }
 
@@ -147,6 +212,10 @@ class Product {
       lowStockThreshold: lowStockThreshold,
       catalogHidden: catalogHidden,
       photoLocalPath: photoLocalPath,
+      weightGrams: weightGrams,
+      lengthCm: lengthCm,
+      widthCm: widthCm,
+      heightCm: heightCm,
     );
   }
 

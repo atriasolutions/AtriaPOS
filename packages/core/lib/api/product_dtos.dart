@@ -10,6 +10,10 @@ class CreateProductRequest {
     this.initialStock = 0,
     this.blockWhenOutOfStock = true,
     this.lowStockThreshold,
+    this.weightGrams,
+    this.lengthCm,
+    this.widthCm,
+    this.heightCm,
   });
 
   final String name;
@@ -21,6 +25,24 @@ class CreateProductRequest {
   final int initialStock;
   final bool blockWhenOutOfStock;
   final int? lowStockThreshold;
+  final int? weightGrams;
+  final int? lengthCm;
+  final int? widthCm;
+  final int? heightCm;
+}
+
+class SetProductPhysicalSpecsRequest {
+  const SetProductPhysicalSpecsRequest({
+    this.weightGrams,
+    this.lengthCm,
+    this.widthCm,
+    this.heightCm,
+  });
+
+  final int? weightGrams;
+  final int? lengthCm;
+  final int? widthCm;
+  final int? heightCm;
 }
 
 class SetProductCatalogHiddenRequest {
@@ -57,6 +79,10 @@ class ProductResponse {
     this.qrPayload,
     this.catalogHidden = false,
     this.photoLocalPath,
+    this.weightGrams,
+    this.lengthCm,
+    this.widthCm,
+    this.heightCm,
   });
 
   final String id;
@@ -69,6 +95,10 @@ class ProductResponse {
   final String? qrPayload;
   final bool catalogHidden;
   final String? photoLocalPath;
+  final int? weightGrams;
+  final int? lengthCm;
+  final int? widthCm;
+  final int? heightCm;
 }
 
 class ProductSearchItem {

@@ -51,7 +51,9 @@ class ProductService {
         _photoStorage = photoStorage,
         _setPhoto = SetProductPhoto(repository, photoStorage, sessions),
         _clearPhoto = ClearProductPhoto(repository, photoStorage, sessions),
-        _getPhotoBytes = GetProductPhotoBytes(repository, photoStorage);
+        _getPhotoBytes = GetProductPhotoBytes(repository, photoStorage),
+        _setPhysicalSpecs =
+            SetProductPhysicalSpecs(repository, sessions);
 
   final ProductRepository _repository;
   final StoreProductCategoryRepository _categories;
@@ -67,6 +69,7 @@ class ProductService {
   final SetProductPhoto _setPhoto;
   final ClearProductPhoto _clearPhoto;
   final GetProductPhotoBytes _getPhotoBytes;
+  final SetProductPhysicalSpecs _setPhysicalSpecs;
 
   ProductPhotoStorage get photoStorage => _photoStorage;
 
@@ -87,6 +90,10 @@ class ProductService {
           costClp: request.costClp,
           blockWhenOutOfStock: request.blockWhenOutOfStock,
           lowStockThreshold: request.lowStockThreshold,
+          weightGrams: request.weightGrams,
+          lengthCm: request.lengthCm,
+          widthCm: request.widthCm,
+          heightCm: request.heightCm,
         ),
       );
       final names = await _categoryNameMap(storeId);
@@ -358,6 +365,52 @@ class ProductService {
     }
   }
 
+  Future<ApiResult<ProductResponse>> setProductPhysicalSpecs(
+    StoreId storeId,
+    ProductId productId,
+    SetProductPhysicalSpecsRequest request,
+  ) async {
+    try {
+      final product = await _setPhysicalSpecs(
+        SetProductPhysicalSpecsInput(
+          storeId: storeId,
+          productId: productId,
+          weightGrams: request.weightGrams,
+          lengthCm: request.lengthCm,
+          widthCm: request.widthCm,
+          heightCm: request.heightCm,
+        ),
+      );
+      final names = await _categoryNameMap(storeId);
+      return ApiSuccess(_toResponse(product, names), statusCode: 200);
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
   Future<ApiResult<ProductResponse>> setProductCatalogHidden(
     StoreId storeId,
     ProductId productId,
@@ -451,6 +504,10 @@ class ProductService {
         qrPayload: product.qrPayload,
         catalogHidden: product.catalogHidden,
         photoLocalPath: product.photoLocalPath,
+        weightGrams: product.weightGrams,
+        lengthCm: product.lengthCm,
+        widthCm: product.widthCm,
+        heightCm: product.heightCm,
       );
 
   ProductSearchItem _toSearchItem(

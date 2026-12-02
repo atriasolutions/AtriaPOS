@@ -689,6 +689,50 @@ class $ProductsTable extends Products
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _weightGramsMeta = const VerificationMeta(
+    'weightGrams',
+  );
+  @override
+  late final GeneratedColumn<int> weightGrams = GeneratedColumn<int>(
+    'weight_grams',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lengthCmMeta = const VerificationMeta(
+    'lengthCm',
+  );
+  @override
+  late final GeneratedColumn<int> lengthCm = GeneratedColumn<int>(
+    'length_cm',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _widthCmMeta = const VerificationMeta(
+    'widthCm',
+  );
+  @override
+  late final GeneratedColumn<int> widthCm = GeneratedColumn<int>(
+    'width_cm',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _heightCmMeta = const VerificationMeta(
+    'heightCm',
+  );
+  @override
+  late final GeneratedColumn<int> heightCm = GeneratedColumn<int>(
+    'height_cm',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -705,6 +749,10 @@ class $ProductsTable extends Products
     lowStockThreshold,
     catalogHidden,
     photoLocalPath,
+    weightGrams,
+    lengthCm,
+    widthCm,
+    heightCm,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -826,6 +874,33 @@ class $ProductsTable extends Products
         ),
       );
     }
+    if (data.containsKey('weight_grams')) {
+      context.handle(
+        _weightGramsMeta,
+        weightGrams.isAcceptableOrUnknown(
+          data['weight_grams']!,
+          _weightGramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('length_cm')) {
+      context.handle(
+        _lengthCmMeta,
+        lengthCm.isAcceptableOrUnknown(data['length_cm']!, _lengthCmMeta),
+      );
+    }
+    if (data.containsKey('width_cm')) {
+      context.handle(
+        _widthCmMeta,
+        widthCm.isAcceptableOrUnknown(data['width_cm']!, _widthCmMeta),
+      );
+    }
+    if (data.containsKey('height_cm')) {
+      context.handle(
+        _heightCmMeta,
+        heightCm.isAcceptableOrUnknown(data['height_cm']!, _heightCmMeta),
+      );
+    }
     return context;
   }
 
@@ -891,6 +966,22 @@ class $ProductsTable extends Products
         DriftSqlType.string,
         data['${effectivePrefix}photo_local_path'],
       ),
+      weightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weight_grams'],
+      ),
+      lengthCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}length_cm'],
+      ),
+      widthCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}width_cm'],
+      ),
+      heightCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height_cm'],
+      ),
     );
   }
 
@@ -915,6 +1006,10 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
   final int? lowStockThreshold;
   final bool catalogHidden;
   final String? photoLocalPath;
+  final int? weightGrams;
+  final int? lengthCm;
+  final int? widthCm;
+  final int? heightCm;
   const ProductRow({
     required this.id,
     required this.storeId,
@@ -930,6 +1025,10 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     this.lowStockThreshold,
     required this.catalogHidden,
     this.photoLocalPath,
+    this.weightGrams,
+    this.lengthCm,
+    this.widthCm,
+    this.heightCm,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -961,6 +1060,18 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     map['catalog_hidden'] = Variable<bool>(catalogHidden);
     if (!nullToAbsent || photoLocalPath != null) {
       map['photo_local_path'] = Variable<String>(photoLocalPath);
+    }
+    if (!nullToAbsent || weightGrams != null) {
+      map['weight_grams'] = Variable<int>(weightGrams);
+    }
+    if (!nullToAbsent || lengthCm != null) {
+      map['length_cm'] = Variable<int>(lengthCm);
+    }
+    if (!nullToAbsent || widthCm != null) {
+      map['width_cm'] = Variable<int>(widthCm);
+    }
+    if (!nullToAbsent || heightCm != null) {
+      map['height_cm'] = Variable<int>(heightCm);
     }
     return map;
   }
@@ -995,6 +1106,18 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       photoLocalPath: photoLocalPath == null && nullToAbsent
           ? const Value.absent()
           : Value(photoLocalPath),
+      weightGrams: weightGrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weightGrams),
+      lengthCm: lengthCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lengthCm),
+      widthCm: widthCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(widthCm),
+      heightCm: heightCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(heightCm),
     );
   }
 
@@ -1020,6 +1143,10 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       lowStockThreshold: serializer.fromJson<int?>(json['lowStockThreshold']),
       catalogHidden: serializer.fromJson<bool>(json['catalogHidden']),
       photoLocalPath: serializer.fromJson<String?>(json['photoLocalPath']),
+      weightGrams: serializer.fromJson<int?>(json['weightGrams']),
+      lengthCm: serializer.fromJson<int?>(json['lengthCm']),
+      widthCm: serializer.fromJson<int?>(json['widthCm']),
+      heightCm: serializer.fromJson<int?>(json['heightCm']),
     );
   }
   @override
@@ -1040,6 +1167,10 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       'lowStockThreshold': serializer.toJson<int?>(lowStockThreshold),
       'catalogHidden': serializer.toJson<bool>(catalogHidden),
       'photoLocalPath': serializer.toJson<String?>(photoLocalPath),
+      'weightGrams': serializer.toJson<int?>(weightGrams),
+      'lengthCm': serializer.toJson<int?>(lengthCm),
+      'widthCm': serializer.toJson<int?>(widthCm),
+      'heightCm': serializer.toJson<int?>(heightCm),
     };
   }
 
@@ -1058,6 +1189,10 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     Value<int?> lowStockThreshold = const Value.absent(),
     bool? catalogHidden,
     Value<String?> photoLocalPath = const Value.absent(),
+    Value<int?> weightGrams = const Value.absent(),
+    Value<int?> lengthCm = const Value.absent(),
+    Value<int?> widthCm = const Value.absent(),
+    Value<int?> heightCm = const Value.absent(),
   }) => ProductRow(
     id: id ?? this.id,
     storeId: storeId ?? this.storeId,
@@ -1077,6 +1212,10 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     photoLocalPath: photoLocalPath.present
         ? photoLocalPath.value
         : this.photoLocalPath,
+    weightGrams: weightGrams.present ? weightGrams.value : this.weightGrams,
+    lengthCm: lengthCm.present ? lengthCm.value : this.lengthCm,
+    widthCm: widthCm.present ? widthCm.value : this.widthCm,
+    heightCm: heightCm.present ? heightCm.value : this.heightCm,
   );
   ProductRow copyWithCompanion(ProductsCompanion data) {
     return ProductRow(
@@ -1106,6 +1245,12 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       photoLocalPath: data.photoLocalPath.present
           ? data.photoLocalPath.value
           : this.photoLocalPath,
+      weightGrams: data.weightGrams.present
+          ? data.weightGrams.value
+          : this.weightGrams,
+      lengthCm: data.lengthCm.present ? data.lengthCm.value : this.lengthCm,
+      widthCm: data.widthCm.present ? data.widthCm.value : this.widthCm,
+      heightCm: data.heightCm.present ? data.heightCm.value : this.heightCm,
     );
   }
 
@@ -1125,7 +1270,11 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
           ..write('lowStockThreshold: $lowStockThreshold, ')
           ..write('catalogHidden: $catalogHidden, ')
-          ..write('photoLocalPath: $photoLocalPath')
+          ..write('photoLocalPath: $photoLocalPath, ')
+          ..write('weightGrams: $weightGrams, ')
+          ..write('lengthCm: $lengthCm, ')
+          ..write('widthCm: $widthCm, ')
+          ..write('heightCm: $heightCm')
           ..write(')'))
         .toString();
   }
@@ -1146,6 +1295,10 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     lowStockThreshold,
     catalogHidden,
     photoLocalPath,
+    weightGrams,
+    lengthCm,
+    widthCm,
+    heightCm,
   );
   @override
   bool operator ==(Object other) =>
@@ -1164,7 +1317,11 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           other.blockWhenOutOfStock == this.blockWhenOutOfStock &&
           other.lowStockThreshold == this.lowStockThreshold &&
           other.catalogHidden == this.catalogHidden &&
-          other.photoLocalPath == this.photoLocalPath);
+          other.photoLocalPath == this.photoLocalPath &&
+          other.weightGrams == this.weightGrams &&
+          other.lengthCm == this.lengthCm &&
+          other.widthCm == this.widthCm &&
+          other.heightCm == this.heightCm);
 }
 
 class ProductsCompanion extends UpdateCompanion<ProductRow> {
@@ -1182,6 +1339,10 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
   final Value<int?> lowStockThreshold;
   final Value<bool> catalogHidden;
   final Value<String?> photoLocalPath;
+  final Value<int?> weightGrams;
+  final Value<int?> lengthCm;
+  final Value<int?> widthCm;
+  final Value<int?> heightCm;
   final Value<int> rowid;
   const ProductsCompanion({
     this.id = const Value.absent(),
@@ -1198,6 +1359,10 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     this.lowStockThreshold = const Value.absent(),
     this.catalogHidden = const Value.absent(),
     this.photoLocalPath = const Value.absent(),
+    this.weightGrams = const Value.absent(),
+    this.lengthCm = const Value.absent(),
+    this.widthCm = const Value.absent(),
+    this.heightCm = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ProductsCompanion.insert({
@@ -1215,6 +1380,10 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     this.lowStockThreshold = const Value.absent(),
     this.catalogHidden = const Value.absent(),
     this.photoLocalPath = const Value.absent(),
+    this.weightGrams = const Value.absent(),
+    this.lengthCm = const Value.absent(),
+    this.widthCm = const Value.absent(),
+    this.heightCm = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        storeId = Value(storeId),
@@ -1237,6 +1406,10 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Expression<int>? lowStockThreshold,
     Expression<bool>? catalogHidden,
     Expression<String>? photoLocalPath,
+    Expression<int>? weightGrams,
+    Expression<int>? lengthCm,
+    Expression<int>? widthCm,
+    Expression<int>? heightCm,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1255,6 +1428,10 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       if (lowStockThreshold != null) 'low_stock_threshold': lowStockThreshold,
       if (catalogHidden != null) 'catalog_hidden': catalogHidden,
       if (photoLocalPath != null) 'photo_local_path': photoLocalPath,
+      if (weightGrams != null) 'weight_grams': weightGrams,
+      if (lengthCm != null) 'length_cm': lengthCm,
+      if (widthCm != null) 'width_cm': widthCm,
+      if (heightCm != null) 'height_cm': heightCm,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1274,6 +1451,10 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Value<int?>? lowStockThreshold,
     Value<bool>? catalogHidden,
     Value<String?>? photoLocalPath,
+    Value<int?>? weightGrams,
+    Value<int?>? lengthCm,
+    Value<int?>? widthCm,
+    Value<int?>? heightCm,
     Value<int>? rowid,
   }) {
     return ProductsCompanion(
@@ -1291,6 +1472,10 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       lowStockThreshold: lowStockThreshold ?? this.lowStockThreshold,
       catalogHidden: catalogHidden ?? this.catalogHidden,
       photoLocalPath: photoLocalPath ?? this.photoLocalPath,
+      weightGrams: weightGrams ?? this.weightGrams,
+      lengthCm: lengthCm ?? this.lengthCm,
+      widthCm: widthCm ?? this.widthCm,
+      heightCm: heightCm ?? this.heightCm,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1342,6 +1527,18 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     if (photoLocalPath.present) {
       map['photo_local_path'] = Variable<String>(photoLocalPath.value);
     }
+    if (weightGrams.present) {
+      map['weight_grams'] = Variable<int>(weightGrams.value);
+    }
+    if (lengthCm.present) {
+      map['length_cm'] = Variable<int>(lengthCm.value);
+    }
+    if (widthCm.present) {
+      map['width_cm'] = Variable<int>(widthCm.value);
+    }
+    if (heightCm.present) {
+      map['height_cm'] = Variable<int>(heightCm.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1365,6 +1562,10 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
           ..write('lowStockThreshold: $lowStockThreshold, ')
           ..write('catalogHidden: $catalogHidden, ')
           ..write('photoLocalPath: $photoLocalPath, ')
+          ..write('weightGrams: $weightGrams, ')
+          ..write('lengthCm: $lengthCm, ')
+          ..write('widthCm: $widthCm, ')
+          ..write('heightCm: $heightCm, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -12175,6 +12376,10 @@ typedef $$ProductsTableCreateCompanionBuilder = ProductsCompanion Function({
   Value<int?> lowStockThreshold,
   Value<bool> catalogHidden,
   Value<String?> photoLocalPath,
+  Value<int?> weightGrams,
+  Value<int?> lengthCm,
+  Value<int?> widthCm,
+  Value<int?> heightCm,
   Value<int> rowid,
 });
 typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
@@ -12192,6 +12397,10 @@ typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
   Value<int?> lowStockThreshold,
   Value<bool> catalogHidden,
   Value<String?> photoLocalPath,
+  Value<int?> weightGrams,
+  Value<int?> lengthCm,
+  Value<int?> widthCm,
+  Value<int?> heightCm,
   Value<int> rowid,
 });
 
@@ -12271,6 +12480,26 @@ class $$ProductsTableFilterComposer
 
   ColumnFilters<String> get photoLocalPath => $composableBuilder(
     column: $table.photoLocalPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lengthCm => $composableBuilder(
+    column: $table.lengthCm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get widthCm => $composableBuilder(
+    column: $table.widthCm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get heightCm => $composableBuilder(
+    column: $table.heightCm,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -12353,6 +12582,26 @@ class $$ProductsTableOrderingComposer
     column: $table.photoLocalPath,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lengthCm => $composableBuilder(
+    column: $table.lengthCm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get widthCm => $composableBuilder(
+    column: $table.widthCm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get heightCm => $composableBuilder(
+    column: $table.heightCm,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProductsTableAnnotationComposer
@@ -12417,6 +12666,20 @@ class $$ProductsTableAnnotationComposer
     column: $table.photoLocalPath,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lengthCm =>
+      $composableBuilder(column: $table.lengthCm, builder: (column) => column);
+
+  GeneratedColumn<int> get widthCm =>
+      $composableBuilder(column: $table.widthCm, builder: (column) => column);
+
+  GeneratedColumn<int> get heightCm =>
+      $composableBuilder(column: $table.heightCm, builder: (column) => column);
 }
 
 class $$ProductsTableTableManager
@@ -12464,6 +12727,10 @@ class $$ProductsTableTableManager
                 Value<int?> lowStockThreshold = const Value.absent(),
                 Value<bool> catalogHidden = const Value.absent(),
                 Value<String?> photoLocalPath = const Value.absent(),
+                Value<int?> weightGrams = const Value.absent(),
+                Value<int?> lengthCm = const Value.absent(),
+                Value<int?> widthCm = const Value.absent(),
+                Value<int?> heightCm = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProductsCompanion(
                 id: id,
@@ -12480,6 +12747,10 @@ class $$ProductsTableTableManager
                 lowStockThreshold: lowStockThreshold,
                 catalogHidden: catalogHidden,
                 photoLocalPath: photoLocalPath,
+                weightGrams: weightGrams,
+                lengthCm: lengthCm,
+                widthCm: widthCm,
+                heightCm: heightCm,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -12498,6 +12769,10 @@ class $$ProductsTableTableManager
                 Value<int?> lowStockThreshold = const Value.absent(),
                 Value<bool> catalogHidden = const Value.absent(),
                 Value<String?> photoLocalPath = const Value.absent(),
+                Value<int?> weightGrams = const Value.absent(),
+                Value<int?> lengthCm = const Value.absent(),
+                Value<int?> widthCm = const Value.absent(),
+                Value<int?> heightCm = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProductsCompanion.insert(
                 id: id,
@@ -12514,6 +12789,10 @@ class $$ProductsTableTableManager
                 lowStockThreshold: lowStockThreshold,
                 catalogHidden: catalogHidden,
                 photoLocalPath: photoLocalPath,
+                weightGrams: weightGrams,
+                lengthCm: lengthCm,
+                widthCm: widthCm,
+                heightCm: heightCm,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

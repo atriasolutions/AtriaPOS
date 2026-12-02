@@ -58,6 +58,11 @@ class Products extends Table {
       boolean().named('catalog_hidden').withDefault(const Constant(false))();
   TextColumn get photoLocalPath =>
       text().named('photo_local_path').nullable()();
+  IntColumn get weightGrams =>
+      integer().named('weight_grams').nullable()();
+  IntColumn get lengthCm => integer().named('length_cm').nullable()();
+  IntColumn get widthCm => integer().named('width_cm').nullable()();
+  IntColumn get heightCm => integer().named('height_cm').nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -380,7 +385,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 32;
+  int get schemaVersion => 33;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -580,6 +585,12 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
           }
           if (from < 32) {
             await m.addColumn(products, products.photoLocalPath);
+          }
+          if (from < 33) {
+            await m.addColumn(products, products.weightGrams);
+            await m.addColumn(products, products.lengthCm);
+            await m.addColumn(products, products.widthCm);
+            await m.addColumn(products, products.heightCm);
           }
         },
       );

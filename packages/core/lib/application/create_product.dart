@@ -17,6 +17,10 @@ class CreateProductInput {
     this.costClp,
     this.blockWhenOutOfStock = true,
     this.lowStockThreshold,
+    this.weightGrams,
+    this.lengthCm,
+    this.widthCm,
+    this.heightCm,
   });
 
   final StoreId storeId;
@@ -29,6 +33,10 @@ class CreateProductInput {
   final int? costClp;
   final bool blockWhenOutOfStock;
   final int? lowStockThreshold;
+  final int? weightGrams;
+  final int? lengthCm;
+  final int? widthCm;
+  final int? heightCm;
 }
 
 class CreateProduct {
@@ -77,6 +85,10 @@ class CreateProduct {
       costClp: input.costClp,
       blockWhenOutOfStock: input.blockWhenOutOfStock,
       lowStockThreshold: input.lowStockThreshold,
+      weightGrams: input.weightGrams,
+      lengthCm: input.lengthCm,
+      widthCm: input.widthCm,
+      heightCm: input.heightCm,
     );
 
     await _repository.save(product);

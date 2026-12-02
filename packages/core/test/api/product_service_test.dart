@@ -173,6 +173,36 @@ void main() {
     expect(hit.photoLocalPath, isNotNull);
   });
 
+  test('SC-218-API peso y dimensiones en producto', () async {
+    final created = await service.createProduct(
+      storeId,
+      const CreateProductRequest(
+        name: 'Detergente',
+        salePriceClp: 3500,
+        weightGrams: 800,
+        lengthCm: 15,
+      ),
+    );
+    final productId = (created as ApiSuccess<ProductResponse>).data.id;
+    expect(
+      (created as ApiSuccess<ProductResponse>).data.weightGrams,
+      800,
+    );
+    final updated = await service.setProductPhysicalSpecs(
+      storeId,
+      productId,
+      const SetProductPhysicalSpecsRequest(
+        weightGrams: 900,
+        widthCm: 10,
+      ),
+    );
+    expect(updated, isA<ApiSuccess<ProductResponse>>());
+    final data = (updated as ApiSuccess<ProductResponse>).data;
+    expect(data.weightGrams, 900);
+    expect(data.widthCm, 10);
+    expect(data.lengthCm, isNull);
+  });
+
   test('searchProducts 200 con items', () async {
     await service.createProduct(
       storeId,

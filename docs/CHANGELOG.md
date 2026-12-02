@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-218: Peso/dimensiones informativos — `SetProductPhysicalSpecs`, Drift v33, API RF-109; SC-218-*.
 - SLICE-217: UI foto SKU — ficha/alta/Vender, `ProductPhotoView`, selector archivo; `ProductSearchItem.photoLocalPath`; SC-217-UI.
 - SLICE-216: Foto producto local — `ProductPhotoStorage`, `SetProductPhoto`, Drift v32, API photo, runbook; SC-216-*.
 - SLICE-215: Gate catálogo P2 — doc 30, DEC-009-enmienda-r9, RF-108/109 listos, Q5 discovery, acceptance SC-215-DOC.
