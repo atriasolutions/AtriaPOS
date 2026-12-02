@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-228: Cierre gate R10 — evidencia agregada CERRADO, SC-028-03; SC-228-DOC.
+- SLICE-227: Periféricos R8 N/A en piloto R10; SC-227-*.
 - SLICE-226: Evidencia piloto R10 — `r10-piloto-evidencia.md` CERRADO DEC-074; SC-226-PILOT.
 - SLICE-225: Guía jornada R10 — `r10-jornada-piloto.md`, índice tienda actualizado; SC-225-DOC.
 - SLICE-224: Kit Windows R10 — runbook ampliado, `prepare-pos-windows-release.ps1`; SC-224-OPS.

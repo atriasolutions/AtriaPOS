@@ -56,7 +56,7 @@ Cada slice entrega valor demostrable y tests verdes.
 | 50 | SLICE-50 | Piloto BLE evidencia | RNF-041 | **ABIERTO** — SC-011-BLE-01; evidencia CERRADO en hardware |
 | 51 | SLICE-51 | Acta backlog | — | `main` `2f10165`; SLICE-50 ABIERTO explícito; §8 acta |
 | 52 | SLICE-52 | Central BLE Windows | RNF-041 | `flutter_blue_plus_windows`; SC-011-BLE-03; companion service data; smoke manual; SC-011-BLE-01 sigue abierto |
-| 53 | SLICE-53 | Piloto tienda demo | RF-030/031 | Evidencia **PARCIAL**; SC-028-03; BLE (SLICE-50) pendiente |
+| 53 | SLICE-53 | Piloto tienda demo | RF-030/031 | Demo fake ✅; SC-028-03 **CERRADO** vía R10 DEC-074 |
 | 54 | SLICE-54 | Cierre revisión 1 | — | Evidencia operador; PR 52–53 → `main`; acta §10; plan R2 en doc 20 |
 | 55 | SLICE-55 | Marca Atria POS + repo | — | DEC-044; README/AGENTS; runbook migración; push `atria-pos` |
 | 56 | SLICE-56 | Identidad técnica Atria POS | — | kAppName, BLE, BD, barrel `atria_pos_core.dart` |
@@ -266,12 +266,12 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 220 | SLICE-220 | Core | FEFO checkout | RF-085 | SC-220-* ✅ |
 | 221 | SLICE-221 | Docs | DEC-026 plataforma | — | SC-221-DOC ✅ |
 | 222 | SLICE-222 | Ops | OpenAPI contrato 07 | DEC-037 | SC-222-* ✅ |
-| 223 | SLICE-223 | Docs | Gate R10 piloto tienda | DEC-074 | SC-223-DOC |
+| 223 | SLICE-223 | Docs | Gate R10 piloto tienda | DEC-074 | SC-223-DOC ✅ |
 | 224 | SLICE-224 | Ops | Kit despliegue Windows | DEC-026 | SC-224-OPS ✅ |
 | 225 | SLICE-225 | Docs | Guía jornada piloto R8/R9 | RF-030, RF-098 | SC-225-DOC ✅ |
 | 226 | SLICE-226 | Ops | Evidencia campo R10 | — | SC-226-PILOT ✅ |
-| 227 | SLICE-227 | Ops | Ticket/HID piloto o N/A | RF-103, RF-105 | SC-227-* |
-| 228 | SLICE-228 | Docs | Cierre gate R10 | DEC-074 | SC-228-DOC |
+| 227 | SLICE-227 | Ops | Ticket/HID piloto o N/A | RF-103, RF-105 | SC-227-* ✅ |
+| 228 | SLICE-228 | Docs | Cierre gate R10 | DEC-074 | SC-228-DOC ✅ |
 
 Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Piloto R10: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.
 
