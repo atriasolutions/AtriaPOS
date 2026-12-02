@@ -253,8 +253,21 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 207 | SLICE-207 | Core/POS | Export backup dueño | RF-104 | SC-207-* ✅ |
 | 208 | SLICE-208 | Core/POS | Restore backup | RF-104 | SC-208-* ✅ |
 | 209 | SLICE-209 | POS | HID cuña Vender/alta | RF-105 | SC-209-UI ✅ |
+| 210 | SLICE-210 | Docs | Gate R9 higiene/catálogo/plataforma | RF-106–109 borr. | SC-210-DOC ✅ |
+| 211 | SLICE-211 | Core | Soft delete producto | RF-106 | SC-211-* |
+| 212 | SLICE-212 | POS | UI ocultar SKU | RF-106 | SC-212-UI |
+| 213 | SLICE-213 | Adapters | Cifrado DB reposo | RF-107, RNF-012 | SC-213-* |
+| 214 | SLICE-214 | — | Auditoría mínima | RF-070 | N/A (DEC-038 gate) |
+| 215 | SLICE-215 | Docs | Gate catálogo P2 + DEC-009 | RF-108 borr. | SC-215-DOC |
+| 216 | SLICE-216 | Core | Foto local SKU | RF-108 | SC-216-* |
+| 217 | SLICE-217 | POS | Foto alta/Vender | RF-108 | SC-217-UI |
+| 218 | SLICE-218 | Core | Peso/dimensiones ficha | RF-109 | SC-218-* |
+| 219 | SLICE-219 | Core | Stock por lote | RF-085 | SC-219-* |
+| 220 | SLICE-220 | Core | FEFO checkout | RF-085 | SC-220-* |
+| 221 | SLICE-221 | Docs | DEC-026 plataforma | — | SC-221-DOC |
+| 222 | SLICE-222 | Ops | OpenAPI contrato 07 | DEC-037 | SC-222-* |
 
-Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183 y **190 (R7)** cerrados en documentación; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191.
+Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.
 
 ## Orden TDD sugerido (semana orientativa)
 

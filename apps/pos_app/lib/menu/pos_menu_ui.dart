@@ -187,7 +187,7 @@ String popupValueFor(PosMenuEntry entry) {
 String menuLabelFor(PosMenuEntry entry) {
   return switch (entry) {
     PosMenuEntry.shiftSales => 'Ventas del turno',
-    PosMenuEntry.productExchange => 'Cambio mostrador',
+    PosMenuEntry.productExchange => 'Cambio de producto',
     PosMenuEntry.closeShift => 'Cerrar caja',
     PosMenuEntry.shiftCashMovement => 'Movimientos de caja',
     PosMenuEntry.dteQueue => 'Cola DTE',

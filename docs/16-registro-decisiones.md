@@ -23,7 +23,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-015 | P0 | Tolerancia diferencia cierre caja | ✅ | [ADR](decisiones/DEC-turno-slice4.md) (solo reporte S4) | F2 |
 | DEC-016 | P0 | Esquema SQLite v1 (DDL) | ✅ | 08b (products) | F4 |
 | DEC-017 | P0 | Índices búsqueda producto | ✅ | 08b | F4 |
-| DEC-018 | P1 | Cifrado DB en reposo | ⬜ | 05 + ADR | F4 |
+| DEC-018 | P1 | Cifrado DB en reposo | ✅ | [R9 cifrado](decisiones/DEC-035-018-r9.md) | SLICE-213 |
 | DEC-019 | P0 | Tipos DTE MVP (39 afecta/exenta) | ✅ | [ADR](decisiones/DEC-dte-slice5.md) (tipo 39) | SLICE-5 |
 | DEC-020 | P0 | Adaptador DTE: directo SII vs API | ✅ | [ADR](decisiones/DEC-dte-slice5.md) (`FakeDteGateway`) | SLICE-5 |
 | DEC-021 | P0 | Custodia certificado digital | ✅ | [DEC-sii-slice8](decisiones/DEC-sii-slice8.md) + runbooks/sii-cert.md | SLICE-8 |
@@ -32,7 +32,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-043 | P0 | CAF local y folios en SQLite (F3-4) | ✅ | [DEC-sii-slice8](decisiones/DEC-sii-slice8.md) + 08b v7 | SLICE-8 |
 | DEC-024 | P1 | Hash PIN (argon2/bcrypt) | ✅ | [ADR](decisiones/DEC-auth-slice7.md) (bcrypt S7) | SLICE-7 |
 | DEC-025 | P1 | Sesión inactividad (minutos) | ✅ | [ADR](decisiones/DEC-auth-slice7.md) (15 min) | SLICE-7 |
-| DEC-026 | P1 | Android primero vs Win paralelo | ⬜ | ADR | F6 |
+| DEC-026 | P1 | Android primero vs Win paralelo | ✅ | [R9 plataforma](decisiones/DEC-026-037-r9.md) | SLICE-221 |
 | DEC-027 | P1 | Companion + HID; BLE legacy | ✅ | [R8 escáner](decisiones/DEC-027-028-036-r8.md) | SLICE-203, 209 |
 | DEC-028 | P1 | Comprobante caja ESC/POS (no DTE) | ✅ | [R8 impresión](decisiones/DEC-027-028-036-r8.md) | SLICE-204–206 |
 | DEC-029 | P2 | `PaymentTerminalPort` diseño | ✅ | 07 API-015, [DEC-072](decisiones/DEC-072-transbank-r6.md) | SLICE-183 |
@@ -41,10 +41,10 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-032 | P2 | Backend sync (sí/no/cuándo) | ⏸ | 06 | F7 |
 | DEC-033 | P1 | CI GitHub Actions | ✅ | [DEC-ci-slice11](decisiones/DEC-ci-slice11.md) | SLICE-11 |
 | DEC-034 | P0 | Inyección dependencias core | ✅ | [DEC-ui-slice6](decisiones/DEC-ui-slice6.md) + [DEC-005](decisiones/DEC-005-api-in-process.md) | SLICE-7 |
-| DEC-035 | P1 | Soft delete productos | ⬜ | 08b | F4 |
+| DEC-035 | P1 | Soft delete productos | ✅ | [R9 soft delete](decisiones/DEC-035-018-r9.md) | SLICE-211–212 |
 | DEC-036 | P1 | Backup ZIP local + restore | ✅ | [R8 backup](decisiones/DEC-027-028-036-r8.md) | SLICE-207–208 |
-| DEC-037 | P2 | OpenAPI desde contrato 07 | ⬜ | spec | F7 |
-| DEC-038 | P1 | Auditoría campos mínimos | ⬜ | 04 | F2 |
+| DEC-037 | P2 | OpenAPI desde contrato 07 | ✅ | [R9 OpenAPI](decisiones/DEC-026-037-r9.md) | SLICE-222 |
+| DEC-038 | P1 | Auditoría campos mínimos | ✅ | [Checklist R9](decisiones/DEC-038-auditoria-r9.md) | SLICE-214 N/A |
 | DEC-039 | P0 | DEC ya en Gate 1 (D1–D7) | ✅ | 12, 14 | — |
 | DEC-040 | P3 | Multi-tienda un dispositivo | ⏸ | — | F7 |
 | DEC-041 | P0 | Inventario: stock en `products` + movimientos | ✅ | [ADR](decisiones/DEC-inventario-slice2.md) + 08b | SLICE-2 |

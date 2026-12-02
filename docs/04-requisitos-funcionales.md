@@ -325,7 +325,7 @@ Borrador de ingreso o conteo por códigos antes de confirmar stock.
 - Dado boleta emitida, entonces exige flujo NC (RF-096) antes de cerrar cambio fiscal.
 - Dado cambio parcial, cuando la suma de unidades cambiadas alcanza lo vendido, entonces rechaza excesos (`CONFLICTO`).
 - Dado venta con DTE no emitida, cuando confirma cambio, entonces crea venta nueva por SKU entregado y movimientos `CAMBIO_DEVOLUCION` / `CAMBIO_ENTREGA` (SLICE-90).
-- Dado supervisor con permiso, cuando abre **Cambio mostrador** (`product_exchange`), consulta venta por `saleId`, elige línea y confirma cambio en UI (SLICE-91); cajero no ve el ítem de menú.
+- Dado supervisor con permiso, cuando abre **Cambio de producto** (`product_exchange`), consulta venta por `saleId`, elige línea y confirma cambio en UI (SLICE-91); cajero no ve el ítem de menú.
 
 ### RF-096 [M] Nota de crédito electrónica (SLICE-92, DEC-055)
 
@@ -373,6 +373,25 @@ Borrador de ingreso o conteo por códigos antes de confirmar stock.
 - Dado cuña USB en modo teclado, cuando escanea en Vender, entonces dispara la misma búsqueda/agregado que companion.
 - Dado lectura duplicada en ventana corta, entonces ignora el segundo código.
 
+### RF-106 [M] Ocultar producto del catálogo (R9, SLICE-211–212, DEC-035)
+
+- Dado supervisor o dueño, cuando marca un SKU como oculto, entonces deja de aparecer en búsqueda de Vender.
+- Dado ventas históricas del SKU, entonces se conservan líneas y movimientos (sin borrado físico).
+
+### RF-107 [M] Cifrado de datos locales (R9, SLICE-213, DEC-018, RNF-012)
+
+- Dado base SQLite en disco, entonces está cifrada en reposo.
+- Dado restore de backup R8, entonces proceso documentado compatible con base cifrada.
+
+### RF-108 [S] Foto de producto (R9, SLICE-216–217, borrador gate 215)
+
+- Dado archivo de imagen local por SKU, entonces se muestra en ficha y opcionalmente en Vender.
+- Sin almacenamiento en nube en R9.
+
+### RF-109 [S] Peso y dimensiones en ficha (R9, SLICE-218, DEC-009)
+
+- Dado producto no pesable en caja, cuando se registran gramos o medidas, entonces son solo informativos (stock sigue en unidades enteras).
+
 ### RF-093 [S] Cambiar usuario / fin de sesión (SLICE-82)
 
 - Dado sesión expirada, cuando opera en UI, entonces ofrece **Iniciar sesión** y vuelve a login.
@@ -392,6 +411,7 @@ Completar en plan [`15`](15-plan-definicion-pre-implementacion.md) F0-3.
 | RF-020…022 | Inventario | ✅ |
 | RF-030…034 | Ventas | ✅ excepto RF-034 **nunca** (DEC-068 R8); RF-033 en R6 |
 | RF-103…105 | Operación tienda R8 | ✅ |
+| RF-106…109 | Higiene y catálogo R9 | 🔶 borrador gate 210 |
 | RF-040…042 | Caja | ✅ |
 | RF-050…052 | Fiscal POS | ✅ núcleo propio; Kora DTE = complemento no obligatorio |
 | RF-060…062 | Reportes | ✅ mínimo; export profundo = complemento |

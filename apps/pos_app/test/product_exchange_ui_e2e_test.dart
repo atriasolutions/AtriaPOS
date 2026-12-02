@@ -196,7 +196,7 @@ void main() {
     );
   });
 
-  test('SC-091-UI-03 cajero sin Cambio mostrador en menú', () {
+  test('SC-091-UI-03 cajero sin Cambio de producto en menú', () {
     final entries = PosMenuPolicy.visibleForTemplateId(
       UserRole.cajero,
       PosTemplateId.atriaPos,

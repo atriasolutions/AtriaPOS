@@ -277,7 +277,7 @@ class _ProductExchangeScreenState extends State<ProductExchangeScreen> {
     final blockEmitida = ctx?.dteStatus == DteStatus.emitida.apiValue;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Cambio mostrador')),
+      appBar: AppBar(title: const Text('Cambio de producto')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

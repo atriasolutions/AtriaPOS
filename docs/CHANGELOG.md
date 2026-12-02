@@ -4,8 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ## [Unreleased]
 
+### Added
+
+- SLICE-210: Gate R9 — doc 29, filas 210–222 doc 10, DEC-035/018/038/026/037, RF-106–109 borrador, acceptance SC-210-DOC.
+
 ### Changed
 
+- Doc 28: Ola 1 R8 cerrada; olas 2–3 remitidas a R9; piloto periféricos aplazado.
+- Menú y pantalla RF-095: **Cambio mostrador** → **Cambio de producto**.
 - UX: etiquetas de usuario en español Chile (códigos de venta, respaldo, atajos de configuración, medios de pago y estados DTE en pantalla).
 
 ### Added
