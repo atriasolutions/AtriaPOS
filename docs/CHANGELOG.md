@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-229: Gate R11 paridad caja/inventario — DEC-075, plan/gate doc 34, filas 229–233 doc 10; SC-229-DOC. Sin código hold/void-lote/reposición.
+- Docs 33–34: backlog núcleo dentro del marco Atria; esbozo R11 (promovido a plan autorizado en SLICE-229).
 - SLICE-228: Cierre gate R10 — evidencia agregada CERRADO, SC-028-03; SC-228-DOC.
 - SLICE-227: Periféricos R8 N/A en piloto R10; SC-227-*.
 - SLICE-226: Evidencia piloto R10 — `r10-piloto-evidencia.md` CERRADO DEC-074; SC-226-PILOT.

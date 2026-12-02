@@ -2,7 +2,7 @@
 
 **Estado:** Gate R10 **cerrado** (223–228 ✅, 2026-12-02).  
 **Prerrequisito:** R9 ✅ (210–222); `main` con DEC-026 y companion HTML (198–202).  
-**Próximo programa (fuera R10):** fiscal R3 — [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
+**Próximo programa (fuera R10):** **R11** — [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md). Fiscal R3 sigue en [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
 **Gate:** [`32-gate-piloto-tienda-r10.md`](32-gate-piloto-tienda-r10.md).
 
@@ -36,7 +36,7 @@ flowchart LR
 | 227 | SLICE-227 | Ops | Ticket/HID piloto o N/A | RF-103, RF-105 | SC-227-* ✅ |
 | 228 | SLICE-228 | Docs | Cierre gate R10 | — | SC-228-DOC ✅ |
 
-Slices **229+** solo si piloto descubre defectos P0/P1 (sin ampliar fiscal).
+Defectos P0/P1 del piloto: no ampliaron fiscal. R11 (229+) es programa de paridad caja/inventario (DEC-075), no hotfix R10.
 
 ## Runbooks
 
