@@ -78,6 +78,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-071 | P1 | Promos en R6 Ola 2 | ✅ | [Promos R6](decisiones/DEC-071-promos-r6.md) | SLICE-176 |
 | DEC-072 | P1 | Terminal Transbank R6 | ✅ | [Transbank R6](decisiones/DEC-072-transbank-r6.md) | SLICE-183 |
 | DEC-073 | P1 | Barcode obligatorio por tienda (R7) | ✅ | [Barcode override](decisiones/DEC-073-barcode-required-override.md) | SLICE-190 |
+| DEC-074 | P1 | Cierre piloto barrio v1 (sin BLE obligatorio) | ✅ | [Piloto R10](decisiones/DEC-074-piloto-barrio-r10.md) | SLICE-223 |
 
 ---
 

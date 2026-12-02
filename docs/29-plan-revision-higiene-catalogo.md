@@ -1,7 +1,7 @@
 # 29 — Revisión R9 · Higiene, catálogo P2 y plataforma
 
-**Estado:** Gate A ✅; Gate B ✅ (210–220); **Gate C ✅** (221–222). SLICE-214 N/A. R9 hygiene cerrado en doc 10.  
-**Próximo código:** fuera de R9 (programa fiscal doc 20b) salvo mantenimiento.  
+**Estado:** R9 cerrado (210–222). **Programa activo:** R10 piloto tienda — [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md) (slices 223–228).  
+**Posterior:** fiscal R3 [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).  
 **Gate B:** [`30-gate-catalogo-p2.md`](30-gate-catalogo-p2.md). **Gate C:** [`31-gate-plataforma-r9.md`](31-gate-plataforma-r9.md).  
 **Acta inventario:** 2026-12-02 (actualizada gate 215).
 
@@ -34,7 +34,7 @@ R8 Olas 2–3 de [`28-plan-revision-operacion-tienda.md`](28-plan-revision-opera
 | Gate A | 211–213 ✅ | 214 N/A (DEC-038) |
 | Gate B | 215–220 ✅ | Ver doc 30 |
 | Gate C | 221–222 ✅ | DEC-026 + OpenAPI |
-| Ops | Push 3 commits | Solo a pedido |
+| Ops | Push main | Sincronizado con remoto (post-222) |
 | Tests | e2e HID | No bloquea (sin hardware) |
 | Parqueado | Impresora/HID/BLE, Transbank live, SII/Kora, fiado, RF-013, pesables | DEC-030/031 abiertas |
 
