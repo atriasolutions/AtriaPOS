@@ -269,7 +269,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 223 | SLICE-223 | Docs | Gate R10 piloto tienda | DEC-074 | SC-223-DOC |
 | 224 | SLICE-224 | Ops | Kit despliegue Windows | DEC-026 | SC-224-OPS ✅ |
 | 225 | SLICE-225 | Docs | Guía jornada piloto R8/R9 | RF-030, RF-098 | SC-225-DOC ✅ |
-| 226 | SLICE-226 | Ops | Evidencia campo R10 | — | SC-226-PILOT |
+| 226 | SLICE-226 | Ops | Evidencia campo R10 | — | SC-226-PILOT ✅ |
 | 227 | SLICE-227 | Ops | Ticket/HID piloto o N/A | RF-103, RF-105 | SC-227-* |
 | 228 | SLICE-228 | Docs | Cierre gate R10 | DEC-074 | SC-228-DOC |
 
