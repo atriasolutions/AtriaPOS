@@ -77,7 +77,7 @@ flowchart TB
   marco -.-> out
 ```
 
-## Prioridad (R11 autorizado)
+## Prioridad (post-R11)
 
 1. A-1 void + lotes.  
 2. B-1 hold.  
