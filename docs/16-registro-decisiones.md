@@ -14,7 +14,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-006 | P0 | Catálogo códigos error API | ✅ | [ADR](decisiones/DEC-006-010-precios-catalogo.md) + 07 | F1 |
 | DEC-007 | P0 | IVA: precio con IVA incluido | ✅ | [ADR](decisiones/DEC-006-010-precios-catalogo.md) | F2 |
 | DEC-008 | P0 | Redondeo CLP (línea vs total) | ✅ | [ADR](decisiones/DEC-006-010-precios-catalogo.md) | F2 |
-| DEC-009 | P0 | Pesables en MVP (sí/no) | ✅ | [ADR](decisiones/DEC-006-010-precios-catalogo.md) | F2 |
+| DEC-009 | P0 | Pesables en MVP (sí/no) | ✅ | [ADR](decisiones/DEC-006-010-precios-catalogo.md); [enmienda R9](decisiones/DEC-009-enmienda-r9.md) | F2 / 215 |
 | DEC-010 | P0 | Barcode duplicado (rechazar/advertir) | ✅ | [ADR](decisiones/DEC-006-010-precios-catalogo.md) | F2 |
 | DEC-011 | P0 | Carro: uno por cajero / por turno | ✅ | [ADR](decisiones/DEC-011-carro-turno.md) | SLICE-45 |
 | DEC-012 | P0 | Medios de pago MVP (EFECTIVO, OTRO, …) | ✅ | [ADR](decisiones/DEC-012-medios-pago.md) | SLICE-45 |

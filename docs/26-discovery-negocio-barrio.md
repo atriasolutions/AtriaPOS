@@ -227,7 +227,7 @@ Cada ítem referencia filas de matriz (§3–§8).
 | Q2 | Descripción vs nombre | ✅ **(a)** Un campo nombre | Producto | P0-2 |
 | Q3 | Lote/vencimiento | (a) Solo ingreso hoy (b) Ficha SKU opcional (c) Stock por lote | Arquitectura | P2-3 |
 | Q4 | Preset barrio | ✅ **(a)** Nuevo `negocio_barrio` — SLICE-192, doc 27 | Producto | P0-3 |
-| Q5 | Foto producto v1 | (a) Sin imagen (b) Archivo local por SKU (c) Postergar hasta wireframe | Producto + UI | P2-1 |
+| Q5 | Foto producto v1 | ✅ **(b)** Archivo local por SKU — gate 215, SLICE-216–217 | Producto + UI | P2-1 |
 
 ### Checklist workshop colaborador UI
 

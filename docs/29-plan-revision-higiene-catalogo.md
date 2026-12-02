@@ -1,8 +1,9 @@
 # 29 — Revisión R9 · Higiene, catálogo P2 y plataforma
 
-**Estado:** Gate SLICE-210 ✅; slices código **211+** pendientes.  
-**Próximo código:** SLICE-211 (soft delete núcleo). SLICE-214 no aplica.  
-**Acta inventario:** 2026-12-02 (esta sección). Repo `main` adelantado a `origin` (commits R8/UX/210); **sin push** hasta pedido.
+**Estado:** Gate A ✅ (211–213); Gate B doc ✅ (215). Código activo **216+**. SLICE-214 N/A.  
+**Próximo código:** SLICE-216 (foto local SKU).  
+**Gate B:** [`30-gate-catalogo-p2.md`](30-gate-catalogo-p2.md).  
+**Acta inventario:** 2026-12-02 (actualizada gate 215).
 
 **Prerrequisito:** R8 Ola 1 (ticket, backup, HID) cerrada en código; R7 catálogo barrio ✅.  
 **Excluye:** emisión SII, cola DTE, Kora ([`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md)); fiado (DEC-068); piloto hardware **impresora térmica / cuña HID / BLE**; Transbank live; venta por peso (balanza).
@@ -30,8 +31,8 @@ R8 Olas 2–3 de [`28-plan-revision-operacion-tienda.md`](28-plan-revision-opera
 
 | Ámbito | Pendiente | Notas |
 |--------|-----------|--------|
-| Gate A | 211–213 | 214 N/A (DEC-038) |
-| Gate B | 215–220 | Tras cifrado |
+| Gate A | 211–213 ✅ | 214 N/A (DEC-038) |
+| Gate B | 215 doc ✅ · 216–220 código | Ver doc 30 |
 | Gate C | 221–222 | Acta DEC-026 + OpenAPI |
 | Ops | Push 3 commits | Solo a pedido |
 | Tests | e2e HID | No bloquea (sin hardware) |
@@ -55,7 +56,7 @@ Matriz discovery: [`26-discovery-negocio-barrio.md`](26-discovery-negocio-barrio
 
 | # | Slice | Capa | Entregable | RF | DoD |
 |---|-------|------|------------|-----|-----|
-| 215 | SLICE-215 | Docs | Gate catálogo + enmienda DEC-009 | RF-108 borrador | SC-215-DOC |
+| 215 | SLICE-215 | Docs | Gate catálogo + enmienda DEC-009 | RF-108/109 | SC-215-DOC ✅ |
 | 216 | SLICE-216 | Core | Foto local por SKU | RF-108 | SC-216-* |
 | 217 | SLICE-217 | POS | Foto en alta y Vender | RF-108 | SC-217-UI |
 | 218 | SLICE-218 | Core | Peso/dimensiones (datos; sin venta por kg) | RF-109 | SC-218-* |

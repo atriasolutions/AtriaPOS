@@ -383,14 +383,16 @@ Borrador de ingreso o conteo por códigos antes de confirmar stock.
 - Dado base SQLite en disco, entonces está cifrada en reposo.
 - Dado restore de backup R8, entonces proceso documentado compatible con base cifrada.
 
-### RF-108 [S] Foto de producto (R9, SLICE-216–217, borrador gate 215)
+### RF-108 [S] Foto de producto (R9, SLICE-216–217, gate 215)
 
-- Dado archivo de imagen local por SKU, entonces se muestra en ficha y opcionalmente en Vender.
-- Sin almacenamiento en nube en R9.
+- Dado archivo de imagen **local** por SKU (ruta en disco del dispositivo), entonces se muestra en ficha y opcionalmente en Vender.
+- Sin almacenamiento en nube ni CDN en R9.
+- Formatos MVP: JPEG/PNG; tamaño máximo a definir en SLICE-216 (runbook).
 
-### RF-109 [S] Peso y dimensiones en ficha (R9, SLICE-218, DEC-009)
+### RF-109 [S] Peso y dimensiones en ficha (R9, SLICE-218, DEC-009-R9)
 
-- Dado producto no pesable en caja, cuando se registran gramos o medidas, entonces son solo informativos (stock sigue en unidades enteras).
+- Dado producto vendido por **unidad entera**, cuando se registran gramos o medidas (largo/ancho/alto), entonces son **solo informativos** (stock y precio de venta no dependen del peso).
+- Sin venta por kilogramo ni lectura de balanza en R9 (parqueado).
 
 ### RF-093 [S] Cambiar usuario / fin de sesión (SLICE-82)
 
@@ -411,7 +413,8 @@ Completar en plan [`15`](15-plan-definicion-pre-implementacion.md) F0-3.
 | RF-020…022 | Inventario | ✅ |
 | RF-030…034 | Ventas | ✅ excepto RF-034 **nunca** (DEC-068 R8); RF-033 en R6 |
 | RF-103…105 | Operación tienda R8 | ✅ |
-| RF-106…109 | Higiene y catálogo R9 | 🔶 borrador gate 210 |
+| RF-106…107 | Higiene R9 (ocultar, cifrado) | ✅ gate A |
+| RF-108…109 | Catálogo P2 R9 | ✅ gate 215; impl. 216–218 |
 | RF-040…042 | Caja | ✅ |
 | RF-050…052 | Fiscal POS | ✅ núcleo propio; Kora DTE = complemento no obligatorio |
 | RF-060…062 | Reportes | ✅ mínimo; export profundo = complemento |

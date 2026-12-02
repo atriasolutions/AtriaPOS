@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-215: Gate catálogo P2 — doc 30, DEC-009-enmienda-r9, RF-108/109 listos, Q5 discovery, acceptance SC-215-DOC.
 - SLICE-213: Cifrado reposo sqlite3mc, clave `.atria_db_key`, migración legado, manifest backup v2, runbook R9; SC-213-*.
 - SLICE-212: UI ficha producto — ocultar en Vender (supervisor/dueño), lista stock con etiqueta, ingreso/ajuste incluye ocultos; SC-212-UI.
 - SLICE-211: `catalogHidden` en producto, `SetProductCatalogHidden`, búsqueda Vender excluye ocultos, migración Drift v31, API `setProductCatalogHidden`, acceptance SC-211-*.
