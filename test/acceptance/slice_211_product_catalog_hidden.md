@@ -1,7 +1,7 @@
 # SLICE-211 — Soft delete producto (core)
 
 **RF:** RF-106, DEC-035  
-**Estado:** Cerrado (core; UI en SLICE-212)
+**Estado:** Cerrado (core + UI en SLICE-212)
 
 ## Criterios
 

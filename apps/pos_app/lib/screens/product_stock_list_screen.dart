@@ -235,7 +235,10 @@ class _ProductStockListScreenState extends State<ProductStockListScreen> {
                             onChanged: (v) => _toggleSelection(p.id, v),
                             title: Text(p.name),
                             subtitle: Text(
-                              '\$${p.salePriceClp} · stock ${p.stock}',
+                              [
+                                if (p.catalogHidden) 'Oculto en Vender',
+                                '\$${p.salePriceClp} · stock ${p.stock}',
+                              ].join(' · '),
                             ),
                             secondary: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -244,15 +247,19 @@ class _ProductStockListScreenState extends State<ProductStockListScreen> {
                                   key: Key('product_detail_button_${p.id}'),
                                   tooltip: 'Ver ficha',
                                   icon: const Icon(Icons.info_outline),
-                                  onPressed: () {
-                                    Navigator.of(context).push(
-                                      MaterialPageRoute<void>(
+                                  onPressed: () async {
+                                    final refreshed =
+                                        await Navigator.of(context).push<bool>(
+                                      MaterialPageRoute<bool>(
                                         builder: (_) => ProductDetailScreen(
                                           composition: widget.composition,
                                           product: p,
                                         ),
                                       ),
                                     );
+                                    if (refreshed == true && mounted) {
+                                      await _load();
+                                    }
                                   },
                                 ),
                                 const Icon(Icons.inventory_2_outlined),

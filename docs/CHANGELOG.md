@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-212: UI ficha producto — ocultar en Vender (supervisor/dueño), lista stock con etiqueta, ingreso/ajuste incluye ocultos; SC-212-UI.
 - SLICE-211: `catalogHidden` en producto, `SetProductCatalogHidden`, búsqueda Vender excluye ocultos, migración Drift v31, API `setProductCatalogHidden`, acceptance SC-211-*.
 - SLICE-210: Gate R9 — doc 29, filas 210–222 doc 10, DEC-035/018/038/026/037, RF-106–109 borrador, acceptance SC-210-DOC.
 - Acta inventario pendientes 2026-12-02 en doc 29 (próximo 211; 214 N/A; sin push).

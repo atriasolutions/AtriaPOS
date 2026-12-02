@@ -43,6 +43,7 @@ class _StockAdjustScreenState extends State<StockAdjustScreen> {
     final result = await widget.composition.productService.searchProducts(
       widget.composition.requireStoreId,
       query,
+      includeCatalogHidden: true,
     );
     if (!mounted) return;
     setState(() => _loading = false);

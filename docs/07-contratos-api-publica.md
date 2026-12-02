@@ -104,6 +104,8 @@ Requiere `configurarCatalogo`. Sin borrado físico (DEC-035).
 
 **Tests:** SC-211-* en `set_product_catalog_hidden_test.dart`, `product_service_test.dart`, `drift_product_repository_test.dart`.
 
+**UI (SLICE-212):** interruptor en `ProductDetailScreen`; lista stock con leyenda «Oculto en Vender»; tests `SC-212-UI-*` en `product_catalog_hidden_ui_e2e_test.dart`.
+
 ---
 
 ### `GET /v0/stores/{storeId}/products` (RF-091, SLICE-79)

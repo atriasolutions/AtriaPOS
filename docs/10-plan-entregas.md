@@ -255,7 +255,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 209 | SLICE-209 | POS | HID cuña Vender/alta | RF-105 | SC-209-UI ✅ |
 | 210 | SLICE-210 | Docs | Gate R9 higiene/catálogo/plataforma | RF-106–109 borr. | SC-210-DOC ✅ |
 | 211 | SLICE-211 | Core | Soft delete producto | RF-106 | SC-211-* ✅ |
-| 212 | SLICE-212 | POS | UI ocultar SKU | RF-106 | SC-212-UI |
+| 212 | SLICE-212 | POS | UI ocultar SKU | RF-106 | SC-212-UI ✅ |
 | 213 | SLICE-213 | Adapters | Cifrado DB reposo | RF-107, RNF-012 | SC-213-* |
 | 214 | SLICE-214 | — | Auditoría mínima | RF-070 | N/A (DEC-038 gate) |
 | 215 | SLICE-215 | Docs | Gate catálogo P2 + DEC-009 | RF-108 borr. | SC-215-DOC |
