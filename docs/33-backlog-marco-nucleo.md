@@ -1,7 +1,7 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
 **Estado:** inventario post-R10; **R11 cerrado** (229–233 ✅, [`34`](34-esbozo-revision-r11.md), DEC-075).  
-**Cola:** PLU, margen RF-061, cliente habitual factura, e2e `pos_app`, RF-052.  
+**Cola:** PLU, margen RF-061, cliente habitual factura, e2e `pos_app`, RF-052. **Companion:** SLICE-234 (foto preview+armed) ✅.  
 **Fuera de este inventario:** fiscal live / Kora — [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.

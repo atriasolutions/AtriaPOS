@@ -42,9 +42,12 @@ Crea producto en tienda.
   "categoryId": "cat_01",
   "initialStock": 20,
   "blockWhenOutOfStock": true,
-  "lowStockThreshold": 8
+  "lowStockThreshold": 8,
+  "generateProductQr": true
 }
 ```
+
+`generateProductQr` (opcional, default `true`): si es `false`, el producto se crea sin `qrPayload` (RF-010/016).
 
 **Response 201**
 
@@ -1645,7 +1648,7 @@ Oferta inexistente o expirada → **404** (texto breve en español).
 
 #### Cliente `/companion/` (SLICE-200, DEC-061)
 
-Carpeta servida por defecto: **`apps/companion_html`**. Tras el redirect: **auto-pair**, modo en español, sin UUID en pantalla. Sesión activa: **Fotografiar código** (`capture=environment`), decode local (BarcodeDetector / zxing-wasm), envío WS `scan`; **escribir código** como respaldo. Sin `getUserMedia` en el camino feliz.
+Carpeta servida por defecto: **`apps/companion_html`**. Tras el redirect: **auto-pair**, modo en español, sin UUID en pantalla. Sesión activa: **Fotografiar código** (`capture=environment`), decode local (BarcodeDetector / zxing-wasm), **vista previa** y confirmación **Enviar a la caja** antes del WS `scan` (SLICE-234, DEC-061); **Otra foto** o **escribir código** como respaldo. Sin `getUserMedia` en el camino feliz.
 
 Sin `index.html` en el root servido, el POS **no muestra QR** (SLICE-113/199, clave UI `companion_pwa_missing`).
 

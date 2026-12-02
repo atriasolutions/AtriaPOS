@@ -127,6 +127,45 @@ body {
   margin: 0;
 }
 
+.hint-error {
+  color: var(--error);
+}
+
+.capture-tips {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 4px;
+  line-height: 1.35;
+}
+
+.photo-result {
+  gap: 10px;
+}
+
+.photo-preview {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #0002;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+.detected-code {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  word-break: break-all;
+}
+
+.photo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .ack {
   background: var(--surface);
   padding: 12px;
@@ -146,4 +185,9 @@ body {
   border: 1px solid #0003;
   border-radius: 999px;
   cursor: pointer;
+}
+
+.chip-active {
+  border-color: var(--primary);
+  background: #1565c015;
 }

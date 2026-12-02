@@ -52,14 +52,14 @@
 
 **Estado:** ✅ Decidido (2026-11-25) · **Enmienda SLICE-198**  
 **Prioridad:** P0  
-**Slices:** 108, 110, 200
+**Slices:** 108, 110, 200, **234** (enmienda envío foto)
 
 ## Decisión (vigente)
 
 - Al abrir `/companion/?…` el cliente **empareja solo** (SLICE-108).
 - Camino feliz: **Fotografiar código** vía `<input type=file capture=environment>` (cámara del sistema); decodificación en el celular.
-- Tras leer un código en la foto: **envío automático** por WS (un código).
-- Si la foto no se lee o el operador prefiere: **escribir el código** + Enviar.
+- Tras leer código(s) en la foto: **vista previa**, texto de estado y **confirmación** con «Enviar a la caja» (armed, alineado DEC-065); sin WS hasta confirmar (SLICE-234).
+- Si la foto no se lee: mensaje + «Otra foto», o **escribir el código** + Enviar.
 - La cámara del navegador (`getUserMedia`) solo aplica a `companion_web` con HTTPS; no es requisito.
 
 ## Alternativas descartadas

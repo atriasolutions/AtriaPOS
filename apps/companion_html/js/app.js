@@ -8,6 +8,9 @@ import {
   decodeReading,
   decodeNone,
   decodeMulti,
+  detectedPrefix,
+  sendToPos,
+  retryPhoto,
   sentPrefix,
 } from './strings.js';
 
@@ -20,8 +23,13 @@ const els = {
   scanSection: document.getElementById('scan_section'),
   photoInput: document.getElementById('photo_input'),
   photoBtn: document.getElementById('photo_button'),
+  photoResult: document.getElementById('photo_result_section'),
+  photoPreview: document.getElementById('photo_preview'),
   decodeStatus: document.getElementById('decode_status'),
+  detectedCode: document.getElementById('detected_code'),
   multiPick: document.getElementById('multi_pick'),
+  sendDetected: document.getElementById('send_detected_button'),
+  retryPhoto: document.getElementById('retry_photo_button'),
   lastAck: document.getElementById('last_ack'),
   manualCode: document.getElementById('manual_code'),
   manualSend: document.getElementById('manual_send'),
@@ -33,6 +41,42 @@ const els = {
 
 let session = new CompanionSession();
 let launchParams = null;
+let previewObjectUrl = null;
+let pendingCode = null;
+
+function revokePreviewUrl() {
+  if (previewObjectUrl) {
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = null;
+  }
+}
+
+function clearPhotoFlow() {
+  pendingCode = null;
+  els.photoPreview.src = '';
+  els.photoPreview.classList.add('hidden');
+  els.photoResult.classList.add('hidden');
+  els.decodeStatus.textContent = '';
+  els.detectedCode.classList.add('hidden');
+  els.detectedCode.textContent = '';
+  els.multiPick.classList.add('hidden');
+  els.multiPick.replaceChildren();
+  els.sendDetected.classList.add('hidden');
+  els.retryPhoto.classList.add('hidden');
+  revokePreviewUrl();
+}
+
+function showConfirmForCode(code) {
+  pendingCode = code.trim();
+  els.detectedCode.textContent = `${detectedPrefix} ${pendingCode}`;
+  els.detectedCode.classList.remove('hidden');
+  els.decodeStatus.classList.add('hidden');
+  els.multiPick.classList.add('hidden');
+  els.sendDetected.textContent = sendToPos;
+  els.sendDetected.classList.remove('hidden');
+  els.retryPhoto.textContent = retryPhoto;
+  els.retryPhoto.classList.remove('hidden');
+}
 
 function hideAll() {
   els.pairActions.classList.add('hidden');
@@ -44,6 +88,7 @@ function hideAll() {
 
 function showConnected() {
   hideAll();
+  clearPhotoFlow();
   els.status.textContent = statusConnected;
   els.mode.textContent = `Modo: ${modeLabel(launchParams.mode)}`;
   els.mode.classList.remove('hidden');
@@ -103,6 +148,8 @@ function onWsMessage(raw) {
       : `${sentPrefix} ${code}`;
     els.lastAck.textContent = line;
     els.lastAck.classList.remove('hidden');
+    clearPhotoFlow();
+    els.photoInput.value = '';
   }
 }
 
@@ -121,55 +168,81 @@ async function submitCode(code) {
   }
 }
 
+function openPhotoCapture() {
+  els.photoInput.value = '';
+  els.photoInput.click();
+}
+
 async function onPhotoSelected(file) {
   if (!file) return;
+  clearPhotoFlow();
+  revokePreviewUrl();
+  previewObjectUrl = URL.createObjectURL(file);
+  els.photoPreview.src = previewObjectUrl;
+  els.photoPreview.classList.remove('hidden');
+  els.photoResult.classList.remove('hidden');
   els.decodeStatus.textContent = decodeReading;
   els.decodeStatus.classList.remove('hidden');
-  els.multiPick.classList.add('hidden');
-  els.multiPick.replaceChildren();
+  els.decodeStatus.classList.remove('hint-error');
+
   try {
     const codes = await decodeBarcodesFromFile(file);
     if (codes.length === 0) {
       els.decodeStatus.textContent = decodeNone;
+      els.decodeStatus.classList.add('hint-error');
+      els.retryPhoto.textContent = retryPhoto;
+      els.retryPhoto.classList.remove('hidden');
       return;
     }
     if (codes.length === 1) {
-      els.decodeStatus.classList.add('hidden');
-      await submitCode(codes[0]);
+      showConfirmForCode(codes[0]);
       return;
     }
     els.decodeStatus.textContent = decodeMulti;
+    pendingCode = null;
+    els.detectedCode.classList.add('hidden');
+    els.sendDetected.classList.add('hidden');
+    els.retryPhoto.textContent = retryPhoto;
+    els.retryPhoto.classList.remove('hidden');
     for (const code of codes) {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'chip';
       chip.textContent = code;
       chip.addEventListener('click', () => {
-        els.multiPick.classList.add('hidden');
-        submitCode(code);
+        els.multiPick.querySelectorAll('.chip').forEach((c) => c.classList.remove('chip-active'));
+        chip.classList.add('chip-active');
+        showConfirmForCode(code);
       });
       els.multiPick.appendChild(chip);
     }
     els.multiPick.classList.remove('hidden');
   } catch {
     els.decodeStatus.textContent = decodeNone;
-  } finally {
-    els.photoInput.value = '';
+    els.decodeStatus.classList.add('hint-error');
+    els.retryPhoto.textContent = retryPhoto;
+    els.retryPhoto.classList.remove('hidden');
   }
 }
 
 async function bootstrap() {
   launchParams = parseLaunchParams(window.location);
   els.pairBtn.addEventListener('click', connect);
-  els.photoBtn.addEventListener('click', () => els.photoInput.click());
+  els.photoBtn.addEventListener('click', openPhotoCapture);
+  els.retryPhoto.addEventListener('click', openPhotoCapture);
   els.photoInput.addEventListener('change', () => {
     const f = els.photoInput.files?.[0];
     onPhotoSelected(f);
+  });
+  els.sendDetected.addEventListener('click', () => {
+    if (!pendingCode) return;
+    submitCode(pendingCode);
   });
   els.manualSend.addEventListener('click', () => submitCode(els.manualCode.value));
   els.leaveBox.addEventListener('click', () => {
     session.dispose();
     launchParams = null;
+    clearPhotoFlow();
     hideAll();
     els.status.textContent = 'Desconectado';
     els.connectFallback.classList.remove('hidden');

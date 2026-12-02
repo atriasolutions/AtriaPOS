@@ -18,6 +18,25 @@ void main() {
     expect(body, isNot(contains('getUserMedia')));
   });
 
+  test('SC-234-01 index incluye preview y envío confirmado', () {
+    final index = File(p.join(htmlRoot, 'index.html'));
+    final body = index.readAsStringSync();
+    expect(body, contains('id="photo_preview"'));
+    expect(body, contains('id="capture_tips"'));
+    expect(body, contains('id="send_detected_button"'));
+    expect(body, contains('id="retry_photo_button"'));
+    expect(body, contains('Enviar a la caja'));
+    expect(body, contains('Otra foto'));
+  });
+
+  test('SC-234-02 app.js no envía automático tras decode', () {
+    final app = File(p.join(htmlRoot, 'js', 'app.js'));
+    final body = app.readAsStringSync();
+    expect(body, contains('showConfirmForCode'));
+    expect(body, contains('pendingCode'));
+    expect(body, isNot(contains('await submitCode(codes[0])')));
+  });
+
   test('SC-201-02 vendor zxing-wasm presente', () {
     final vendor = Directory(p.join(htmlRoot, 'vendor', 'zxing-wasm'));
     expect(vendor.existsSync(), isTrue);

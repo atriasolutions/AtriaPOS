@@ -21,6 +21,7 @@
 
     <section id="scan_section" class="stack hidden">
       <h2 id="scan_title">En la caja</h2>
+      <p id="capture_tips" class="capture-tips">Buena luz, código centrado y sin reflejos. Acérquese antes de fotografiar.</p>
       <input
         id="photo_input"
         type="file"
@@ -31,8 +32,22 @@
       <button type="button" id="photo_button" class="btn primary large">
         Fotografiar código
       </button>
-      <p id="decode_status" class="hint hidden"></p>
-      <div id="multi_pick" class="chip-list hidden"></div>
+
+      <div id="photo_result_section" class="photo-result hidden">
+        <img id="photo_preview" class="photo-preview" alt="Vista previa del código" width="320" height="240">
+        <p id="decode_status" class="hint"></p>
+        <p id="detected_code" class="detected-code hidden"></p>
+        <div id="multi_pick" class="chip-list hidden"></div>
+        <div class="photo-actions">
+          <button type="button" id="send_detected_button" class="btn primary hidden">
+            Enviar a la caja
+          </button>
+          <button type="button" id="retry_photo_button" class="btn secondary hidden">
+            Otra foto
+          </button>
+        </div>
+      </div>
+
       <p id="last_ack" class="ack hidden"></p>
 
       <details class="manual">

@@ -105,7 +105,7 @@ Opcional: `.\scripts\verify-companion-lan.ps1 -TargetHost 192.168.42.129` si pru
 
 1. En el POS: **Companion WiFi** → escanee el QR (`http://{IP}:8765/c/{código}`).
 2. Redirect a `/companion/?…` → auto-empareja.
-3. Pulsa **Fotografiar código** → cámara del sistema → decode → envío a la caja.
+3. Pulsa **Fotografiar código** → cámara del sistema → **vista previa** → si leyó bien, **Enviar a la caja**.
 4. En el POS, chip de celular en diálogo QR con WebSocket activo (SLICE-111).
 
 Si la foto no lee: **Escribir código** + **Enviar código**. Si falla conexión: misma red, firewall 8765, código expirado (**30 min**).
@@ -124,7 +124,7 @@ Build e instalación: [`companion-android-apk.md`](companion-android-apk.md).
 | B4 | **Salir de la caja** | Vuelve a **Conectar a la caja** |
 | B5 | **Más opciones** → pegar enlace `https://{IP}:8765/c/{código}` | Empareja sin leer QR |
 
-En Vender (caso A), la **app Android** exige pulsar **Escanear** (DEC-065 armed). El **cliente HTML** envía automático tras foto con un solo código. Manual: **Enviar código**.
+En Vender (caso A), **app Android** y **cliente HTML** (SLICE-234) exigen confirmar antes de enviar (**Escanear** / **Enviar a la caja**, DEC-065). Si la foto no lee: **Otra foto** o **Enviar código** manual.
 
 ---
 

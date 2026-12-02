@@ -14,11 +14,13 @@ Dado sesión conectada
 Entonces input capture=environment y CTA Fotografiar código
 ```
 
-## SC-200-03 — Decode y envío
+## SC-200-03 — Decode y envío (historial)
 
 ```gherkin
+# Hasta slice 200: envío automático tras decode.
+# Desde SLICE-234: envío armed — ver slice_234_companion_html_photo_ux.md SC-234-02.
 Cuando la foto tiene un código
-Entonces WS scan se envía automáticamente
+Entonces el operador confirma con «Enviar a la caja» antes del WS scan
 ```
 
 ## SC-200-04 — Manual
