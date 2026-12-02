@@ -95,6 +95,7 @@ export 'in_memory_invoice_customer_repository.dart';
 export 'create_cart.dart';
 export 'get_open_shift.dart';
 export 'create_product.dart';
+export 'set_product_catalog_hidden.dart';
 export 'create_store_product_category.dart';
 export 'list_store_product_categories.dart';
 export 'in_memory_store_product_category_repository.dart';

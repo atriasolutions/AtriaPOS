@@ -78,6 +78,8 @@ Parámetro opcional de búsqueda: `categoryId` (SLICE-195). Con categoría y `q`
 
 ### `GET /v0/stores/{storeId}/products/search?q=`
 
+Por defecto **excluye** productos con `catalogHidden: true` (Vender, RF-106). Parámetro in-process `includeCatalogHidden: true` en `ProductService.searchProducts` para ajuste/ingreso (SLICE-212 UI).
+
 **Response 200**
 
 ```json
@@ -87,6 +89,20 @@ Parámetro opcional de búsqueda: `categoryId` (SLICE-195). Con categoría y `q`
   ]
 }
 ```
+
+### `PATCH /v0/stores/{storeId}/products/{productId}/catalog-hidden` (RF-106, SLICE-211)
+
+Requiere `configurarCatalogo`. Sin borrado físico (DEC-035).
+
+**Request**
+
+```json
+{ "catalogHidden": true }
+```
+
+**Response 200** — mismo shape que `ProductResponse` con `catalogHidden` actualizado.
+
+**Tests:** SC-211-* en `set_product_catalog_hidden_test.dart`, `product_service_test.dart`, `drift_product_repository_test.dart`.
 
 ---
 
@@ -104,7 +120,8 @@ Lista catálogo de la tienda con stock (solo lectura).
       "name": "Pan hallulla",
       "salePriceClp": 500,
       "stock": 18,
-      "qrPayload": "atria://..."
+      "qrPayload": "atria://...",
+      "catalogHidden": false
     }
   ]
 }

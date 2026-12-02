@@ -106,6 +106,36 @@ void main() {
     expect(items.first.brand, 'Soprole');
   });
 
+  test('SC-211-API ocultar producto y excluir de búsqueda', () async {
+    final created = await service.createProduct(
+      storeId,
+      const CreateProductRequest(
+        name: 'Item ocultable',
+        salePriceClp: 700,
+        initialStock: 3,
+      ),
+    );
+    final productId = (created as ApiSuccess<ProductResponse>).data.id;
+    final hidden = await service.setProductCatalogHidden(
+      storeId,
+      productId,
+      const SetProductCatalogHiddenRequest(catalogHidden: true),
+    );
+    expect(hidden, isA<ApiSuccess<ProductResponse>>());
+    expect(
+      (hidden as ApiSuccess<ProductResponse>).data.catalogHidden,
+      isTrue,
+    );
+    final search = await service.searchProducts(storeId, 'ocult');
+    expect((search as ApiSuccess<SearchProductsResponse>).data.items, isEmpty);
+    final listed = await service.listStoreProducts(storeId);
+    final items = (listed as ApiSuccess<ListStoreProductsResponse>).data.items;
+    expect(
+      items.singleWhere((p) => p.id == productId).catalogHidden,
+      isTrue,
+    );
+  });
+
   test('searchProducts 200 con items', () async {
     await service.createProduct(
       storeId,

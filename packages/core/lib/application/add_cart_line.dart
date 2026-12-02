@@ -31,7 +31,7 @@ class AddCartLine {
     final cart = await _requireOpenCart(input.storeId, input.cartId);
     final product =
         await _products.findById(input.storeId, input.productId);
-    if (product == null) {
+    if (product == null || product.catalogHidden) {
       throw NotFoundFailure(
         'Producto no encontrado',
         details: {'productId': input.productId},

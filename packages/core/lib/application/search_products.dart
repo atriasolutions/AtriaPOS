@@ -10,7 +10,13 @@ class SearchProducts {
     StoreId storeId,
     String query, {
     String? categoryId,
+    bool excludeCatalogHidden = true,
   }) {
-    return _repository.search(storeId, query, categoryId: categoryId);
+    return _repository.search(
+      storeId,
+      query,
+      categoryId: categoryId,
+      excludeCatalogHidden: excludeCatalogHidden,
+    );
   }
 }

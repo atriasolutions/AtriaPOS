@@ -18,6 +18,7 @@ class Product {
     this.costClp,
     this.blockWhenOutOfStock = true,
     this.lowStockThreshold,
+    this.catalogHidden = false,
   });
 
   final ProductId id;
@@ -32,6 +33,7 @@ class Product {
   final int stock;
   final bool blockWhenOutOfStock;
   final int? lowStockThreshold;
+  final bool catalogHidden;
 
   static Product create({
     required ProductId id,
@@ -78,6 +80,26 @@ class Product {
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,
       lowStockThreshold: lowStockThreshold,
+      catalogHidden: false,
+    );
+  }
+
+  /// Visibilidad en Vender (RF-106, DEC-035).
+  Product withCatalogHidden(bool hidden) {
+    return Product(
+      id: id,
+      storeId: storeId,
+      name: name,
+      salePriceClp: salePriceClp,
+      stock: stock,
+      barcode: barcode,
+      brand: brand,
+      categoryId: categoryId,
+      qrPayload: qrPayload,
+      costClp: costClp,
+      blockWhenOutOfStock: blockWhenOutOfStock,
+      lowStockThreshold: lowStockThreshold,
+      catalogHidden: hidden,
     );
   }
 
@@ -101,6 +123,7 @@ class Product {
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,
       lowStockThreshold: lowStockThreshold,
+      catalogHidden: catalogHidden,
     );
   }
 

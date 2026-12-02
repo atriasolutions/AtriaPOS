@@ -4,6 +4,9 @@ import 'ports/product_repository.dart';
 class InMemoryProductRepository implements ProductRepository {
   final _byId = <ProductId, Product>{};
 
+  static bool _visibleForSale(Product product, bool excludeCatalogHidden) =>
+      !excludeCatalogHidden || !product.catalogHidden;
+
   @override
   Future<void> save(Product product) async {
     _byId[product.id] = product;
@@ -29,6 +32,7 @@ class InMemoryProductRepository implements ProductRepository {
     StoreId storeId,
     String query, {
     String? categoryId,
+    bool excludeCatalogHidden = true,
   }) async {
     final q = query.trim();
     final catFilter = categoryId?.trim();
@@ -36,7 +40,12 @@ class InMemoryProductRepository implements ProductRepository {
     if (q.isEmpty) {
       if (catFilter == null || catFilter.isEmpty) return [];
       final list = _byId.values
-          .where((p) => p.storeId == storeId && p.categoryId == catFilter)
+          .where(
+            (p) =>
+                p.storeId == storeId &&
+                p.categoryId == catFilter &&
+                _visibleForSale(p, excludeCatalogHidden),
+          )
           .toList();
       list.sort((a, b) => a.name.compareTo(b.name));
       return list;
@@ -44,6 +53,7 @@ class InMemoryProductRepository implements ProductRepository {
 
     final byBarcode = await findByBarcode(storeId, q);
     if (byBarcode != null) {
+      if (!_visibleForSale(byBarcode, excludeCatalogHidden)) return [];
       if (catFilter != null &&
           catFilter.isNotEmpty &&
           byBarcode.categoryId != catFilter) {
@@ -54,6 +64,7 @@ class InMemoryProductRepository implements ProductRepository {
 
     for (final p in _byId.values) {
       if (p.storeId == storeId && p.qrPayload == q) {
+        if (!_visibleForSale(p, excludeCatalogHidden)) return [];
         if (catFilter != null &&
             catFilter.isNotEmpty &&
             p.categoryId != catFilter) {
@@ -66,6 +77,7 @@ class InMemoryProductRepository implements ProductRepository {
     if (productId != null) {
       final byId = await findById(storeId, productId);
       if (byId != null) {
+        if (!_visibleForSale(byId, excludeCatalogHidden)) return [];
         if (catFilter != null &&
             catFilter.isNotEmpty &&
             byId.categoryId != catFilter) {
@@ -78,6 +90,7 @@ class InMemoryProductRepository implements ProductRepository {
     final lower = q.toLowerCase();
     final matches = _byId.values.where((p) {
       if (p.storeId != storeId) return false;
+      if (!_visibleForSale(p, excludeCatalogHidden)) return false;
       if (catFilter != null &&
           catFilter.isNotEmpty &&
           p.categoryId != catFilter) {

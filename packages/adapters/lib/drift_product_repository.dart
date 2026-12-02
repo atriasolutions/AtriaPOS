@@ -24,9 +24,13 @@ class DriftProductRepository implements ProductRepository {
             stock: Value(product.stock),
             blockWhenOutOfStock: Value(product.blockWhenOutOfStock),
             lowStockThreshold: Value(product.lowStockThreshold),
+            catalogHidden: Value(product.catalogHidden),
           ),
         );
   }
+
+  static bool _visibleForSale(Product product, bool excludeCatalogHidden) =>
+      !excludeCatalogHidden || !product.catalogHidden;
 
   @override
   Future<Product?> findById(StoreId storeId, ProductId id) async {
@@ -51,6 +55,7 @@ class DriftProductRepository implements ProductRepository {
     StoreId storeId,
     String query, {
     String? categoryId,
+    bool excludeCatalogHidden = true,
   }) async {
     final q = query.trim();
     final catFilter = categoryId?.trim();
@@ -63,11 +68,15 @@ class DriftProductRepository implements ProductRepository {
             )
             ..orderBy([(t) => OrderingTerm.asc(t.name)]))
           .get();
-      return rows.map(_map).toList();
+      return rows
+          .map(_map)
+          .where((p) => _visibleForSale(p, excludeCatalogHidden))
+          .toList();
     }
 
     final byBarcode = await findByBarcode(storeId, q);
     if (byBarcode != null) {
+      if (!_visibleForSale(byBarcode, excludeCatalogHidden)) return [];
       if (catFilter != null &&
           catFilter.isNotEmpty &&
           byBarcode.categoryId != catFilter) {
@@ -81,6 +90,7 @@ class DriftProductRepository implements ProductRepository {
         .getSingleOrNull();
     if (byQr != null) {
       final mapped = _map(byQr);
+      if (!_visibleForSale(mapped, excludeCatalogHidden)) return [];
       if (catFilter != null &&
           catFilter.isNotEmpty &&
           mapped.categoryId != catFilter) {
@@ -93,6 +103,7 @@ class DriftProductRepository implements ProductRepository {
     if (productId != null) {
       final byId = await findById(storeId, productId);
       if (byId != null) {
+        if (!_visibleForSale(byId, excludeCatalogHidden)) return [];
         if (catFilter != null &&
             catFilter.isNotEmpty &&
             byId.categoryId != catFilter) {
@@ -109,6 +120,7 @@ class DriftProductRepository implements ProductRepository {
         .get();
     return rows
         .where((r) {
+          if (excludeCatalogHidden && r.catalogHidden) return false;
           if (catFilter != null &&
               catFilter.isNotEmpty &&
               r.categoryId != catFilter) {
@@ -144,5 +156,6 @@ class DriftProductRepository implements ProductRepository {
         stock: row.stock,
         blockWhenOutOfStock: row.blockWhenOutOfStock,
         lowStockThreshold: row.lowStockThreshold,
+        catalogHidden: row.catalogHidden,
       );
 }

@@ -18,7 +18,7 @@ void main() {
     final result = await service.getStoreOperationalConfig('store_01');
     expect(result, isA<ApiSuccess<StoreOperationalConfigResponse>>());
     final data = (result as ApiSuccess<StoreOperationalConfigResponse>).data;
-    expect(data.schemaVersion, 2);
+    expect(data.schemaVersion, StoreOperationalOverrides.currentSchemaVersion);
     expect(data.templateId, 'ATRIA_POS');
     expect(data.effectiveFeatures, contains('inventoryClose'));
   });

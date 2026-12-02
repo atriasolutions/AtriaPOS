@@ -54,6 +54,8 @@ class Products extends Table {
   BoolColumn get blockWhenOutOfStock => boolean()();
   IntColumn get lowStockThreshold =>
       integer().named('low_stock_threshold').nullable()();
+  BoolColumn get catalogHidden =>
+      boolean().named('catalog_hidden').withDefault(const Constant(false))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -376,7 +378,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 30;
+  int get schemaVersion => 31;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -570,6 +572,9 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
               'CREATE INDEX idx_store_product_categories_store '
               'ON store_product_categories (store_id, name)',
             );
+          }
+          if (from < 31) {
+            await m.addColumn(products, products.catalogHidden);
           }
         },
       );

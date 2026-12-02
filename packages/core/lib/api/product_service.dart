@@ -42,7 +42,8 @@ class ProductService {
         _list = ListStoreProducts(repository, sessions),
         _listLowStockAlerts = ListLowStockAlerts(repository, sessions),
         _listCategories = ListStoreProductCategories(categories, sessions),
-        _createCategory = CreateStoreProductCategory(categories, sessions);
+        _createCategory = CreateStoreProductCategory(categories, sessions),
+        _setCatalogHidden = SetProductCatalogHidden(repository, sessions);
 
   final ProductRepository _repository;
   final StoreProductCategoryRepository _categories;
@@ -53,6 +54,7 @@ class ProductService {
   final ListLowStockAlerts _listLowStockAlerts;
   final ListStoreProductCategories _listCategories;
   final CreateStoreProductCategory _createCategory;
+  final SetProductCatalogHidden _setCatalogHidden;
 
   Future<ApiResult<ProductResponse>> createProduct(
     StoreId storeId,
@@ -110,11 +112,13 @@ class ProductService {
     StoreId storeId,
     String query, {
     String? categoryId,
+    bool includeCatalogHidden = false,
   }) async {
     final products = await _search(
       storeId,
       query,
       categoryId: categoryId,
+      excludeCatalogHidden: !includeCatalogHidden,
     );
     final names = await _categoryNameMap(storeId);
     final items = products.map((p) => _toSearchItem(p, names)).toList();
@@ -236,6 +240,44 @@ class ProductService {
     }
   }
 
+  Future<ApiResult<ProductResponse>> setProductCatalogHidden(
+    StoreId storeId,
+    ProductId productId,
+    SetProductCatalogHiddenRequest request,
+  ) async {
+    try {
+      final product = await _setCatalogHidden(
+        SetProductCatalogHiddenInput(
+          storeId: storeId,
+          productId: productId,
+          catalogHidden: request.catalogHidden,
+        ),
+      );
+      final names = await _categoryNameMap(storeId);
+      return ApiSuccess(_toResponse(product, names), statusCode: 200);
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
   Future<ApiResult<ListStoreProductsResponse>> listStoreProducts(
     StoreId storeId,
   ) async {
@@ -289,6 +331,7 @@ class ProductService {
             ? null
             : categoryNames[product.categoryId!],
         qrPayload: product.qrPayload,
+        catalogHidden: product.catalogHidden,
       );
 
   ProductSearchItem _toSearchItem(

@@ -11,6 +11,7 @@ abstract class ProductRepository {
     StoreId storeId,
     String query, {
     String? categoryId,
+    bool excludeCatalogHidden = true,
   });
 
   Future<List<Product>> listByStore(StoreId storeId);

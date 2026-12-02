@@ -23,6 +23,12 @@ class CreateProductRequest {
   final int? lowStockThreshold;
 }
 
+class SetProductCatalogHiddenRequest {
+  const SetProductCatalogHiddenRequest({required this.catalogHidden});
+
+  final bool catalogHidden;
+}
+
 class ProductResponse {
   const ProductResponse({
     required this.id,
@@ -33,6 +39,7 @@ class ProductResponse {
     this.categoryId,
     this.categoryName,
     this.qrPayload,
+    this.catalogHidden = false,
   });
 
   final String id;
@@ -43,6 +50,7 @@ class ProductResponse {
   final String? categoryId;
   final String? categoryName;
   final String? qrPayload;
+  final bool catalogHidden;
 }
 
 class ProductSearchItem {

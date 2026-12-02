@@ -663,6 +663,21 @@ class $ProductsTable extends Products
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _catalogHiddenMeta = const VerificationMeta(
+    'catalogHidden',
+  );
+  @override
+  late final GeneratedColumn<bool> catalogHidden = GeneratedColumn<bool>(
+    'catalog_hidden',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("catalog_hidden" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -677,6 +692,7 @@ class $ProductsTable extends Products
     stock,
     blockWhenOutOfStock,
     lowStockThreshold,
+    catalogHidden,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -780,6 +796,15 @@ class $ProductsTable extends Products
         ),
       );
     }
+    if (data.containsKey('catalog_hidden')) {
+      context.handle(
+        _catalogHiddenMeta,
+        catalogHidden.isAcceptableOrUnknown(
+          data['catalog_hidden']!,
+          _catalogHiddenMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -837,6 +862,10 @@ class $ProductsTable extends Products
         DriftSqlType.int,
         data['${effectivePrefix}low_stock_threshold'],
       ),
+      catalogHidden: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}catalog_hidden'],
+      )!,
     );
   }
 
@@ -859,6 +888,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
   final int stock;
   final bool blockWhenOutOfStock;
   final int? lowStockThreshold;
+  final bool catalogHidden;
   const ProductRow({
     required this.id,
     required this.storeId,
@@ -872,6 +902,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     required this.stock,
     required this.blockWhenOutOfStock,
     this.lowStockThreshold,
+    required this.catalogHidden,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -900,6 +931,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     if (!nullToAbsent || lowStockThreshold != null) {
       map['low_stock_threshold'] = Variable<int>(lowStockThreshold);
     }
+    map['catalog_hidden'] = Variable<bool>(catalogHidden);
     return map;
   }
 
@@ -929,6 +961,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       lowStockThreshold: lowStockThreshold == null && nullToAbsent
           ? const Value.absent()
           : Value(lowStockThreshold),
+      catalogHidden: Value(catalogHidden),
     );
   }
 
@@ -952,6 +985,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
         json['blockWhenOutOfStock'],
       ),
       lowStockThreshold: serializer.fromJson<int?>(json['lowStockThreshold']),
+      catalogHidden: serializer.fromJson<bool>(json['catalogHidden']),
     );
   }
   @override
@@ -970,6 +1004,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       'stock': serializer.toJson<int>(stock),
       'blockWhenOutOfStock': serializer.toJson<bool>(blockWhenOutOfStock),
       'lowStockThreshold': serializer.toJson<int?>(lowStockThreshold),
+      'catalogHidden': serializer.toJson<bool>(catalogHidden),
     };
   }
 
@@ -986,6 +1021,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     int? stock,
     bool? blockWhenOutOfStock,
     Value<int?> lowStockThreshold = const Value.absent(),
+    bool? catalogHidden,
   }) => ProductRow(
     id: id ?? this.id,
     storeId: storeId ?? this.storeId,
@@ -1001,6 +1037,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     lowStockThreshold: lowStockThreshold.present
         ? lowStockThreshold.value
         : this.lowStockThreshold,
+    catalogHidden: catalogHidden ?? this.catalogHidden,
   );
   ProductRow copyWithCompanion(ProductsCompanion data) {
     return ProductRow(
@@ -1024,6 +1061,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       lowStockThreshold: data.lowStockThreshold.present
           ? data.lowStockThreshold.value
           : this.lowStockThreshold,
+      catalogHidden: data.catalogHidden.present
+          ? data.catalogHidden.value
+          : this.catalogHidden,
     );
   }
 
@@ -1041,7 +1081,8 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           ..write('qrPayload: $qrPayload, ')
           ..write('stock: $stock, ')
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
-          ..write('lowStockThreshold: $lowStockThreshold')
+          ..write('lowStockThreshold: $lowStockThreshold, ')
+          ..write('catalogHidden: $catalogHidden')
           ..write(')'))
         .toString();
   }
@@ -1060,6 +1101,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     stock,
     blockWhenOutOfStock,
     lowStockThreshold,
+    catalogHidden,
   );
   @override
   bool operator ==(Object other) =>
@@ -1076,7 +1118,8 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           other.qrPayload == this.qrPayload &&
           other.stock == this.stock &&
           other.blockWhenOutOfStock == this.blockWhenOutOfStock &&
-          other.lowStockThreshold == this.lowStockThreshold);
+          other.lowStockThreshold == this.lowStockThreshold &&
+          other.catalogHidden == this.catalogHidden);
 }
 
 class ProductsCompanion extends UpdateCompanion<ProductRow> {
@@ -1092,6 +1135,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
   final Value<int> stock;
   final Value<bool> blockWhenOutOfStock;
   final Value<int?> lowStockThreshold;
+  final Value<bool> catalogHidden;
   final Value<int> rowid;
   const ProductsCompanion({
     this.id = const Value.absent(),
@@ -1106,6 +1150,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     this.stock = const Value.absent(),
     this.blockWhenOutOfStock = const Value.absent(),
     this.lowStockThreshold = const Value.absent(),
+    this.catalogHidden = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ProductsCompanion.insert({
@@ -1121,6 +1166,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     required int stock,
     required bool blockWhenOutOfStock,
     this.lowStockThreshold = const Value.absent(),
+    this.catalogHidden = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        storeId = Value(storeId),
@@ -1141,6 +1187,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Expression<int>? stock,
     Expression<bool>? blockWhenOutOfStock,
     Expression<int>? lowStockThreshold,
+    Expression<bool>? catalogHidden,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1157,6 +1204,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       if (blockWhenOutOfStock != null)
         'block_when_out_of_stock': blockWhenOutOfStock,
       if (lowStockThreshold != null) 'low_stock_threshold': lowStockThreshold,
+      if (catalogHidden != null) 'catalog_hidden': catalogHidden,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1174,6 +1222,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Value<int>? stock,
     Value<bool>? blockWhenOutOfStock,
     Value<int?>? lowStockThreshold,
+    Value<bool>? catalogHidden,
     Value<int>? rowid,
   }) {
     return ProductsCompanion(
@@ -1189,6 +1238,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       stock: stock ?? this.stock,
       blockWhenOutOfStock: blockWhenOutOfStock ?? this.blockWhenOutOfStock,
       lowStockThreshold: lowStockThreshold ?? this.lowStockThreshold,
+      catalogHidden: catalogHidden ?? this.catalogHidden,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1234,6 +1284,9 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     if (lowStockThreshold.present) {
       map['low_stock_threshold'] = Variable<int>(lowStockThreshold.value);
     }
+    if (catalogHidden.present) {
+      map['catalog_hidden'] = Variable<bool>(catalogHidden.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1255,6 +1308,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
           ..write('stock: $stock, ')
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
           ..write('lowStockThreshold: $lowStockThreshold, ')
+          ..write('catalogHidden: $catalogHidden, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -12057,6 +12111,7 @@ typedef $$ProductsTableCreateCompanionBuilder =
       required int stock,
       required bool blockWhenOutOfStock,
       Value<int?> lowStockThreshold,
+      Value<bool> catalogHidden,
       Value<int> rowid,
     });
 typedef $$ProductsTableUpdateCompanionBuilder =
@@ -12073,6 +12128,7 @@ typedef $$ProductsTableUpdateCompanionBuilder =
       Value<int> stock,
       Value<bool> blockWhenOutOfStock,
       Value<int?> lowStockThreshold,
+      Value<bool> catalogHidden,
       Value<int> rowid,
     });
 
@@ -12142,6 +12198,11 @@ class $$ProductsTableFilterComposer
 
   ColumnFilters<int> get lowStockThreshold => $composableBuilder(
     column: $table.lowStockThreshold,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get catalogHidden => $composableBuilder(
+    column: $table.catalogHidden,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -12214,6 +12275,11 @@ class $$ProductsTableOrderingComposer
     column: $table.lowStockThreshold,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get catalogHidden => $composableBuilder(
+    column: $table.catalogHidden,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProductsTableAnnotationComposer
@@ -12268,6 +12334,11 @@ class $$ProductsTableAnnotationComposer
     column: $table.lowStockThreshold,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get catalogHidden => $composableBuilder(
+    column: $table.catalogHidden,
+    builder: (column) => column,
+  );
 }
 
 class $$ProductsTableTableManager
@@ -12313,6 +12384,7 @@ class $$ProductsTableTableManager
                 Value<int> stock = const Value.absent(),
                 Value<bool> blockWhenOutOfStock = const Value.absent(),
                 Value<int?> lowStockThreshold = const Value.absent(),
+                Value<bool> catalogHidden = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProductsCompanion(
                 id: id,
@@ -12327,6 +12399,7 @@ class $$ProductsTableTableManager
                 stock: stock,
                 blockWhenOutOfStock: blockWhenOutOfStock,
                 lowStockThreshold: lowStockThreshold,
+                catalogHidden: catalogHidden,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -12343,6 +12416,7 @@ class $$ProductsTableTableManager
                 required int stock,
                 required bool blockWhenOutOfStock,
                 Value<int?> lowStockThreshold = const Value.absent(),
+                Value<bool> catalogHidden = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProductsCompanion.insert(
                 id: id,
@@ -12357,6 +12431,7 @@ class $$ProductsTableTableManager
                 stock: stock,
                 blockWhenOutOfStock: blockWhenOutOfStock,
                 lowStockThreshold: lowStockThreshold,
+                catalogHidden: catalogHidden,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

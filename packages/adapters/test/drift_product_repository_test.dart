@@ -36,6 +36,31 @@ void main() {
     expect(results.first.stock, 20);
   });
 
+  test('SC-211-01 oculto no aparece en búsqueda Drift', () async {
+    final created = await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'SKU oculto',
+        salePriceClp: 100,
+        initialStock: 1,
+      ),
+    );
+    final setHidden = SetProductCatalogHidden(
+      repository,
+      InMemorySessionProvider.supervisor(),
+    );
+    await setHidden(
+      SetProductCatalogHiddenInput(
+        storeId: storeId,
+        productId: created.id,
+        catalogHidden: true,
+      ),
+    );
+    expect(await searchProducts(storeId, 'oculto'), isEmpty);
+    final byId = await repository.findById(storeId, created.id);
+    expect(byId?.catalogHidden, isTrue);
+  });
+
   test('barcode duplicado → CONFLICTO vía caso de uso', () async {
     await createProduct(
       const CreateProductInput(
