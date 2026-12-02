@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the $$ProductExchangesTableTableManager.new constructor from Class $$ProductExchangesTableTableManager from the adapters library, for the Dart programming language.">
+  <title>$$ProductExchangesTableTableManager.new constructor - $$ProductExchangesTableTableManager - adapters library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">adapters</a></li>
+    <li><a href="../../adapters/">adapters.dart</a></li>
+    <li><a href="../../adapters/$$ProductExchangesTableTableManager-class.html">$$ProductExchangesTableTableManager</a></li>
+    <li class="self-crumb">$$ProductExchangesTableTableManager.new constructor</li>
+  </ol>
+  <div class="self-name">$$ProductExchangesTableTableManager.new</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div
+      id="dartdoc-main-content"
+      class="main-content"
+      data-above-sidebar="adapters&#47;$$ProductExchangesTableTableManager-class-sidebar.html"
+      data-below-sidebar="">
+      <div>
+<h1><span class="kind-constructor">$$ProductExchangesTableTableManager</span> constructor 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+      <span class="name ">$$ProductExchangesTableTableManager</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="param-db"><span class="type-annotation">_$AppDatabase</span> <span class="parameter-name">db</span>, </span></li>
+<li><span class="parameter" id="param-table"><span class="type-annotation"><a href="../../adapters/$ProductExchangesTable-class.html">$ProductExchangesTable</a></span> <span class="parameter-name">table</span></span></li>
+</ol>)
+    </section>
+    
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">$$ProductExchangesTableTableManager(
+  _$AppDatabase db,
+  $ProductExchangesTable table,
+) : super(
+      TableManagerState(
+        db: db,
+        table: table,
+        createFilteringComposer: () =&gt;
+            $$ProductExchangesTableFilterComposer($db: db, $table: table),
+        createOrderingComposer: () =&gt;
+            $$ProductExchangesTableOrderingComposer($db: db, $table: table),
+        createComputedFieldComposer: () =&gt;
+            $$ProductExchangesTableAnnotationComposer($db: db, $table: table),
+        updateCompanionCallback:
+            ({
+              Value&lt;String&gt; id = const Value.absent(),
+              Value&lt;String&gt; storeId = const Value.absent(),
+              Value&lt;String&gt; shiftId = const Value.absent(),
+              Value&lt;String&gt; originalSaleId = const Value.absent(),
+              Value&lt;String&gt; returnProductId = const Value.absent(),
+              Value&lt;int&gt; returnQuantity = const Value.absent(),
+              Value&lt;int&gt; originalUnitPriceClp = const Value.absent(),
+              Value&lt;String&gt; newProductId = const Value.absent(),
+              Value&lt;int&gt; newQuantity = const Value.absent(),
+              Value&lt;int&gt; newUnitPriceClp = const Value.absent(),
+              Value&lt;int&gt; creditClp = const Value.absent(),
+              Value&lt;int&gt; chargeClp = const Value.absent(),
+              Value&lt;int&gt; differenceClp = const Value.absent(),
+              Value&lt;String&gt; newSaleId = const Value.absent(),
+              Value&lt;String&gt; createdAt = const Value.absent(),
+              Value&lt;String&gt; actorUserId = const Value.absent(),
+              Value&lt;String?&gt; differencePaymentMethod = const Value.absent(),
+              Value&lt;int?&gt; differencePaymentAmountClp = const Value.absent(),
+              Value&lt;String?&gt; creditNoteId = const Value.absent(),
+              Value&lt;int&gt; rowid = const Value.absent(),
+            }) =&gt; ProductExchangesCompanion(
+              id: id,
+              storeId: storeId,
+              shiftId: shiftId,
+              originalSaleId: originalSaleId,
+              returnProductId: returnProductId,
+              returnQuantity: returnQuantity,
+              originalUnitPriceClp: originalUnitPriceClp,
+              newProductId: newProductId,
+              newQuantity: newQuantity,
+              newUnitPriceClp: newUnitPriceClp,
+              creditClp: creditClp,
+              chargeClp: chargeClp,
+              differenceClp: differenceClp,
+              newSaleId: newSaleId,
+              createdAt: createdAt,
+              actorUserId: actorUserId,
+              differencePaymentMethod: differencePaymentMethod,
+              differencePaymentAmountClp: differencePaymentAmountClp,
+              creditNoteId: creditNoteId,
+              rowid: rowid,
+            ),
+        createCompanionCallback:
+            ({
+              required String id,
+              required String storeId,
+              required String shiftId,
+              required String originalSaleId,
+              required String returnProductId,
+              required int returnQuantity,
+              required int originalUnitPriceClp,
+              required String newProductId,
+              required int newQuantity,
+              required int newUnitPriceClp,
+              required int creditClp,
+              required int chargeClp,
+              required int differenceClp,
+              required String newSaleId,
+              required String createdAt,
+              required String actorUserId,
+              Value&lt;String?&gt; differencePaymentMethod = const Value.absent(),
+              Value&lt;int?&gt; differencePaymentAmountClp = const Value.absent(),
+              Value&lt;String?&gt; creditNoteId = const Value.absent(),
+              Value&lt;int&gt; rowid = const Value.absent(),
+            }) =&gt; ProductExchangesCompanion.insert(
+              id: id,
+              storeId: storeId,
+              shiftId: shiftId,
+              originalSaleId: originalSaleId,
+              returnProductId: returnProductId,
+              returnQuantity: returnQuantity,
+              originalUnitPriceClp: originalUnitPriceClp,
+              newProductId: newProductId,
+              newQuantity: newQuantity,
+              newUnitPriceClp: newUnitPriceClp,
+              creditClp: creditClp,
+              chargeClp: chargeClp,
+              differenceClp: differenceClp,
+              newSaleId: newSaleId,
+              createdAt: createdAt,
+              actorUserId: actorUserId,
+              differencePaymentMethod: differencePaymentMethod,
+              differencePaymentAmountClp: differencePaymentAmountClp,
+              creditNoteId: creditNoteId,
+              rowid: rowid,
+            ),
+        withReferenceMapper: (p0) =&gt; p0
+            .map((e) =&gt; (e.readTable(table), BaseReferences(db, table, e)))
+            .toList(),
+        prefetchHooksCallback: null,
+      ),
+    );</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">adapters</a></li>
+    <li><a href="../../adapters/">adapters</a></li>
+    <li><a href="../../adapters/$$ProductExchangesTableTableManager-class.html">$$ProductExchangesTableTableManager</a></li>
+    <li class="self-crumb">$$ProductExchangesTableTableManager.new constructor</li>
+</ol>
+
+    <h5>$$ProductExchangesTableTableManager class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-left-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    adapters
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

@@ -13,6 +13,7 @@ class PosDataBackupManifest {
     required this.createdAt,
     required this.databaseFileName,
     required this.sha256,
+    this.databaseEncrypted = false,
   });
 
   final int version;
@@ -20,11 +21,15 @@ class PosDataBackupManifest {
   final String databaseFileName;
   final String sha256;
 
+  /// `true` si el archivo SQLite exportado ya estaba cifrado (SLICE-213).
+  final bool databaseEncrypted;
+
   Map<String, dynamic> toJson() => {
         'version': version,
         'createdAt': createdAt,
         'databaseFileName': databaseFileName,
         'sha256': sha256,
+        if (databaseEncrypted) 'databaseEncrypted': true,
       };
 
   static PosDataBackupManifest fromJson(Map<String, dynamic> json) {
@@ -34,6 +39,7 @@ class PosDataBackupManifest {
       databaseFileName:
           json['databaseFileName'] as String? ?? posBackupDatabaseEntry,
       sha256: json['sha256'] as String? ?? '',
+      databaseEncrypted: json['databaseEncrypted'] as bool? ?? false,
     );
   }
 }
@@ -42,6 +48,7 @@ class PosDataBackupManifest {
 Future<PosDataBackupManifest> exportPosDataBackup({
   required String databaseFilePath,
   required String outputZipPath,
+  bool databaseEncrypted = false,
 }) async {
   final dbFile = File(databaseFilePath);
   if (!dbFile.existsSync()) {
@@ -50,10 +57,11 @@ Future<PosDataBackupManifest> exportPosDataBackup({
   final bytes = await dbFile.readAsBytes();
   final hash = sha256.convert(bytes).toString();
   final manifest = PosDataBackupManifest(
-    version: 1,
+    version: databaseEncrypted ? 2 : 1,
     createdAt: DateTime.now().toUtc().toIso8601String(),
     databaseFileName: posBackupDatabaseEntry,
     sha256: hash,
+    databaseEncrypted: databaseEncrypted,
   );
   final manifestBytes = utf8.encode(jsonEncode(manifest.toJson()));
 

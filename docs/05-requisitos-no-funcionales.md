@@ -16,6 +16,8 @@
 | RNF-011 | Al recuperar red, reintentar cola con backoff y tope de intentos configurable |
 | RNF-012 | Datos locales cifrados en reposo (clave derivada del dispositivo o PIN tienda) |
 
+**Implementación (SLICE-213):** SQLite3MultipleCiphers (`sqlite3mc`); clave aleatoria 32 B en `.atria_db_key` junto a la base; ver `runbooks/r9-database-encryption.md`.
+
 ## Seguridad
 
 | ID | Requisito |

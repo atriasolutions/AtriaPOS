@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the validateIntegrity method from the $SalesTable class, for the Dart programming language.">
+  <title>validateIntegrity method - $SalesTable class - adapters library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">adapters</a></li>
+    <li><a href="../../adapters/">adapters.dart</a></li>
+    <li><a href="../../adapters/$SalesTable-class.html">$SalesTable</a></li>
+    <li class="self-crumb">validateIntegrity method</li>
+  </ol>
+  <div class="self-name">validateIntegrity</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="adapters&#47;$SalesTable-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">validateIntegrity</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+  <div>
+    <ol class="annotation-list">
+        <li>@<a href="https://api.flutter.dev/flutter/dart-core/override-constant.html">override</a></li>
+    </ol>
+  </div>
+<span class="returntype"><a href="https://pub.dev/documentation/drift/2.35.4/drift/VerificationContext-class.html">VerificationContext</a></span>
+<span class="name ">validateIntegrity</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="validateIntegrity-param-instance"><span class="type-annotation"><a href="https://pub.dev/documentation/drift/2.35.4/drift/Insertable-class.html">Insertable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../adapters/SaleRow-class.html">SaleRow</a></span>&gt;</span></span> <span class="parameter-name">instance</span>, {</span></li>
+<li><span class="parameter" id="validateIntegrity-param-isInserting"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isInserting</span> = <span class="default-value">false</span>, </span></li>
+</ol>})
+
+      <div class="features"><span class="feature">override</span></div>
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Validates that the given entity can be inserted into this table, meaning
+that it respects all constraints (nullability, text length, etc.).</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">@override
+VerificationContext validateIntegrity(
+  Insertable&lt;SaleRow&gt; instance, {
+  bool isInserting = false,
+}) {
+  final context = VerificationContext();
+  final data = instance.toColumns(true);
+  if (data.containsKey(&#39;id&#39;)) {
+    context.handle(_idMeta, id.isAcceptableOrUnknown(data[&#39;id&#39;]!, _idMeta));
+  } else if (isInserting) {
+    context.missing(_idMeta);
+  }
+  if (data.containsKey(&#39;store_id&#39;)) {
+    context.handle(
+      _storeIdMeta,
+      storeId.isAcceptableOrUnknown(data[&#39;store_id&#39;]!, _storeIdMeta),
+    );
+  } else if (isInserting) {
+    context.missing(_storeIdMeta);
+  }
+  if (data.containsKey(&#39;shift_id&#39;)) {
+    context.handle(
+      _shiftIdMeta,
+      shiftId.isAcceptableOrUnknown(data[&#39;shift_id&#39;]!, _shiftIdMeta),
+    );
+  } else if (isInserting) {
+    context.missing(_shiftIdMeta);
+  }
+  if (data.containsKey(&#39;cart_id&#39;)) {
+    context.handle(
+      _cartIdMeta,
+      cartId.isAcceptableOrUnknown(data[&#39;cart_id&#39;]!, _cartIdMeta),
+    );
+  } else if (isInserting) {
+    context.missing(_cartIdMeta);
+  }
+  if (data.containsKey(&#39;total_clp&#39;)) {
+    context.handle(
+      _totalClpMeta,
+      totalClp.isAcceptableOrUnknown(data[&#39;total_clp&#39;]!, _totalClpMeta),
+    );
+  } else if (isInserting) {
+    context.missing(_totalClpMeta);
+  }
+  if (data.containsKey(&#39;change_clp&#39;)) {
+    context.handle(
+      _changeClpMeta,
+      changeClp.isAcceptableOrUnknown(data[&#39;change_clp&#39;]!, _changeClpMeta),
+    );
+  } else if (isInserting) {
+    context.missing(_changeClpMeta);
+  }
+  if (data.containsKey(&#39;created_at&#39;)) {
+    context.handle(
+      _createdAtMeta,
+      createdAt.isAcceptableOrUnknown(data[&#39;created_at&#39;]!, _createdAtMeta),
+    );
+  } else if (isInserting) {
+    context.missing(_createdAtMeta);
+  }
+  if (data.containsKey(&#39;status&#39;)) {
+    context.handle(
+      _statusMeta,
+      status.isAcceptableOrUnknown(data[&#39;status&#39;]!, _statusMeta),
+    );
+  }
+  if (data.containsKey(&#39;dte_status&#39;)) {
+    context.handle(
+      _dteStatusMeta,
+      dteStatus.isAcceptableOrUnknown(data[&#39;dte_status&#39;]!, _dteStatusMeta),
+    );
+  }
+  if (data.containsKey(&#39;folio&#39;)) {
+    context.handle(
+      _folioMeta,
+      folio.isAcceptableOrUnknown(data[&#39;folio&#39;]!, _folioMeta),
+    );
+  }
+  if (data.containsKey(&#39;pdf_url&#39;)) {
+    context.handle(
+      _pdfUrlMeta,
+      pdfUrl.isAcceptableOrUnknown(data[&#39;pdf_url&#39;]!, _pdfUrlMeta),
+    );
+  }
+  if (data.containsKey(&#39;confirmed_by_user_id&#39;)) {
+    context.handle(
+      _confirmedByUserIdMeta,
+      confirmedByUserId.isAcceptableOrUnknown(
+        data[&#39;confirmed_by_user_id&#39;]!,
+        _confirmedByUserIdMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;seller_code&#39;)) {
+    context.handle(
+      _sellerCodeMeta,
+      sellerCode.isAcceptableOrUnknown(data[&#39;seller_code&#39;]!, _sellerCodeMeta),
+    );
+  }
+  if (data.containsKey(&#39;voided_at&#39;)) {
+    context.handle(
+      _voidedAtMeta,
+      voidedAt.isAcceptableOrUnknown(data[&#39;voided_at&#39;]!, _voidedAtMeta),
+    );
+  }
+  if (data.containsKey(&#39;voided_by_user_id&#39;)) {
+    context.handle(
+      _voidedByUserIdMeta,
+      voidedByUserId.isAcceptableOrUnknown(
+        data[&#39;voided_by_user_id&#39;]!,
+        _voidedByUserIdMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;dte_document_type&#39;)) {
+    context.handle(
+      _dteDocumentTypeMeta,
+      dteDocumentType.isAcceptableOrUnknown(
+        data[&#39;dte_document_type&#39;]!,
+        _dteDocumentTypeMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;invoice_receiver_rut&#39;)) {
+    context.handle(
+      _invoiceReceiverRutMeta,
+      invoiceReceiverRut.isAcceptableOrUnknown(
+        data[&#39;invoice_receiver_rut&#39;]!,
+        _invoiceReceiverRutMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;invoice_receiver_name&#39;)) {
+    context.handle(
+      _invoiceReceiverNameMeta,
+      invoiceReceiverName.isAcceptableOrUnknown(
+        data[&#39;invoice_receiver_name&#39;]!,
+        _invoiceReceiverNameMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;invoice_receiver_giro&#39;)) {
+    context.handle(
+      _invoiceReceiverGiroMeta,
+      invoiceReceiverGiro.isAcceptableOrUnknown(
+        data[&#39;invoice_receiver_giro&#39;]!,
+        _invoiceReceiverGiroMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;invoice_receiver_email&#39;)) {
+    context.handle(
+      _invoiceReceiverEmailMeta,
+      invoiceReceiverEmail.isAcceptableOrUnknown(
+        data[&#39;invoice_receiver_email&#39;]!,
+        _invoiceReceiverEmailMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;invoice_receiver_address&#39;)) {
+    context.handle(
+      _invoiceReceiverAddressMeta,
+      invoiceReceiverAddress.isAcceptableOrUnknown(
+        data[&#39;invoice_receiver_address&#39;]!,
+        _invoiceReceiverAddressMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;invoice_receiver_city&#39;)) {
+    context.handle(
+      _invoiceReceiverCityMeta,
+      invoiceReceiverCity.isAcceptableOrUnknown(
+        data[&#39;invoice_receiver_city&#39;]!,
+        _invoiceReceiverCityMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;invoice_receiver_commune&#39;)) {
+    context.handle(
+      _invoiceReceiverCommuneMeta,
+      invoiceReceiverCommune.isAcceptableOrUnknown(
+        data[&#39;invoice_receiver_commune&#39;]!,
+        _invoiceReceiverCommuneMeta,
+      ),
+    );
+  }
+  if (data.containsKey(&#39;invoice_receiver_phone&#39;)) {
+    context.handle(
+      _invoiceReceiverPhoneMeta,
+      invoiceReceiverPhone.isAcceptableOrUnknown(
+        data[&#39;invoice_receiver_phone&#39;]!,
+        _invoiceReceiverPhoneMeta,
+      ),
+    );
+  }
+  return context;
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">adapters</a></li>
+    <li><a href="../../adapters/">adapters</a></li>
+    <li><a href="../../adapters/$SalesTable-class.html">$SalesTable</a></li>
+    <li class="self-crumb">validateIntegrity method</li>
+</ol>
+
+    <h5>$SalesTable class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    adapters
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

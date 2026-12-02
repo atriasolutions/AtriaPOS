@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:adapters/adapters.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 
@@ -42,6 +45,7 @@ class _PosDataBackupScreenState extends State<PosDataBackupScreen> {
       final manifest = await exportPosDataBackup(
         databaseFilePath: dbPath,
         outputZipPath: location.path,
+        databaseEncrypted: !isPlaintextSqliteFile(File(dbPath)),
       );
       if (!mounted) return;
       setState(() {
