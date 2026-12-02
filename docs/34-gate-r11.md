@@ -28,7 +28,7 @@ Cerrar paridad **una tienda**: void coherente con FEFO, hold de carrito por turn
 ## DoD gate (SC-233-DOC)
 
 - [x] DEC-075 en doc 16 (SLICE-229).
-- [ ] SLICE-230: anulación restaura lotes FEFO.
+- [x] SLICE-230: anulación restaura lotes FEFO.
 - [ ] SLICE-231: hold según DEC-075.
 - [ ] SLICE-232: `listRestockSuggestions` sin OC.
 - [ ] Filas 229–233 ✅ en doc 10.

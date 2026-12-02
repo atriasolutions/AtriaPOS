@@ -173,7 +173,7 @@ UI (SLICE-72): antes de confirmar cobro, el operador elige vendedor desde colabo
 
 ### RF-032 [M] Anular venta del día
 
-Solo rol supervisor/dueño, dentro de ventana configurable (ej. mismo turno).
+Solo rol supervisor/dueño, dentro de ventana configurable (ej. mismo turno). Restaura stock global y, si la venta consumió lotes FEFO (RF-085), los tramos de lote (SLICE-230).
 
 ### RF-033 [S] Promoción pack / descuento línea
 

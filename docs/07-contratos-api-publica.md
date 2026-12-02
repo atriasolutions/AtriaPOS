@@ -165,6 +165,8 @@ Actualizado en cada `recordStockReceipt` / confirm scan con `lotRef` no vacío.
 
 En `confirmCheckout` / cobro del carrito: si el SKU tiene saldos por lote activos, la venta **debe** poder cubrirse con esos saldos; el descuento sigue orden FEFO y genera movimientos `VENTA` con `lotRef` por tramo. Sin lotes activos, comportamiento anterior (un movimiento sin lote).
 
+`POST .../void` (RF-032): si la venta tiene movimientos `VENTA` con `lotRef`, la anulación restaura esos tramos (mismo `lotRef` y caducidad) además de `product.stock`. Sin lotes, solo stock global.
+
 **Tests:** SC-219-* en `product_lot_stock_test.dart`, `stock_receipt_api_test.dart`, `drift_product_lot_stock_test.dart`.
 
 ---
@@ -424,7 +426,7 @@ Errores: `403`, `404`, `400`, `409` (exceso / sin unidades).
 
 **Tests comportamiento (SC-032-*)**
 
-- Supervisor/dueño, turno abierto, DTE no emitida → `200`, stock revertido.
+- Supervisor/dueño, turno abierto, DTE no emitida → `200`, stock revertido (lotes FEFO si aplica, SC-230).
 - Cajero → `403` `PERMISO_DENEGADO`.
 - Venta ya anulada → `409` `CONFLICTO`.
 - `dteStatus` `EMITIDA` → `400` `VALIDACION` (usar `credit-notes`).

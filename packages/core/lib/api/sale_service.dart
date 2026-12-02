@@ -108,6 +108,7 @@ class SaleService {
           shifts,
           dteQueue,
           sessions,
+          lotStock,
         ),
         _listShiftSales = ListShiftSales(sales, shifts, sessions),
         _registerProductExchange = RegisterProductExchange(

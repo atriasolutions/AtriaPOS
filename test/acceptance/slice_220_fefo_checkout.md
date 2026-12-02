@@ -12,4 +12,4 @@
 
 ## Nota
 
-Anulación de venta (void) no reasigna lotes en R9 v1; solo restaura `product.stock`.
+Anulación con lotes: SLICE-230 (`slice_230_fefo_void.md`).

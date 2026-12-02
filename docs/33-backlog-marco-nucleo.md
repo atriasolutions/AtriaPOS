@@ -41,7 +41,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 
 | ID | Tema | RF / evidencia | Esfuerzo | DEC |
 |----|------|----------------|----------|-----|
-| A-1 | Anulación restaura **lotes FEFO** | RF-032 + RF-085; [`slice_220_fefo_checkout.md`](../test/acceptance/slice_220_fefo_checkout.md) | Core | Corrección; DEC-075 en R11 |
+| A-1 | Anulación restaura **lotes FEFO** | RF-032 + RF-085; SLICE-230 ✅ | Core | DEC-075 |
 | A-2 | e2e `pos_app` verdes (`ci-local`) | R10: ~8 tests rojos | POS tests | — (calidad, paralelo) |
 
 ### B — Extensiones mostrador / inventario (una tienda)
