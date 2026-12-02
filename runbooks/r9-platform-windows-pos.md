@@ -1,12 +1,22 @@
-# Runbook — Plataforma Windows POS (DEC-026)
+# Runbook — Plataforma Windows POS (DEC-026) + kit piloto R10
 
 ## Rol
 
-`apps/pos_app` en **Windows 10/11** es el ejecutable de caja en tienda (R9).
+`apps/pos_app` en **Windows 10/11** es el ejecutable de caja en tienda (R9). Gate R10 usa este runbook como kit de despliegue (SLICE-224).
 
-## Build local (desarrollo)
+## Checklist pre-vuelo (SC-224-OPS)
 
-Desde la raíz del repo, en PowerShell:
+| # | Ítem | Hecho |
+|---|------|-------|
+| 1 | `scripts/ci-local.ps1` verde en la rama desplegada | ☐ |
+| 2 | `flutter build windows --release` sin errores | ☐ |
+| 3 | Regla firewall **TCP entrante 8765** (perfil Privada) | ☐ |
+| 4 | IPv4 del PC anotada (`ipconfig`) | ☐ |
+| 5 | Si solo USB tether: `COMPANION_LAN_HOST` definido (ver abajo) | ☐ |
+| 6 | Celular en misma LAN o tether; companion HTML actualizado en build | ☐ |
+| 7 | Sin commitear `.env`, certificados ni capturas con datos sensibles | ☐ |
+
+## Build local
 
 ```powershell
 cd apps\pos_app
@@ -15,21 +25,55 @@ flutter test
 flutter build windows --release
 ```
 
-Salida: `apps\pos_app\build\windows\x64\runner\Release\pos_app.exe` (nombre puede variar según `pubspec`).
+Salida: `apps\pos_app\build\windows\x64\runner\Release\` (ejecutable del runner).
+
+## Empaquetado para tienda (opcional)
+
+Desde la raíz del repo:
+
+```powershell
+.\scripts\prepare-pos-windows-release.ps1
+```
+
+Genera `dist\AtriaPOS-Windows-YYYYMMDD\` con `LEAME-R10.txt`. Copiar la carpeta al PC de caja (USB o red); no sustituye backup R8.
+
+## Firewall Windows (companion LAN)
+
+1. **Firewall de Windows con seguridad avanzada** → Reglas de entrada → Nueva regla.
+2. Puerto **TCP 8765** → Permitir conexión → perfil **Privado** (típico en Wi‑Fi tienda / USB tether).
+3. Probar desde el celular: `http://{IP-PC}:8765/health` (JSON OK).
+
+Si el QR no abre en el celular, ver [`companion-lan-manual-pilot.md`](companion-lan-manual-pilot.md) § USB tether.
+
+## `COMPANION_LAN_HOST` (USB sin Wi‑Fi)
+
+Cuando el PC solo llega a Internet vía tethering del mismo celular:
+
+1. `ipconfig` → IPv4 del adaptador USB (ej. `192.168.42.129`).
+2. Arrancar POS con define:
+
+```powershell
+cd apps\pos_app\build\windows\x64\runner\Release
+.\pos_app.exe
+# Desarrollo / debug con define:
+# flutter run -d windows --dart-define=COMPANION_LAN_HOST=192.168.42.129
+```
+
+En Release empaquetado, reconstruir con `--dart-define=COMPANION_LAN_HOST=...` si la IP del tether es estable; o usar Wi‑Fi LAN compartida.
 
 ## Datos locales
 
-- Base SQLite y fotos: carpeta de soporte de la app (misma convención que backup R8).
+- Base SQLite y fotos: carpeta de soporte de la app.
 - Cifrado: `.atria_db_key` — ver [`r9-database-encryption.md`](r9-database-encryption.md).
 
 ## Companion (Android)
 
-No instalar el POS en el celular para caja. Emparejar companion por QR desde Vender / ingreso — ver [`22-plan-companion-web.md`](../docs/22-plan-companion-web.md).
+No instalar el POS en el celular para caja. Emparejar companion por QR — [`companion-lan-manual-pilot.md`](companion-lan-manual-pilot.md).
 
 | Cliente | Cuándo usar |
 |---------|-------------|
 | `companion_html` | Piloto barrio (foto / escaneo HTTP LAN) |
-| `scanner_companion` | APK escáner dedicado |
+| `scanner_companion` | APK escáner dedicado (opcional) |
 
 ## Soporte y prioridad
 
@@ -38,4 +82,4 @@ No instalar el POS en el celular para caja. Emparejar companion por QR desde Ven
 
 ## CI
 
-`scripts/ci-local.ps1` ejecuta tests de `pos_app` en el host (no empaqueta instalador). Release retail es responsabilidad del despliegue en tienda (copia de `Release/` o instalador futuro).
+`scripts/ci-local.ps1` ejecuta tests de `pos_app` en el host (no empaqueta instalador). El kit R10 es responsabilidad de despliegue en tienda.

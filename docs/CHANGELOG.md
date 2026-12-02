@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-224: Kit Windows R10 — runbook ampliado, `prepare-pos-windows-release.ps1`; SC-224-OPS.
 - SLICE-223: Gate R10 piloto tienda — plan/gate doc 32, DEC-074, filas 223–228 doc 10; SC-223-DOC.
 - SLICE-222: OpenAPI v0 desde doc 07 — `docs/openapi/atria-pos-v0.yaml`, build/check scripts, CI; DEC-037; SC-222-*.
 - SLICE-221: Gate plataforma DEC-026 — doc 31, DEC-026-plataforma-r9, RNF-003, runbook Windows; SC-221-DOC.
