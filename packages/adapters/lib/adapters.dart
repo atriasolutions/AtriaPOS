@@ -3,6 +3,7 @@ library;
 import 'package:core/atria_pos_core.dart';
 
 export 'pos_database.dart';
+export 'src/pos_database_cipher.dart';
 export 'pos_database_key_store.dart';
 export 'file_product_photo_storage.dart';
 export 'dte_gateway_factory.dart';

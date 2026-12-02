@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../di/pos_composition.dart';
 import '../util/api_failure_handler.dart';
+import '../widgets/product_photo_widgets.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({
@@ -28,11 +29,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   late bool _catalogHidden;
   bool _savingVisibility = false;
   bool _catalogChanged = false;
+  String? _photoLocalPath;
 
   @override
   void initState() {
     super.initState();
     _catalogHidden = widget.product.catalogHidden;
+    _photoLocalPath = widget.product.photoLocalPath;
     unawaited(_load());
   }
 
@@ -152,6 +155,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       body: ListView(
           padding: const EdgeInsets.all(24),
           children: [
+            ProductPhotoSection(
+              composition: widget.composition,
+              productId: p.id,
+              photoLocalPath: _photoLocalPath,
+              onPhotoChanged: (path) => setState(() => _photoLocalPath = path),
+            ),
+            const SizedBox(height: 24),
             Text(
               'Stock actual: ${p.stock}',
               style: Theme.of(context).textTheme.titleMedium,

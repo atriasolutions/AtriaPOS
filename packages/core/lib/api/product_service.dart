@@ -467,6 +467,7 @@ class ProductService {
         categoryName: product.categoryId == null
             ? null
             : categoryNames[product.categoryId!],
+        photoLocalPath: product.photoLocalPath,
       );
 
   /// Expuesto para tests de integración con repositorio compartido.

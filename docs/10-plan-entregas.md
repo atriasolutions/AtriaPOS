@@ -260,7 +260,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 214 | SLICE-214 | — | Auditoría mínima | RF-070 | N/A (DEC-038 gate) |
 | 215 | SLICE-215 | Docs | Gate catálogo P2 + DEC-009 | RF-108/109 | SC-215-DOC ✅ |
 | 216 | SLICE-216 | Core | Foto local SKU | RF-108 | SC-216-* ✅ |
-| 217 | SLICE-217 | POS | Foto alta/Vender | RF-108 | SC-217-UI |
+| 217 | SLICE-217 | POS | Foto alta/Vender | RF-108 | SC-217-UI ✅ |
 | 218 | SLICE-218 | Core | Peso/dimensiones ficha | RF-109 | SC-218-* |
 | 219 | SLICE-219 | Core | Stock por lote | RF-085 | SC-219-* |
 | 220 | SLICE-220 | Core | FEFO checkout | RF-085 | SC-220-* |

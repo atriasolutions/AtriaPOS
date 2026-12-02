@@ -18,6 +18,7 @@ import '../widgets/cart_line_promo_dialog.dart';
 import '../widgets/checkout_panel.dart';
 import '../widgets/companion_qr_panel.dart';
 import '../widgets/low_stock_alerts_sheet.dart';
+import '../widgets/product_photo_widgets.dart';
 
 class SaleScreen extends StatefulWidget {
   const SaleScreen({
@@ -742,8 +743,18 @@ class _SaleScreenState extends State<SaleScreen> {
                     itemBuilder: (context, index) {
                       final p = _searchResults[index];
                       final isLow = _lowStockProductIds.contains(p.id);
+                      final showPhoto = p.photoLocalPath != null &&
+                          p.photoLocalPath!.isNotEmpty;
                       return ListTile(
                         key: Key('product_tile_${p.id}'),
+                        leading: showPhoto
+                            ? ProductPhotoView(
+                                composition: widget.composition,
+                                productId: p.id,
+                                photoLocalPath: p.photoLocalPath,
+                                size: 48,
+                              )
+                            : null,
                         title: Row(
                           children: [
                             Expanded(child: Text(p.name)),

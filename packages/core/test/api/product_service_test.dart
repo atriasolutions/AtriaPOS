@@ -165,6 +165,12 @@ void main() {
       (bytes as ApiSuccess<ProductPhotoBytesResponse>).data.bytes,
       kTestPngBytes,
     );
+    final search = await service.searchProducts(storeId, 'Con imagen');
+    final hit = (search as ApiSuccess<SearchProductsResponse>)
+        .data
+        .items
+        .single;
+    expect(hit.photoLocalPath, isNotNull);
   });
 
   test('searchProducts 200 con items', () async {

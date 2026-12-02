@@ -7,6 +7,13 @@ import 'package:pos_app/scanner/scanner_ingress.dart';
 import 'package:pos_app/screens/product_create_screen.dart';
 import 'package:pos_app/screens/sale_screen.dart';
 
+Future<void> _tapProductCreateSubmit(WidgetTester tester) async {
+  final submit = find.byKey(const Key('product_create_submit_button'));
+  await tester.ensureVisible(submit);
+  await tester.tap(submit);
+  await tester.pumpAndSettle();
+}
+
 Future<void> _enableBarcodeCatalog(PosComposition composition) async {
   await composition.authService.login(
     kDemoStoreId,
@@ -57,8 +64,7 @@ void main() {
       find.byKey(const Key('product_create_stock_field')),
       '5',
     );
-    await tester.tap(find.byKey(const Key('product_create_submit_button')));
-    await tester.pumpAndSettle();
+    await _tapProductCreateSubmit(tester);
 
     expect(find.byKey(const Key('product_create_success_snackbar')), findsOneWidget);
 
@@ -128,8 +134,7 @@ void main() {
       find.byKey(const Key('product_create_price_field')),
       '0',
     );
-    await tester.tap(find.byKey(const Key('product_create_submit_button')));
-    await tester.pumpAndSettle();
+    await _tapProductCreateSubmit(tester);
 
     expect(
       find.text('Ingrese un precio de venta mayor a cero.'),
@@ -184,8 +189,7 @@ void main() {
       find.byKey(const Key('product_create_price_field')),
       '500',
     );
-    await tester.tap(find.byKey(const Key('product_create_submit_button')));
-    await tester.pumpAndSettle();
+    await _tapProductCreateSubmit(tester);
 
     expect(
       find.text('El código de barras es obligatorio en esta tienda.'),
@@ -222,8 +226,7 @@ void main() {
       find.byKey(const Key('product_create_price_field')),
       '1100',
     );
-    await tester.tap(find.byKey(const Key('product_create_submit_button')));
-    await tester.pumpAndSettle();
+    await _tapProductCreateSubmit(tester);
 
     final search = await composition.productService.searchProducts(
       kDemoStoreId,

@@ -80,6 +80,7 @@ class ProductSearchItem {
     this.brand,
     this.categoryId,
     this.categoryName,
+    this.photoLocalPath,
   });
 
   final String id;
@@ -89,6 +90,7 @@ class ProductSearchItem {
   final String? brand;
   final String? categoryId;
   final String? categoryName;
+  final String? photoLocalPath;
 }
 
 class SearchProductsResponse {

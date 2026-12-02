@@ -18,7 +18,8 @@
 - `ProductService.setProductPhoto(storeId, productId, { imageBytes })`
 - `ProductService.clearProductPhoto(...)`
 - `ProductService.getProductPhotoBytes(...)`
-- `ProductResponse.photoLocalPath` — resolver con `photoStorage.resolveAbsolutePath` en UI (SLICE-217).
+- `ProductResponse.photoLocalPath` y `ProductSearchItem.photoLocalPath` en Vender.
+- UI carga bytes con `ProductService.getProductPhotoBytes` (widget `ProductPhotoView`).
 
 ## Permisos
 

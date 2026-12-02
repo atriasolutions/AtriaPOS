@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../di/pos_composition.dart';
+import '../widgets/product_photo_widgets.dart';
 
 class ProductCreateScreen extends StatefulWidget {
   const ProductCreateScreen({
@@ -33,6 +34,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
   bool _barcodeRequired = false;
   bool _catalogPolicyLoaded = false;
   String? _createdQrPayload;
+  ProductResponse? _createdProduct;
   String? _selectedCategoryId;
   List<StoreProductCategoryItemResponse> _categories = const [];
   StreamSubscription<String>? _scanSub;
@@ -153,7 +155,10 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
 
     switch (result) {
       case ApiSuccess<ProductResponse>(data: final data):
-        setState(() => _createdQrPayload = data.qrPayload);
+        setState(() {
+          _createdQrPayload = data.qrPayload;
+          _createdProduct = data;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             key: const Key('product_create_success_snackbar'),
@@ -387,6 +392,31 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
                     )
                   : const Text('Guardar producto'),
             ),
+            if (_createdProduct case final created?) ...[
+              const SizedBox(height: 24),
+              ProductPhotoSection(
+                key: const Key('product_create_photo_section'),
+                composition: widget.composition,
+                productId: created.id,
+                photoLocalPath: created.photoLocalPath,
+                onPhotoChanged: (path) {
+                  setState(
+                    () => _createdProduct = ProductResponse(
+                      id: created.id,
+                      name: created.name,
+                      salePriceClp: created.salePriceClp,
+                      stock: created.stock,
+                      brand: created.brand,
+                      categoryId: created.categoryId,
+                      categoryName: created.categoryName,
+                      qrPayload: created.qrPayload,
+                      catalogHidden: created.catalogHidden,
+                      photoLocalPath: path,
+                    ),
+                  );
+                },
+              ),
+            ],
             if (_createdQrPayload case final payload?) ...[
               const SizedBox(height: 24),
               const Text('Código QR del producto'),
@@ -400,13 +430,14 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
               ),
               const SizedBox(height: 8),
               SelectableText(payload),
-              if (Navigator.of(context).canPop()) ...[
-                const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: const Text('Volver'),
-                ),
-              ],
+            ],
+            if (_createdProduct != null && Navigator.of(context).canPop()) ...[
+              const SizedBox(height: 16),
+              FilledButton(
+                key: const Key('product_create_done_button'),
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('Listo'),
+              ),
             ],
           ],
         ),
