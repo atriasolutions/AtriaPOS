@@ -1,6 +1,6 @@
 # 34 — Gate R11 paridad caja/inventario
 
-**Estado:** **Abierto** (SLICE-229 ✅; 230–233 pendientes).  
+**Estado:** **Cerrado** (229–233 ✅, 2026-12-02).  
 **Prerrequisito:** R10 ✅ (223–228).  
 **Plan madre:** [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md).
 
@@ -12,11 +12,11 @@ Cerrar paridad **una tienda**: void coherente con FEFO, hold de carrito por turn
 
 | Tema | Slices |
 |------|--------|
-| DEC-075 + filas doc 10 | 229 |
-| Restaurar lotes FEFO al anular | 230 |
-| Hold carrito (máx. N/turno) | 231 |
-| Sugerencias de reposición | 232 |
-| Cierre documental | 233 |
+| DEC-075 + filas doc 10 | 229 ✅ |
+| Restaurar lotes FEFO al anular | 230 ✅ |
+| Hold carrito (máx. N/turno) | 231 ✅ |
+| Sugerencias de reposición | 232 ✅ |
+| Cierre documental | 233 ✅ |
 
 ## Fuera de alcance
 
@@ -31,9 +31,10 @@ Cerrar paridad **una tienda**: void coherente con FEFO, hold de carrito por turn
 - [x] SLICE-230: anulación restaura lotes FEFO.
 - [x] SLICE-231: hold según DEC-075.
 - [x] SLICE-232: `listRestockSuggestions` sin OC.
-- [ ] Filas 229–233 ✅ en doc 10.
+- [x] Filas 229–233 ✅ en doc 10.
 
 ## Referencias
 
 - DEC-075: [`decisiones/DEC-075-r11-caja-inventario.md`](decisiones/DEC-075-r11-caja-inventario.md)
-- Backlog: [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md)
+- Backlog cola: [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md)
+- Próximo programa: fiscal/Kora [`20b`](20b-esbozo-revision-3.md) o calidad e2e `pos_app` (doc 33 A-2)

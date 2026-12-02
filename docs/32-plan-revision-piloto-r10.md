@@ -2,7 +2,7 @@
 
 **Estado:** Gate R10 **cerrado** (223–228 ✅, 2026-12-02).  
 **Prerrequisito:** R9 ✅ (210–222); `main` con DEC-026 y companion HTML (198–202).  
-**Próximo programa (fuera R10):** **R11** — [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md). Fiscal R3 sigue en [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
+**Próximo programa (fuera R10):** R11 **cerrado** ([`34`](34-esbozo-revision-r11.md)). Cola núcleo [`33`](33-backlog-marco-nucleo.md); fiscal R3 [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
 **Gate:** [`32-gate-piloto-tienda-r10.md`](32-gate-piloto-tienda-r10.md).
 

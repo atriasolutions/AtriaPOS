@@ -1,6 +1,6 @@
 # 34 — Revisión R11 · Paridad caja/inventario (WinPOS light)
 
-**Estado:** Gate R11 **autorizado** (SLICE-229 ✅). Código de producto desde SLICE-230.  
+**Estado:** Gate R11 **cerrado** (229–233 ✅, 2026-12-02).  
 **Inventario / cola:** [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md).  
 **Gate checklist:** [`34-gate-r11.md`](34-gate-r11.md).  
 **DEC:** [`DEC-075-r11-caja-inventario.md`](decisiones/DEC-075-r11-caja-inventario.md).  
@@ -12,7 +12,7 @@ Enriquecer **una tienda** con hold de carrito, anulación coherente con lotes FE
 
 ## DEC-075 (resumen)
 
-1. **Hold** no es cotización ni preventa: carros `held` ligados al **turno abierto**; tope 1–3; al cerrar turno se descartan o se exige retomar.
+1. **Hold** no es cotización ni preventa: carros `held` ligados al **turno abierto**; tope 3; al cerrar turno se **descartan**.
 2. **Reposición** no es orden de compra: solo cantidad sugerida = umbral efectivo − stock.
 3. **Void + lote** es corrección de RF-032/085 (v1 R9 no reponía tramos FEFO).
 
@@ -24,7 +24,7 @@ Enriquecer **una tienda** con hold de carrito, anulación coherente con lotes FE
 | 230 | SLICE-230 | Core | Restaurar lotes FEFO al anular | RF-032 + RF-085 | SC-230-* ✅ |
 | 231 | SLICE-231 | Core/POS | Hold carrito (máx. N/turno, etiqueta) | RF-030 ext. | SC-231-* ✅ |
 | 232 | SLICE-232 | Core/POS | `listRestockSuggestions` | RF-022 ext. | SC-232-* ✅ |
-| 233 | SLICE-233 | Docs | Cierre gate | — | SC-233-DOC |
+| 233 | SLICE-233 | Docs | Cierre gate | — | SC-233-DOC ✅ |
 
 **TDD:** tests de comportamiento en `packages/core`; actualizar [`07`](07-contratos-api-publica.md) y regenerar OpenAPI (`scripts/build-openapi-v0.ps1`) al cerrar contratos.
 
@@ -52,5 +52,6 @@ PLU, RF-061 margen, cliente habitual factura, RF-052, e2e `pos_app` (A-2: slice 
 ## Referencias
 
 - Plan entregas: [`10-plan-entregas.md`](10-plan-entregas.md) filas 229–233
-- Acceptance gate: `test/acceptance/slice_229_gate_r11.md`
+- Acceptance apertura: `test/acceptance/slice_229_gate_r11.md`  
+- Acceptance cierre: `test/acceptance/slice_233_cierre_gate_r11.md`
 - Prerrequisito: R10 cerrado [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md)

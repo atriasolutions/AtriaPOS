@@ -2,7 +2,7 @@
 
 Índice de definición previa al desarrollo.
 
-**Gates:** [Gate 1](12-cierre-gate-1.md) ✅ → [Plan definición](15-plan-definicion-pre-implementacion.md) → [Gate 2](17-cierre-gate-2.md) antes de SLICE-1 TDD → **revisión 2** ✅ (SLICE-59…77, acta [19](19-revision-progreso-20251120.md) §12) → **revisión intermedia UX** ([20c](20c-plan-revision-intermedia-operacion.md), SLICE-78…83) → **Bloque A** ✅ (SLICE-85…94, acta §14) → **Bloque B** [22](22-plan-companion-web.md) (planificación habilitada) → **R5** [24](24-plan-revision-multi-rubro.md) (SLICE-161–167) → **R6** [25](25-plan-revision-operacion-comercial.md) (Gate 169 ✅; Ola 1 170–175 ✅; Gate Ola 2 [176](25-ola-2-backoffice.md) ✅; código Ola 2 desde 177) → **R7** [27](27-plan-revision-catalogo-barrio.md) (Gate 190 ✅; código 191–197) → **R8** [28](28-plan-revision-operacion-tienda.md) (Ola 1 ✅) → **R9** [29](29-plan-revision-higiene-catalogo.md) ✅ → **R10 piloto tienda** [32](32-plan-revision-piloto-r10.md) ✅ → backlog núcleo [33](33-backlog-marco-nucleo.md) · **R11** [34](34-esbozo-revision-r11.md) (229+) → esbozo fiscal/Kora: [20b](20b-esbozo-revision-3.md).
+**Gates:** [Gate 1](12-cierre-gate-1.md) ✅ → [Plan definición](15-plan-definicion-pre-implementacion.md) → [Gate 2](17-cierre-gate-2.md) antes de SLICE-1 TDD → **revisión 2** ✅ (SLICE-59…77, acta [19](19-revision-progreso-20251120.md) §12) → **revisión intermedia UX** ([20c](20c-plan-revision-intermedia-operacion.md), SLICE-78…83) → **Bloque A** ✅ (SLICE-85…94, acta §14) → **Bloque B** [22](22-plan-companion-web.md) (planificación habilitada) → **R5** [24](24-plan-revision-multi-rubro.md) (SLICE-161–167) → **R6** [25](25-plan-revision-operacion-comercial.md) (Gate 169 ✅; Ola 1 170–175 ✅; Gate Ola 2 [176](25-ola-2-backoffice.md) ✅; código Ola 2 desde 177) → **R7** [27](27-plan-revision-catalogo-barrio.md) (Gate 190 ✅; código 191–197) → **R8** [28](28-plan-revision-operacion-tienda.md) (Ola 1 ✅) → **R9** [29](29-plan-revision-higiene-catalogo.md) ✅ → **R10 piloto tienda** [32](32-plan-revision-piloto-r10.md) ✅ → backlog núcleo [33](33-backlog-marco-nucleo.md) · **R11** [34](34-esbozo-revision-r11.md) ✅ (229–233) → esbozo fiscal/Kora: [20b](20b-esbozo-revision-3.md).
 
 | # | Documento | Propósito |
 |---|-----------|-----------|
@@ -43,7 +43,7 @@
 | 31 | [Gate plataforma R9](31-gate-plataforma-r9.md) | Gate C: Windows canónico, companion Android (221) |
 | 32 | [Piloto tienda R10](32-plan-revision-piloto-r10.md) | Gate piloto operación Windows + companion (223–228) |
 | 33 | [Backlog marco núcleo](33-backlog-marco-nucleo.md) | Qué se puede incluir sin salir de docs 00/04 (post-R10) |
-| 34 | [R11 caja/inventario](34-esbozo-revision-r11.md) | Gate autorizado: hold / void-lote / reposición (229–233) |
+| 34 | [R11 caja/inventario](34-esbozo-revision-r11.md) | Gate cerrado: hold / void-lote / reposición (229–233) |
 | 08b | [Esquema SQLite v1 borrador](08b-esquema-sqlite-v1.md) | DDL pendiente Gate 2 |
 | — | [ADRs](decisiones/README.md) | Plantilla decisiones |
 

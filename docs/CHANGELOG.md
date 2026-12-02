@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-233: Cierre gate R11 — 229–233 ✅, DEC-075; SC-233-DOC.
 - SLICE-232: Lista de reposición (`suggestedQty` = umbral − stock, sin OC); OpenAPI restock-suggestions; SC-232-*.
 - SLICE-231: Hold de carrito (máx. 3/turno, etiqueta, descarte al cierre); OpenAPI hold/resume/held-carts; SC-231-*.
 - SLICE-230: Anulación restaura tramos FEFO (`VoidSale` + lotes); SC-230-*.
