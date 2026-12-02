@@ -1,6 +1,6 @@
 # 32 — Gate piloto tienda R10
 
-**Estado:** En curso (223+).  
+**Estado:** **Cerrado** (223–228 ✅, 2026-12-02).  
 **Prerrequisito:** R9 ✅; CI local verde en rama de trabajo.  
 **Plan madre:** [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md).
 
@@ -28,11 +28,11 @@ Cerrar el piloto **operación tienda barrio v1** sin fiscal live ni BLE obligato
 ## DoD gate (SC-228-DOC)
 
 - [x] DEC-074 en doc 16 (SLICE-223).
-- [ ] Runbooks R10 actualizados (224–225).
-- [ ] Evidencia R10 completada (226).
-- [ ] Periféricos 227 ejecutado o N/A.
-- [ ] `tienda-piloto-evidencia` **CERRADO** alcance barrio (DEC-074).
-- [ ] Filas 223–228 ✅ en doc 10.
+- [x] Runbooks R10 actualizados (224–225).
+- [x] Evidencia R10 completada (226).
+- [x] Periféricos 227 **N/A** (sin hardware).
+- [x] `tienda-piloto-evidencia` **CERRADO** alcance barrio (DEC-074).
+- [x] Filas 223–228 ✅ en doc 10.
 
 ## Prerrequisitos operador
 

@@ -1,7 +1,7 @@
 # 29 — Revisión R9 · Higiene, catálogo P2 y plataforma
 
-**Estado:** R9 cerrado (210–222). **Programa activo:** R10 piloto tienda — [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md) (slices 223–228).  
-**Posterior:** fiscal R3 [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).  
+**Estado:** R9 cerrado (210–222). **R10 piloto tienda:** cerrado (223–228 ✅) — [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md).  
+**Próximo programa:** fiscal R3 [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md) o backlog `pos_app` e2e.  
 **Gate B:** [`30-gate-catalogo-p2.md`](30-gate-catalogo-p2.md). **Gate C:** [`31-gate-plataforma-r9.md`](31-gate-plataforma-r9.md).  
 **Acta inventario:** 2026-12-02 (actualizada gate 215).
 
