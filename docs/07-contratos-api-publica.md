@@ -106,6 +106,24 @@ Requiere `configurarCatalogo`. Sin borrado físico (DEC-035).
 
 **UI (SLICE-212):** interruptor en `ProductDetailScreen`; lista stock con leyenda «Oculto en Vender»; tests `SC-212-UI-*` en `product_catalog_hidden_ui_e2e_test.dart`.
 
+### `PUT /v0/stores/{storeId}/products/{productId}/photo` (RF-108, SLICE-216)
+
+Requiere `configurarCatalogo`. Cuerpo binario JPEG/PNG (in-process: `SetProductPhotoRequest.imageBytes`).
+
+**Response 200** — `ProductResponse` con `photoLocalPath` (relativa al directorio de datos).
+
+**Errores:** formato/tamaño → `VALIDACION` (400); sin producto → `NO_ENCONTRADO` (404).
+
+### `DELETE /v0/stores/{storeId}/products/{productId}/photo` (RF-108, SLICE-216)
+
+Quita referencia y archivo local.
+
+### `GET /v0/stores/{storeId}/products/{productId}/photo` (RF-108, SLICE-216)
+
+**Response 200:** `{ contentType, bytes }` (`ProductPhotoBytesResponse`).
+
+**Tests:** SC-216-* en `set_product_photo_test.dart`, `product_service_test.dart`, `drift_product_repository_test.dart`. Runbook [`runbooks/r9-product-photos.md`](../runbooks/r9-product-photos.md).
+
 ---
 
 ### `GET /v0/stores/{storeId}/products` (RF-091, SLICE-79)

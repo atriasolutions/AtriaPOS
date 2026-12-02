@@ -10,17 +10,20 @@ class ProductService {
     SessionProvider? sessionProvider,
     StoreRepository? storeRepository,
     StoreProductCategoryRepository? categoryRepository,
+    ProductPhotoStorage? photoStorage,
   }) {
     final repo = repository ?? InMemoryProductRepository();
     final categories =
         categoryRepository ?? InMemoryStoreProductCategoryRepository();
     final sessions =
         sessionProvider ?? InMemorySessionProvider.supervisor();
+    final photos = photoStorage ?? InMemoryProductPhotoStorage();
     return ProductService._(
       repo,
       categories,
       sessions,
       storeRepository,
+      photos,
     );
   }
 
@@ -29,6 +32,7 @@ class ProductService {
     StoreProductCategoryRepository categories,
     SessionProvider sessions,
     StoreRepository? storeRepository,
+    ProductPhotoStorage photoStorage,
   )   : _repository = repository,
         _categories = categories,
         _sessions = sessions,
@@ -43,7 +47,11 @@ class ProductService {
         _listLowStockAlerts = ListLowStockAlerts(repository, sessions),
         _listCategories = ListStoreProductCategories(categories, sessions),
         _createCategory = CreateStoreProductCategory(categories, sessions),
-        _setCatalogHidden = SetProductCatalogHidden(repository, sessions);
+        _setCatalogHidden = SetProductCatalogHidden(repository, sessions),
+        _photoStorage = photoStorage,
+        _setPhoto = SetProductPhoto(repository, photoStorage, sessions),
+        _clearPhoto = ClearProductPhoto(repository, photoStorage, sessions),
+        _getPhotoBytes = GetProductPhotoBytes(repository, photoStorage);
 
   final ProductRepository _repository;
   final StoreProductCategoryRepository _categories;
@@ -55,6 +63,12 @@ class ProductService {
   final ListStoreProductCategories _listCategories;
   final CreateStoreProductCategory _createCategory;
   final SetProductCatalogHidden _setCatalogHidden;
+  final ProductPhotoStorage _photoStorage;
+  final SetProductPhoto _setPhoto;
+  final ClearProductPhoto _clearPhoto;
+  final GetProductPhotoBytes _getPhotoBytes;
+
+  ProductPhotoStorage get photoStorage => _photoStorage;
 
   Future<ApiResult<ProductResponse>> createProduct(
     StoreId storeId,
@@ -240,6 +254,110 @@ class ProductService {
     }
   }
 
+  Future<ApiResult<ProductResponse>> setProductPhoto(
+    StoreId storeId,
+    ProductId productId,
+    SetProductPhotoRequest request,
+  ) async {
+    try {
+      final product = await _setPhoto(
+        SetProductPhotoInput(
+          storeId: storeId,
+          productId: productId,
+          imageBytes: request.imageBytes,
+        ),
+      );
+      final names = await _categoryNameMap(storeId);
+      return ApiSuccess(_toResponse(product, names), statusCode: 200);
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
+  Future<ApiResult<ProductResponse>> clearProductPhoto(
+    StoreId storeId,
+    ProductId productId,
+  ) async {
+    try {
+      final product = await _clearPhoto(
+        ClearProductPhotoInput(storeId: storeId, productId: productId),
+      );
+      final names = await _categoryNameMap(storeId);
+      return ApiSuccess(_toResponse(product, names), statusCode: 200);
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
+  Future<ApiResult<ProductPhotoBytesResponse>> getProductPhotoBytes(
+    StoreId storeId,
+    ProductId productId,
+  ) async {
+    try {
+      final bytes = await _getPhotoBytes(storeId, productId);
+      final contentType = _inferContentType(bytes);
+      return ApiSuccess(
+        ProductPhotoBytesResponse(contentType: contentType, bytes: bytes),
+        statusCode: 200,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    }
+  }
+
+  String _inferContentType(List<int> bytes) {
+    try {
+      final ext = ProductPhotoPolicy.validateAndInferExtension(bytes);
+      return ext == 'png' ? 'image/png' : 'image/jpeg';
+    } catch (_) {
+      return 'application/octet-stream';
+    }
+  }
+
   Future<ApiResult<ProductResponse>> setProductCatalogHidden(
     StoreId storeId,
     ProductId productId,
@@ -332,6 +450,7 @@ class ProductService {
             : categoryNames[product.categoryId!],
         qrPayload: product.qrPayload,
         catalogHidden: product.catalogHidden,
+        photoLocalPath: product.photoLocalPath,
       );
 
   ProductSearchItem _toSearchItem(

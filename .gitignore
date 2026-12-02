@@ -15,6 +15,7 @@ pubspec.lock
 
 # Secrets
 .atria_db_key
+**/product-photos/
 **/doc/api/
 *.pem
 *.p12

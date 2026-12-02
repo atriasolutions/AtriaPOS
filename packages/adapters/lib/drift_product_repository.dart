@@ -25,6 +25,7 @@ class DriftProductRepository implements ProductRepository {
             blockWhenOutOfStock: Value(product.blockWhenOutOfStock),
             lowStockThreshold: Value(product.lowStockThreshold),
             catalogHidden: Value(product.catalogHidden),
+            photoLocalPath: Value(product.photoLocalPath),
           ),
         );
   }
@@ -157,5 +158,6 @@ class DriftProductRepository implements ProductRepository {
         blockWhenOutOfStock: row.blockWhenOutOfStock,
         lowStockThreshold: row.lowStockThreshold,
         catalogHidden: row.catalogHidden,
+        photoLocalPath: row.photoLocalPath,
       );
 }

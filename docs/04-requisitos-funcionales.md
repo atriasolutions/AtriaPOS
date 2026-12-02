@@ -387,7 +387,7 @@ Borrador de ingreso o conteo por códigos antes de confirmar stock.
 
 - Dado archivo de imagen **local** por SKU (ruta en disco del dispositivo), entonces se muestra en ficha y opcionalmente en Vender.
 - Sin almacenamiento en nube ni CDN en R9.
-- Formatos MVP: JPEG/PNG; tamaño máximo a definir en SLICE-216 (runbook).
+- Formatos MVP: JPEG/PNG; máximo **2 MB** ([`runbooks/r9-product-photos.md`](../runbooks/r9-product-photos.md)).
 
 ### RF-109 [S] Peso y dimensiones en ficha (R9, SLICE-218, DEC-009-R9)
 

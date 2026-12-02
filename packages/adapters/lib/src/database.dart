@@ -56,6 +56,8 @@ class Products extends Table {
       integer().named('low_stock_threshold').nullable()();
   BoolColumn get catalogHidden =>
       boolean().named('catalog_hidden').withDefault(const Constant(false))();
+  TextColumn get photoLocalPath =>
+      text().named('photo_local_path').nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -378,7 +380,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 31;
+  int get schemaVersion => 32;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -575,6 +577,9 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
           }
           if (from < 31) {
             await m.addColumn(products, products.catalogHidden);
+          }
+          if (from < 32) {
+            await m.addColumn(products, products.photoLocalPath);
           }
         },
       );

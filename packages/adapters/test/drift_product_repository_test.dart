@@ -3,6 +3,8 @@ import 'package:core/atria_pos_core.dart';
 import 'package:drift/native.dart';
 import 'package:test/test.dart';
 
+import '../../core/test/support/test_image_bytes.dart';
+
 void main() {
   const storeId = 't1';
   late AppDatabase db;
@@ -59,6 +61,31 @@ void main() {
     expect(await searchProducts(storeId, 'oculto'), isEmpty);
     final byId = await repository.findById(storeId, created.id);
     expect(byId?.catalogHidden, isTrue);
+  });
+
+  test('SC-216-01 Drift persiste photoLocalPath', () async {
+    final photos = InMemoryProductPhotoStorage();
+    final setPhoto = SetProductPhoto(
+      repository,
+      photos,
+      InMemorySessionProvider.supervisor(),
+    );
+    final created = await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Foto drift',
+        salePriceClp: 100,
+      ),
+    );
+    await setPhoto(
+      SetProductPhotoInput(
+        storeId: storeId,
+        productId: created.id,
+        imageBytes: kTestPngBytes,
+      ),
+    );
+    final reloaded = await repository.findById(storeId, created.id);
+    expect(reloaded?.photoLocalPath, isNotNull);
   });
 
   test('barcode duplicado → CONFLICTO vía caso de uso', () async {

@@ -2,6 +2,8 @@ import 'package:core/api/api.dart';
 import 'package:core/application/application.dart';
 import 'package:test/test.dart';
 
+import '../support/test_image_bytes.dart';
+
 void main() {
   const storeId = 't1';
   late ProductService service;
@@ -133,6 +135,35 @@ void main() {
     expect(
       items.singleWhere((p) => p.id == productId).catalogHidden,
       isTrue,
+    );
+  });
+
+  test('SC-216-API foto producto', () async {
+    final created = await service.createProduct(
+      storeId,
+      const CreateProductRequest(
+        name: 'Con imagen',
+        salePriceClp: 800,
+      ),
+    );
+    final productId = (created as ApiSuccess<ProductResponse>).data.id;
+    final set = await service.setProductPhoto(
+      storeId,
+      productId,
+      SetProductPhotoRequest(
+        imageBytes: kTestPngBytes,
+      ),
+    );
+    expect(set, isA<ApiSuccess<ProductResponse>>());
+    expect(
+      (set as ApiSuccess<ProductResponse>).data.photoLocalPath,
+      isNotNull,
+    );
+    final bytes = await service.getProductPhotoBytes(storeId, productId);
+    expect(bytes, isA<ApiSuccess<ProductPhotoBytesResponse>>());
+    expect(
+      (bytes as ApiSuccess<ProductPhotoBytesResponse>).data.bytes,
+      kTestPngBytes,
     );
   });
 

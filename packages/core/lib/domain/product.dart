@@ -19,6 +19,7 @@ class Product {
     this.blockWhenOutOfStock = true,
     this.lowStockThreshold,
     this.catalogHidden = false,
+    this.photoLocalPath,
   });
 
   final ProductId id;
@@ -34,6 +35,7 @@ class Product {
   final bool blockWhenOutOfStock;
   final int? lowStockThreshold;
   final bool catalogHidden;
+  final String? photoLocalPath;
 
   static Product create({
     required ProductId id,
@@ -100,6 +102,26 @@ class Product {
       blockWhenOutOfStock: blockWhenOutOfStock,
       lowStockThreshold: lowStockThreshold,
       catalogHidden: hidden,
+      photoLocalPath: photoLocalPath,
+    );
+  }
+
+  Product withPhotoLocalPath(String? path) {
+    return Product(
+      id: id,
+      storeId: storeId,
+      name: name,
+      salePriceClp: salePriceClp,
+      stock: stock,
+      barcode: barcode,
+      brand: brand,
+      categoryId: categoryId,
+      qrPayload: qrPayload,
+      costClp: costClp,
+      blockWhenOutOfStock: blockWhenOutOfStock,
+      lowStockThreshold: lowStockThreshold,
+      catalogHidden: catalogHidden,
+      photoLocalPath: path,
     );
   }
 
@@ -124,6 +146,7 @@ class Product {
       blockWhenOutOfStock: blockWhenOutOfStock,
       lowStockThreshold: lowStockThreshold,
       catalogHidden: catalogHidden,
+      photoLocalPath: photoLocalPath,
     );
   }
 

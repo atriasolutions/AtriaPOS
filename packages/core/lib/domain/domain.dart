@@ -36,6 +36,7 @@ export 'payment_method.dart';
 export 'low_stock_policy.dart';
 export 'receipt_document.dart';
 export 'product.dart';
+export 'product_photo_policy.dart';
 export 'product_sales_rank.dart';
 export 'top_sales_period_policy.dart';
 export 'product_qr.dart';

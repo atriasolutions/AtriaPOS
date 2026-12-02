@@ -261,6 +261,11 @@ class PosComposition {
         sessionProvider: sessions,
         storeRepository: storeRepo,
         categoryRepository: productCategories,
+        photoStorage: databaseFilePath == null
+            ? null
+            : FileProductPhotoStorage(
+                File(databaseFilePath).parent.path,
+              ),
       ),
       shiftService: ShiftService(
         shiftRepository: shifts,

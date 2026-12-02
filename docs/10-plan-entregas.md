@@ -259,7 +259,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 213 | SLICE-213 | Adapters | Cifrado DB reposo | RF-107, RNF-012 | SC-213-* ✅ |
 | 214 | SLICE-214 | — | Auditoría mínima | RF-070 | N/A (DEC-038 gate) |
 | 215 | SLICE-215 | Docs | Gate catálogo P2 + DEC-009 | RF-108/109 | SC-215-DOC ✅ |
-| 216 | SLICE-216 | Core | Foto local SKU | RF-108 | SC-216-* |
+| 216 | SLICE-216 | Core | Foto local SKU | RF-108 | SC-216-* ✅ |
 | 217 | SLICE-217 | POS | Foto alta/Vender | RF-108 | SC-217-UI |
 | 218 | SLICE-218 | Core | Peso/dimensiones ficha | RF-109 | SC-218-* |
 | 219 | SLICE-219 | Core | Stock por lote | RF-085 | SC-219-* |

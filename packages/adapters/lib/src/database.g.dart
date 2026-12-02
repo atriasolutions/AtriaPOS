@@ -678,6 +678,17 @@ class $ProductsTable extends Products
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _photoLocalPathMeta = const VerificationMeta(
+    'photoLocalPath',
+  );
+  @override
+  late final GeneratedColumn<String> photoLocalPath = GeneratedColumn<String>(
+    'photo_local_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -693,6 +704,7 @@ class $ProductsTable extends Products
     blockWhenOutOfStock,
     lowStockThreshold,
     catalogHidden,
+    photoLocalPath,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -805,6 +817,15 @@ class $ProductsTable extends Products
         ),
       );
     }
+    if (data.containsKey('photo_local_path')) {
+      context.handle(
+        _photoLocalPathMeta,
+        photoLocalPath.isAcceptableOrUnknown(
+          data['photo_local_path']!,
+          _photoLocalPathMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -866,6 +887,10 @@ class $ProductsTable extends Products
         DriftSqlType.bool,
         data['${effectivePrefix}catalog_hidden'],
       )!,
+      photoLocalPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_local_path'],
+      ),
     );
   }
 
@@ -889,6 +914,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
   final bool blockWhenOutOfStock;
   final int? lowStockThreshold;
   final bool catalogHidden;
+  final String? photoLocalPath;
   const ProductRow({
     required this.id,
     required this.storeId,
@@ -903,6 +929,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     required this.blockWhenOutOfStock,
     this.lowStockThreshold,
     required this.catalogHidden,
+    this.photoLocalPath,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -932,6 +959,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       map['low_stock_threshold'] = Variable<int>(lowStockThreshold);
     }
     map['catalog_hidden'] = Variable<bool>(catalogHidden);
+    if (!nullToAbsent || photoLocalPath != null) {
+      map['photo_local_path'] = Variable<String>(photoLocalPath);
+    }
     return map;
   }
 
@@ -962,6 +992,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           ? const Value.absent()
           : Value(lowStockThreshold),
       catalogHidden: Value(catalogHidden),
+      photoLocalPath: photoLocalPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(photoLocalPath),
     );
   }
 
@@ -986,6 +1019,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       ),
       lowStockThreshold: serializer.fromJson<int?>(json['lowStockThreshold']),
       catalogHidden: serializer.fromJson<bool>(json['catalogHidden']),
+      photoLocalPath: serializer.fromJson<String?>(json['photoLocalPath']),
     );
   }
   @override
@@ -1005,6 +1039,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       'blockWhenOutOfStock': serializer.toJson<bool>(blockWhenOutOfStock),
       'lowStockThreshold': serializer.toJson<int?>(lowStockThreshold),
       'catalogHidden': serializer.toJson<bool>(catalogHidden),
+      'photoLocalPath': serializer.toJson<String?>(photoLocalPath),
     };
   }
 
@@ -1022,6 +1057,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     bool? blockWhenOutOfStock,
     Value<int?> lowStockThreshold = const Value.absent(),
     bool? catalogHidden,
+    Value<String?> photoLocalPath = const Value.absent(),
   }) => ProductRow(
     id: id ?? this.id,
     storeId: storeId ?? this.storeId,
@@ -1038,6 +1074,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
         ? lowStockThreshold.value
         : this.lowStockThreshold,
     catalogHidden: catalogHidden ?? this.catalogHidden,
+    photoLocalPath: photoLocalPath.present
+        ? photoLocalPath.value
+        : this.photoLocalPath,
   );
   ProductRow copyWithCompanion(ProductsCompanion data) {
     return ProductRow(
@@ -1064,6 +1103,9 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       catalogHidden: data.catalogHidden.present
           ? data.catalogHidden.value
           : this.catalogHidden,
+      photoLocalPath: data.photoLocalPath.present
+          ? data.photoLocalPath.value
+          : this.photoLocalPath,
     );
   }
 
@@ -1082,7 +1124,8 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           ..write('stock: $stock, ')
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
           ..write('lowStockThreshold: $lowStockThreshold, ')
-          ..write('catalogHidden: $catalogHidden')
+          ..write('catalogHidden: $catalogHidden, ')
+          ..write('photoLocalPath: $photoLocalPath')
           ..write(')'))
         .toString();
   }
@@ -1102,6 +1145,7 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     blockWhenOutOfStock,
     lowStockThreshold,
     catalogHidden,
+    photoLocalPath,
   );
   @override
   bool operator ==(Object other) =>
@@ -1119,7 +1163,8 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           other.stock == this.stock &&
           other.blockWhenOutOfStock == this.blockWhenOutOfStock &&
           other.lowStockThreshold == this.lowStockThreshold &&
-          other.catalogHidden == this.catalogHidden);
+          other.catalogHidden == this.catalogHidden &&
+          other.photoLocalPath == this.photoLocalPath);
 }
 
 class ProductsCompanion extends UpdateCompanion<ProductRow> {
@@ -1136,6 +1181,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
   final Value<bool> blockWhenOutOfStock;
   final Value<int?> lowStockThreshold;
   final Value<bool> catalogHidden;
+  final Value<String?> photoLocalPath;
   final Value<int> rowid;
   const ProductsCompanion({
     this.id = const Value.absent(),
@@ -1151,6 +1197,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     this.blockWhenOutOfStock = const Value.absent(),
     this.lowStockThreshold = const Value.absent(),
     this.catalogHidden = const Value.absent(),
+    this.photoLocalPath = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ProductsCompanion.insert({
@@ -1167,6 +1214,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     required bool blockWhenOutOfStock,
     this.lowStockThreshold = const Value.absent(),
     this.catalogHidden = const Value.absent(),
+    this.photoLocalPath = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        storeId = Value(storeId),
@@ -1188,6 +1236,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Expression<bool>? blockWhenOutOfStock,
     Expression<int>? lowStockThreshold,
     Expression<bool>? catalogHidden,
+    Expression<String>? photoLocalPath,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1205,6 +1254,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
         'block_when_out_of_stock': blockWhenOutOfStock,
       if (lowStockThreshold != null) 'low_stock_threshold': lowStockThreshold,
       if (catalogHidden != null) 'catalog_hidden': catalogHidden,
+      if (photoLocalPath != null) 'photo_local_path': photoLocalPath,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1223,6 +1273,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Value<bool>? blockWhenOutOfStock,
     Value<int?>? lowStockThreshold,
     Value<bool>? catalogHidden,
+    Value<String?>? photoLocalPath,
     Value<int>? rowid,
   }) {
     return ProductsCompanion(
@@ -1239,6 +1290,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       blockWhenOutOfStock: blockWhenOutOfStock ?? this.blockWhenOutOfStock,
       lowStockThreshold: lowStockThreshold ?? this.lowStockThreshold,
       catalogHidden: catalogHidden ?? this.catalogHidden,
+      photoLocalPath: photoLocalPath ?? this.photoLocalPath,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1287,6 +1339,9 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     if (catalogHidden.present) {
       map['catalog_hidden'] = Variable<bool>(catalogHidden.value);
     }
+    if (photoLocalPath.present) {
+      map['photo_local_path'] = Variable<String>(photoLocalPath.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1309,6 +1364,7 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
           ..write('blockWhenOutOfStock: $blockWhenOutOfStock, ')
           ..write('lowStockThreshold: $lowStockThreshold, ')
           ..write('catalogHidden: $catalogHidden, ')
+          ..write('photoLocalPath: $photoLocalPath, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -11840,30 +11896,28 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
 }
 
-typedef $$StoresTableCreateCompanionBuilder =
-    StoresCompanion Function({
-      required String id,
-      required String rut,
-      required String legalName,
-      required String businessLine,
-      required String taxConfig,
-      required String createdAt,
-      Value<String> posTemplateId,
-      Value<String?> operationalConfig,
-      Value<int> rowid,
-    });
-typedef $$StoresTableUpdateCompanionBuilder =
-    StoresCompanion Function({
-      Value<String> id,
-      Value<String> rut,
-      Value<String> legalName,
-      Value<String> businessLine,
-      Value<String> taxConfig,
-      Value<String> createdAt,
-      Value<String> posTemplateId,
-      Value<String?> operationalConfig,
-      Value<int> rowid,
-    });
+typedef $$StoresTableCreateCompanionBuilder = StoresCompanion Function({
+  required String id,
+  required String rut,
+  required String legalName,
+  required String businessLine,
+  required String taxConfig,
+  required String createdAt,
+  Value<String> posTemplateId,
+  Value<String?> operationalConfig,
+  Value<int> rowid,
+});
+typedef $$StoresTableUpdateCompanionBuilder = StoresCompanion Function({
+  Value<String> id,
+  Value<String> rut,
+  Value<String> legalName,
+  Value<String> businessLine,
+  Value<String> taxConfig,
+  Value<String> createdAt,
+  Value<String> posTemplateId,
+  Value<String?> operationalConfig,
+  Value<int> rowid,
+});
 
 class $$StoresTableFilterComposer
     extends Composer<_$AppDatabase, $StoresTable> {
@@ -12076,7 +12130,16 @@ class $$StoresTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$StoresTable, StoreRow>(table),
+                  BaseReferences<_$AppDatabase, $StoresTable, StoreRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -12097,40 +12160,40 @@ typedef $$StoresTableProcessedTableManager =
       StoreRow,
       PrefetchHooks Function()
     >;
-typedef $$ProductsTableCreateCompanionBuilder =
-    ProductsCompanion Function({
-      required String id,
-      required String storeId,
-      required String name,
-      required int salePriceClp,
-      Value<int?> costClp,
-      Value<String?> barcode,
-      Value<String?> brand,
-      Value<String?> categoryId,
-      Value<String?> qrPayload,
-      required int stock,
-      required bool blockWhenOutOfStock,
-      Value<int?> lowStockThreshold,
-      Value<bool> catalogHidden,
-      Value<int> rowid,
-    });
-typedef $$ProductsTableUpdateCompanionBuilder =
-    ProductsCompanion Function({
-      Value<String> id,
-      Value<String> storeId,
-      Value<String> name,
-      Value<int> salePriceClp,
-      Value<int?> costClp,
-      Value<String?> barcode,
-      Value<String?> brand,
-      Value<String?> categoryId,
-      Value<String?> qrPayload,
-      Value<int> stock,
-      Value<bool> blockWhenOutOfStock,
-      Value<int?> lowStockThreshold,
-      Value<bool> catalogHidden,
-      Value<int> rowid,
-    });
+typedef $$ProductsTableCreateCompanionBuilder = ProductsCompanion Function({
+  required String id,
+  required String storeId,
+  required String name,
+  required int salePriceClp,
+  Value<int?> costClp,
+  Value<String?> barcode,
+  Value<String?> brand,
+  Value<String?> categoryId,
+  Value<String?> qrPayload,
+  required int stock,
+  required bool blockWhenOutOfStock,
+  Value<int?> lowStockThreshold,
+  Value<bool> catalogHidden,
+  Value<String?> photoLocalPath,
+  Value<int> rowid,
+});
+typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
+  Value<String> id,
+  Value<String> storeId,
+  Value<String> name,
+  Value<int> salePriceClp,
+  Value<int?> costClp,
+  Value<String?> barcode,
+  Value<String?> brand,
+  Value<String?> categoryId,
+  Value<String?> qrPayload,
+  Value<int> stock,
+  Value<bool> blockWhenOutOfStock,
+  Value<int?> lowStockThreshold,
+  Value<bool> catalogHidden,
+  Value<String?> photoLocalPath,
+  Value<int> rowid,
+});
 
 class $$ProductsTableFilterComposer
     extends Composer<_$AppDatabase, $ProductsTable> {
@@ -12203,6 +12266,11 @@ class $$ProductsTableFilterComposer
 
   ColumnFilters<bool> get catalogHidden => $composableBuilder(
     column: $table.catalogHidden,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get photoLocalPath => $composableBuilder(
+    column: $table.photoLocalPath,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -12280,6 +12348,11 @@ class $$ProductsTableOrderingComposer
     column: $table.catalogHidden,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get photoLocalPath => $composableBuilder(
+    column: $table.photoLocalPath,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProductsTableAnnotationComposer
@@ -12339,6 +12412,11 @@ class $$ProductsTableAnnotationComposer
     column: $table.catalogHidden,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get photoLocalPath => $composableBuilder(
+    column: $table.photoLocalPath,
+    builder: (column) => column,
+  );
 }
 
 class $$ProductsTableTableManager
@@ -12385,6 +12463,7 @@ class $$ProductsTableTableManager
                 Value<bool> blockWhenOutOfStock = const Value.absent(),
                 Value<int?> lowStockThreshold = const Value.absent(),
                 Value<bool> catalogHidden = const Value.absent(),
+                Value<String?> photoLocalPath = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProductsCompanion(
                 id: id,
@@ -12400,6 +12479,7 @@ class $$ProductsTableTableManager
                 blockWhenOutOfStock: blockWhenOutOfStock,
                 lowStockThreshold: lowStockThreshold,
                 catalogHidden: catalogHidden,
+                photoLocalPath: photoLocalPath,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -12417,6 +12497,7 @@ class $$ProductsTableTableManager
                 required bool blockWhenOutOfStock,
                 Value<int?> lowStockThreshold = const Value.absent(),
                 Value<bool> catalogHidden = const Value.absent(),
+                Value<String?> photoLocalPath = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProductsCompanion.insert(
                 id: id,
@@ -12432,10 +12513,20 @@ class $$ProductsTableTableManager
                 blockWhenOutOfStock: blockWhenOutOfStock,
                 lowStockThreshold: lowStockThreshold,
                 catalogHidden: catalogHidden,
+                photoLocalPath: photoLocalPath,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ProductsTable, ProductRow>(table),
+                  BaseReferences<_$AppDatabase, $ProductsTable, ProductRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -12752,7 +12843,16 @@ class $$StockMovementsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$StockMovementsTable, StockMovementRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $StockMovementsTable,
+                    StockMovementRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -12776,28 +12876,26 @@ typedef $$StockMovementsTableProcessedTableManager =
       StockMovementRow,
       PrefetchHooks Function()
     >;
-typedef $$ShiftsTableCreateCompanionBuilder =
-    ShiftsCompanion Function({
-      required String id,
-      required String storeId,
-      required int openingCashClp,
-      Value<int?> countedCashClp,
-      required String status,
-      required String openedAt,
-      Value<String?> closedAt,
-      Value<int> rowid,
-    });
-typedef $$ShiftsTableUpdateCompanionBuilder =
-    ShiftsCompanion Function({
-      Value<String> id,
-      Value<String> storeId,
-      Value<int> openingCashClp,
-      Value<int?> countedCashClp,
-      Value<String> status,
-      Value<String> openedAt,
-      Value<String?> closedAt,
-      Value<int> rowid,
-    });
+typedef $$ShiftsTableCreateCompanionBuilder = ShiftsCompanion Function({
+  required String id,
+  required String storeId,
+  required int openingCashClp,
+  Value<int?> countedCashClp,
+  required String status,
+  required String openedAt,
+  Value<String?> closedAt,
+  Value<int> rowid,
+});
+typedef $$ShiftsTableUpdateCompanionBuilder = ShiftsCompanion Function({
+  Value<String> id,
+  Value<String> storeId,
+  Value<int> openingCashClp,
+  Value<int?> countedCashClp,
+  Value<String> status,
+  Value<String> openedAt,
+  Value<String?> closedAt,
+  Value<int> rowid,
+});
 
 class $$ShiftsTableFilterComposer
     extends Composer<_$AppDatabase, $ShiftsTable> {
@@ -12991,7 +13089,16 @@ class $$ShiftsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ShiftsTable, ShiftRow>(table),
+                  BaseReferences<_$AppDatabase, $ShiftsTable, ShiftRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -13012,62 +13119,60 @@ typedef $$ShiftsTableProcessedTableManager =
       ShiftRow,
       PrefetchHooks Function()
     >;
-typedef $$SalesTableCreateCompanionBuilder =
-    SalesCompanion Function({
-      required String id,
-      required String storeId,
-      required String shiftId,
-      required String cartId,
-      required int totalClp,
-      required int changeClp,
-      required String createdAt,
-      Value<String> status,
-      Value<String> dteStatus,
-      Value<int?> folio,
-      Value<String?> pdfUrl,
-      Value<String?> confirmedByUserId,
-      Value<String?> sellerCode,
-      Value<String?> voidedAt,
-      Value<String?> voidedByUserId,
-      Value<int> dteDocumentType,
-      Value<String?> invoiceReceiverRut,
-      Value<String?> invoiceReceiverName,
-      Value<String?> invoiceReceiverGiro,
-      Value<String?> invoiceReceiverEmail,
-      Value<String?> invoiceReceiverAddress,
-      Value<String?> invoiceReceiverCity,
-      Value<String?> invoiceReceiverCommune,
-      Value<String?> invoiceReceiverPhone,
-      Value<int> rowid,
-    });
-typedef $$SalesTableUpdateCompanionBuilder =
-    SalesCompanion Function({
-      Value<String> id,
-      Value<String> storeId,
-      Value<String> shiftId,
-      Value<String> cartId,
-      Value<int> totalClp,
-      Value<int> changeClp,
-      Value<String> createdAt,
-      Value<String> status,
-      Value<String> dteStatus,
-      Value<int?> folio,
-      Value<String?> pdfUrl,
-      Value<String?> confirmedByUserId,
-      Value<String?> sellerCode,
-      Value<String?> voidedAt,
-      Value<String?> voidedByUserId,
-      Value<int> dteDocumentType,
-      Value<String?> invoiceReceiverRut,
-      Value<String?> invoiceReceiverName,
-      Value<String?> invoiceReceiverGiro,
-      Value<String?> invoiceReceiverEmail,
-      Value<String?> invoiceReceiverAddress,
-      Value<String?> invoiceReceiverCity,
-      Value<String?> invoiceReceiverCommune,
-      Value<String?> invoiceReceiverPhone,
-      Value<int> rowid,
-    });
+typedef $$SalesTableCreateCompanionBuilder = SalesCompanion Function({
+  required String id,
+  required String storeId,
+  required String shiftId,
+  required String cartId,
+  required int totalClp,
+  required int changeClp,
+  required String createdAt,
+  Value<String> status,
+  Value<String> dteStatus,
+  Value<int?> folio,
+  Value<String?> pdfUrl,
+  Value<String?> confirmedByUserId,
+  Value<String?> sellerCode,
+  Value<String?> voidedAt,
+  Value<String?> voidedByUserId,
+  Value<int> dteDocumentType,
+  Value<String?> invoiceReceiverRut,
+  Value<String?> invoiceReceiverName,
+  Value<String?> invoiceReceiverGiro,
+  Value<String?> invoiceReceiverEmail,
+  Value<String?> invoiceReceiverAddress,
+  Value<String?> invoiceReceiverCity,
+  Value<String?> invoiceReceiverCommune,
+  Value<String?> invoiceReceiverPhone,
+  Value<int> rowid,
+});
+typedef $$SalesTableUpdateCompanionBuilder = SalesCompanion Function({
+  Value<String> id,
+  Value<String> storeId,
+  Value<String> shiftId,
+  Value<String> cartId,
+  Value<int> totalClp,
+  Value<int> changeClp,
+  Value<String> createdAt,
+  Value<String> status,
+  Value<String> dteStatus,
+  Value<int?> folio,
+  Value<String?> pdfUrl,
+  Value<String?> confirmedByUserId,
+  Value<String?> sellerCode,
+  Value<String?> voidedAt,
+  Value<String?> voidedByUserId,
+  Value<int> dteDocumentType,
+  Value<String?> invoiceReceiverRut,
+  Value<String?> invoiceReceiverName,
+  Value<String?> invoiceReceiverGiro,
+  Value<String?> invoiceReceiverEmail,
+  Value<String?> invoiceReceiverAddress,
+  Value<String?> invoiceReceiverCity,
+  Value<String?> invoiceReceiverCommune,
+  Value<String?> invoiceReceiverPhone,
+  Value<int> rowid,
+});
 
 class $$SalesTableFilterComposer extends Composer<_$AppDatabase, $SalesTable> {
   $$SalesTableFilterComposer({
@@ -13569,7 +13674,16 @@ class $$SalesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$SalesTable, SaleRow>(table),
+                  BaseReferences<_$AppDatabase, $SalesTable, SaleRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -13590,30 +13704,28 @@ typedef $$SalesTableProcessedTableManager =
       SaleRow,
       PrefetchHooks Function()
     >;
-typedef $$SaleLinesTableCreateCompanionBuilder =
-    SaleLinesCompanion Function({
-      required String id,
-      required String saleId,
-      required String productId,
-      required String productName,
-      required int quantity,
-      required int unitPriceClp,
-      Value<int> discountClp,
-      Value<String?> promoId,
-      Value<int> rowid,
-    });
-typedef $$SaleLinesTableUpdateCompanionBuilder =
-    SaleLinesCompanion Function({
-      Value<String> id,
-      Value<String> saleId,
-      Value<String> productId,
-      Value<String> productName,
-      Value<int> quantity,
-      Value<int> unitPriceClp,
-      Value<int> discountClp,
-      Value<String?> promoId,
-      Value<int> rowid,
-    });
+typedef $$SaleLinesTableCreateCompanionBuilder = SaleLinesCompanion Function({
+  required String id,
+  required String saleId,
+  required String productId,
+  required String productName,
+  required int quantity,
+  required int unitPriceClp,
+  Value<int> discountClp,
+  Value<String?> promoId,
+  Value<int> rowid,
+});
+typedef $$SaleLinesTableUpdateCompanionBuilder = SaleLinesCompanion Function({
+  Value<String> id,
+  Value<String> saleId,
+  Value<String> productId,
+  Value<String> productName,
+  Value<int> quantity,
+  Value<int> unitPriceClp,
+  Value<int> discountClp,
+  Value<String?> promoId,
+  Value<int> rowid,
+});
 
 class $$SaleLinesTableFilterComposer
     extends Composer<_$AppDatabase, $SaleLinesTable> {
@@ -13829,7 +13941,16 @@ class $$SaleLinesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$SaleLinesTable, SaleLineRow>(table),
+                  BaseReferences<_$AppDatabase, $SaleLinesTable, SaleLineRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -13853,22 +13974,20 @@ typedef $$SaleLinesTableProcessedTableManager =
       SaleLineRow,
       PrefetchHooks Function()
     >;
-typedef $$PaymentsTableCreateCompanionBuilder =
-    PaymentsCompanion Function({
-      required String id,
-      required String saleId,
-      required String method,
-      required int amountClp,
-      Value<int> rowid,
-    });
-typedef $$PaymentsTableUpdateCompanionBuilder =
-    PaymentsCompanion Function({
-      Value<String> id,
-      Value<String> saleId,
-      Value<String> method,
-      Value<int> amountClp,
-      Value<int> rowid,
-    });
+typedef $$PaymentsTableCreateCompanionBuilder = PaymentsCompanion Function({
+  required String id,
+  required String saleId,
+  required String method,
+  required int amountClp,
+  Value<int> rowid,
+});
+typedef $$PaymentsTableUpdateCompanionBuilder = PaymentsCompanion Function({
+  Value<String> id,
+  Value<String> saleId,
+  Value<String> method,
+  Value<int> amountClp,
+  Value<int> rowid,
+});
 
 class $$PaymentsTableFilterComposer
     extends Composer<_$AppDatabase, $PaymentsTable> {
@@ -14010,7 +14129,16 @@ class $$PaymentsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$PaymentsTable, PaymentRow>(table),
+                  BaseReferences<_$AppDatabase, $PaymentsTable, PaymentRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -14031,28 +14159,26 @@ typedef $$PaymentsTableProcessedTableManager =
       PaymentRow,
       PrefetchHooks Function()
     >;
-typedef $$DteQueueTableCreateCompanionBuilder =
-    DteQueueCompanion Function({
-      required String documentId,
-      required String saleId,
-      required String storeId,
-      Value<int> documentType,
-      Value<int> attempts,
-      Value<String?> lastError,
-      required String createdAt,
-      Value<int> rowid,
-    });
-typedef $$DteQueueTableUpdateCompanionBuilder =
-    DteQueueCompanion Function({
-      Value<String> documentId,
-      Value<String> saleId,
-      Value<String> storeId,
-      Value<int> documentType,
-      Value<int> attempts,
-      Value<String?> lastError,
-      Value<String> createdAt,
-      Value<int> rowid,
-    });
+typedef $$DteQueueTableCreateCompanionBuilder = DteQueueCompanion Function({
+  required String documentId,
+  required String saleId,
+  required String storeId,
+  Value<int> documentType,
+  Value<int> attempts,
+  Value<String?> lastError,
+  required String createdAt,
+  Value<int> rowid,
+});
+typedef $$DteQueueTableUpdateCompanionBuilder = DteQueueCompanion Function({
+  Value<String> documentId,
+  Value<String> saleId,
+  Value<String> storeId,
+  Value<int> documentType,
+  Value<int> attempts,
+  Value<String?> lastError,
+  Value<String> createdAt,
+  Value<int> rowid,
+});
 
 class $$DteQueueTableFilterComposer
     extends Composer<_$AppDatabase, $DteQueueTable> {
@@ -14249,7 +14375,16 @@ class $$DteQueueTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$DteQueueTable, DteQueueRow>(table),
+                  BaseReferences<_$AppDatabase, $DteQueueTable, DteQueueRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -14270,36 +14405,34 @@ typedef $$DteQueueTableProcessedTableManager =
       DteQueueRow,
       PrefetchHooks Function()
     >;
-typedef $$UsersTableCreateCompanionBuilder =
-    UsersCompanion Function({
-      required String id,
-      required String storeId,
-      required String role,
-      required String pinHash,
-      required String displayName,
-      required String username,
-      required String firstName,
-      required String lastName,
-      required String userRut,
-      required String createdAt,
-      Value<String?> createdByUserId,
-      Value<int> rowid,
-    });
-typedef $$UsersTableUpdateCompanionBuilder =
-    UsersCompanion Function({
-      Value<String> id,
-      Value<String> storeId,
-      Value<String> role,
-      Value<String> pinHash,
-      Value<String> displayName,
-      Value<String> username,
-      Value<String> firstName,
-      Value<String> lastName,
-      Value<String> userRut,
-      Value<String> createdAt,
-      Value<String?> createdByUserId,
-      Value<int> rowid,
-    });
+typedef $$UsersTableCreateCompanionBuilder = UsersCompanion Function({
+  required String id,
+  required String storeId,
+  required String role,
+  required String pinHash,
+  required String displayName,
+  required String username,
+  required String firstName,
+  required String lastName,
+  required String userRut,
+  required String createdAt,
+  Value<String?> createdByUserId,
+  Value<int> rowid,
+});
+typedef $$UsersTableUpdateCompanionBuilder = UsersCompanion Function({
+  Value<String> id,
+  Value<String> storeId,
+  Value<String> role,
+  Value<String> pinHash,
+  Value<String> displayName,
+  Value<String> username,
+  Value<String> firstName,
+  Value<String> lastName,
+  Value<String> userRut,
+  Value<String> createdAt,
+  Value<String?> createdByUserId,
+  Value<int> rowid,
+});
 
 class $$UsersTableFilterComposer extends Composer<_$AppDatabase, $UsersTable> {
   $$UsersTableFilterComposer({
@@ -14560,7 +14693,16 @@ class $$UsersTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$UsersTable, UserRow>(table),
+                  BaseReferences<_$AppDatabase, $UsersTable, UserRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -14778,7 +14920,16 @@ class $$CollaboratorsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$CollaboratorsTable, CollaboratorRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CollaboratorsTable,
+                    CollaboratorRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -14986,7 +15137,16 @@ class $$InventoryClosesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$InventoryClosesTable, InventoryCloseRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $InventoryClosesTable,
+                    InventoryCloseRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -15242,7 +15402,18 @@ class $$InventoryCloseLinesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$InventoryCloseLinesTable, InventoryCloseLineRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $InventoryCloseLinesTable,
+                    InventoryCloseLineRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -15742,7 +15913,18 @@ class $$ProductExchangesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ProductExchangesTable, ProductExchangeRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ProductExchangesTable,
+                    ProductExchangeRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -16066,7 +16248,16 @@ class $$CreditNotesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$CreditNotesTable, CreditNoteRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CreditNotesTable,
+                    CreditNoteRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -16297,7 +16488,16 @@ class $$CreditNoteLinesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$CreditNoteLinesTable, CreditNoteLineRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CreditNoteLinesTable,
+                    CreditNoteLineRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -16505,7 +16705,18 @@ class $$DteFolioCountersTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$DteFolioCountersTable, DteFolioCounterRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DteFolioCountersTable,
+                    DteFolioCounterRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -16533,24 +16744,22 @@ typedef $$DteFolioCountersTableProcessedTableManager =
       DteFolioCounterRow,
       PrefetchHooks Function()
     >;
-typedef $$ClockStateTableCreateCompanionBuilder =
-    ClockStateCompanion Function({
-      required String id,
-      Value<int> offsetMicroseconds,
-      Value<String?> lastSyncAt,
-      Value<String> source,
-      Value<bool> degraded,
-      Value<int> rowid,
-    });
-typedef $$ClockStateTableUpdateCompanionBuilder =
-    ClockStateCompanion Function({
-      Value<String> id,
-      Value<int> offsetMicroseconds,
-      Value<String?> lastSyncAt,
-      Value<String> source,
-      Value<bool> degraded,
-      Value<int> rowid,
-    });
+typedef $$ClockStateTableCreateCompanionBuilder = ClockStateCompanion Function({
+  required String id,
+  Value<int> offsetMicroseconds,
+  Value<String?> lastSyncAt,
+  Value<String> source,
+  Value<bool> degraded,
+  Value<int> rowid,
+});
+typedef $$ClockStateTableUpdateCompanionBuilder = ClockStateCompanion Function({
+  Value<String> id,
+  Value<int> offsetMicroseconds,
+  Value<String?> lastSyncAt,
+  Value<String> source,
+  Value<bool> degraded,
+  Value<int> rowid,
+});
 
 class $$ClockStateTableFilterComposer
     extends Composer<_$AppDatabase, $ClockStateTable> {
@@ -16713,7 +16922,16 @@ class $$ClockStateTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ClockStateTable, ClockStateRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ClockStateTable,
+                    ClockStateRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -16997,7 +17215,18 @@ class $$InvoiceCustomersTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$InvoiceCustomersTable, InvoiceCustomerRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $InvoiceCustomersTable,
+                    InvoiceCustomerRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -17214,7 +17443,18 @@ class $$StoreConfigEventsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$StoreConfigEventsTable, StoreConfigEventRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $StoreConfigEventsTable,
+                    StoreConfigEventRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -17486,7 +17726,18 @@ class $$ShiftCashMovementsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ShiftCashMovementsTable, ShiftCashMovementRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ShiftCashMovementsTable,
+                    ShiftCashMovementRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -17667,7 +17918,19 @@ class $$StoreProductCategoriesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $StoreProductCategoriesTable,
+                    StoreProductCategoryRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $StoreProductCategoriesTable,
+                    StoreProductCategoryRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

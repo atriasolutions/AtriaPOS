@@ -29,6 +29,22 @@ class SetProductCatalogHiddenRequest {
   final bool catalogHidden;
 }
 
+class SetProductPhotoRequest {
+  const SetProductPhotoRequest({required this.imageBytes});
+
+  final List<int> imageBytes;
+}
+
+class ProductPhotoBytesResponse {
+  const ProductPhotoBytesResponse({
+    required this.contentType,
+    required this.bytes,
+  });
+
+  final String contentType;
+  final List<int> bytes;
+}
+
 class ProductResponse {
   const ProductResponse({
     required this.id,
@@ -40,6 +56,7 @@ class ProductResponse {
     this.categoryName,
     this.qrPayload,
     this.catalogHidden = false,
+    this.photoLocalPath,
   });
 
   final String id;
@@ -51,6 +68,7 @@ class ProductResponse {
   final String? categoryName;
   final String? qrPayload;
   final bool catalogHidden;
+  final String? photoLocalPath;
 }
 
 class ProductSearchItem {
