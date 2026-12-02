@@ -264,7 +264,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 218 | SLICE-218 | Core | Peso/dimensiones ficha | RF-109 | SC-218-* ✅ |
 | 219 | SLICE-219 | Core | Stock por lote | RF-085 | SC-219-* ✅ |
 | 220 | SLICE-220 | Core | FEFO checkout | RF-085 | SC-220-* ✅ |
-| 221 | SLICE-221 | Docs | DEC-026 plataforma | — | SC-221-DOC |
+| 221 | SLICE-221 | Docs | DEC-026 plataforma | — | SC-221-DOC ✅ |
 | 222 | SLICE-222 | Ops | OpenAPI contrato 07 | DEC-037 | SC-222-* |
 
 Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.

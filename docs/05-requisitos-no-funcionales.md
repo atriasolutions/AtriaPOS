@@ -6,7 +6,7 @@
 |----|-----------|
 | RNF-001 | Búsqueda producto local p95 &lt; 500 ms con hasta 5.000 SKU |
 | RNF-002 | Confirmar venta local (sin SII) p95 &lt; 1 s |
-| RNF-003 | App usable en Android 10+ y Windows desktop (Flutter) |
+| RNF-003 | **Caja:** `pos_app` usable en Windows desktop (Flutter). **Companion:** Android 10+ para escaneo LAN (DEC-026, SLICE-221); sin portar caja completa a móvil en R9 |
 
 ## Disponibilidad y offline
 

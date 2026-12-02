@@ -1,6 +1,6 @@
 # 30 — Gate catálogo P2 (R9 Gate B)
 
-**Estado:** Gate B código **210–220** ✅ (documentación Gate C desde 221).  
+**Estado:** Gate B **210–220** ✅. Gate C: [`31`](31-gate-plataforma-r9.md).  
 **Prerrequisito:** Gate A cerrado (211–213; 214 N/A).  
 **Plan madre:** [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md).
 

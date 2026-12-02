@@ -32,7 +32,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-043 | P0 | CAF local y folios en SQLite (F3-4) | ✅ | [DEC-sii-slice8](decisiones/DEC-sii-slice8.md) + 08b v7 | SLICE-8 |
 | DEC-024 | P1 | Hash PIN (argon2/bcrypt) | ✅ | [ADR](decisiones/DEC-auth-slice7.md) (bcrypt S7) | SLICE-7 |
 | DEC-025 | P1 | Sesión inactividad (minutos) | ✅ | [ADR](decisiones/DEC-auth-slice7.md) (15 min) | SLICE-7 |
-| DEC-026 | P1 | Android primero vs Win paralelo | ✅ | [R9 plataforma](decisiones/DEC-026-037-r9.md) | SLICE-221 |
+| DEC-026 | P1 | Android primero vs Win paralelo | ✅ | [DEC-026 R9](decisiones/DEC-026-plataforma-r9.md) | SLICE-221 ✅ |
 | DEC-027 | P1 | Companion + HID; BLE legacy | ✅ | [R8 escáner](decisiones/DEC-027-028-036-r8.md) | SLICE-203, 209 |
 | DEC-028 | P1 | Comprobante caja ESC/POS (no DTE) | ✅ | [R8 impresión](decisiones/DEC-027-028-036-r8.md) | SLICE-204–206 |
 | DEC-029 | P2 | `PaymentTerminalPort` diseño | ✅ | 07 API-015, [DEC-072](decisiones/DEC-072-transbank-r6.md) | SLICE-183 |
