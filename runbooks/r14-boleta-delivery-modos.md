@@ -2,6 +2,8 @@
 
 **Slice:** SLICE-257 · **DEC:** DEC-088 · **RF:** RF-052 (adaptador).
 
+Índice tienda: [`r14-complementos-tienda-indice.md`](r14-complementos-tienda-indice.md) · Activación: [`r14-activacion-complementos-tienda.md`](r14-activacion-complementos-tienda.md).
+
 Núcleo conserva `SendSaleBoleta`; esta guía solo configura el adaptador en `packages/adapters`.
 
 ## Modos

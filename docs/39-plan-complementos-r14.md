@@ -1,6 +1,6 @@
 # 39 — Revisión R14 · Complementos productivos
 
-**Estado:** Gate R14 **abierto** (256 ✅ doc; 257–260 pendientes).  
+**Estado:** Gate R14 **abierto** (257–259 ✅; falta 260 cierre).  
 **Prerrequisito:** DEC-087 prep; R13 ✅.  
 **Gate:** [`39-gate-r14.md`](39-gate-r14.md).  
 **Esbozo:** [`39-esbozo-complementos-r14.md`](39-esbozo-complementos-r14.md).  
@@ -29,7 +29,7 @@ SII prod, Kora emisor DTE, fiado, ERP, secretos en git.
 | 256 | SLICE-256 | Docs | Plan R14 + apertura gate 39 | DEC-088 | SC-256-DOC ✅ |
 | 257 | SLICE-257 | Adapters | BoletaDelivery adaptador configurable | DEC-088 | SC-257-* ✅ |
 | 258 | SLICE-258 | Adapters | SaleEmitted complement HTTP stub | DEC-088 | SC-258-* ✅ |
-| 259 | SLICE-259 | Ops | Runbook config complementos tienda | — | SC-259-OPS |
+| 259 | SLICE-259 | Ops | Runbook config complementos tienda | — | SC-259-OPS ✅ |
 | 260 | SLICE-260 | Docs | Cierre gate R14 | — | SC-260-DOC |
 
 ```mermaid
@@ -50,6 +50,13 @@ flowchart LR
 - [x] Gate [`39-gate-r14.md`](39-gate-r14.md) en estado **abierto**.
 - [x] Acceptance `slice_256_gate_r14.md`.
 - [x] Sin código adaptador 257+ en este slice.
+
+## Runbooks
+
+| Tema | Archivo |
+|------|---------|
+| Índice tienda | [`runbooks/r14-complementos-tienda-indice.md`](../runbooks/r14-complementos-tienda-indice.md) |
+| Activación | [`runbooks/r14-activacion-complementos-tienda.md`](../runbooks/r14-activacion-complementos-tienda.md) |
 
 ## Referencias
 

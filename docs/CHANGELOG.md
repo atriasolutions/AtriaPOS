@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-259: Runbooks activación complementos R14 en tienda; SC-259-OPS.
 - SLICE-258: SaleEmitted complement HTTP + factory; PosComposition Sale/Dte service; SC-258-*.
 - SLICE-257: BoletaDelivery factory file/http, cableado PosComposition, runbook R14; SC-257-*.
 - SLICE-256: Apertura gate R14 — DEC-088, plan 39 y gate 39 abierto; SC-256-DOC.

@@ -2,7 +2,7 @@
 
 **Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
 **Estado R13:** **cerrado** (249–254 ✅, gate [`38`](38-gate-piloto-sii-cert.md), DEC-086).  
-**Cola abierta:** **SLICE-259** runbook config complementos (R14). Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
+**Cola abierta:** **SLICE-260** cierre gate R14. Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** Transbank live, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.

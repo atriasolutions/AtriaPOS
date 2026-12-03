@@ -2,6 +2,8 @@
 
 **Slice:** SLICE-258 · **DEC:** DEC-084 / DEC-088.
 
+Índice tienda: [`r14-complementos-tienda-indice.md`](r14-complementos-tienda-indice.md) · Activación: [`r14-activacion-complementos-tienda.md`](r14-activacion-complementos-tienda.md).
+
 Evento disparado tras DTE **EMITIDA** (checkout o reintento cola). Fallo del webhook **no** anula la venta (R-K4).
 
 ## Modos
