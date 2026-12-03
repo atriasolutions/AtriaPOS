@@ -14,7 +14,7 @@ Cerrar adaptadores opcionales post-venta (`BoletaDelivery`, `SaleEmittedCompleme
 |------|-------|
 | DEC-088 + plan + filas doc 10 | 256 ✅ |
 | BoletaDelivery adaptador file/http | 257 ✅ |
-| SaleEmitted HTTP complement | 258 |
+| SaleEmitted HTTP complement | 258 ✅ |
 | Runbook config complementos tienda | 259 |
 | Cierre documental | 260 |
 
@@ -29,7 +29,7 @@ Cerrar adaptadores opcionales post-venta (`BoletaDelivery`, `SaleEmittedCompleme
 
 - [x] DEC-088 en doc 16 (SLICE-256).
 - [x] SLICE-257: BoletaDelivery file/http + factory; núcleo default noop.
-- [ ] SLICE-258: SaleEmitted HTTP; fallo no bloquea venta.
+- [x] SLICE-258: SaleEmitted HTTP; fallo no bloquea venta.
 - [ ] SLICE-259: runbook `BOLETA_DELIVERY` / webhook sin secretos en git.
 - [ ] Filas 255–260 ✅ en doc 10.
 - [ ] Acceptance `slice_260_cierre_gate_r14.md`.

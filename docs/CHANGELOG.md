@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-258: SaleEmitted complement HTTP + factory; PosComposition Sale/Dte service; SC-258-*.
 - SLICE-257: BoletaDelivery factory file/http, cableado PosComposition, runbook R14; SC-257-*.
 - SLICE-256: Apertura gate R14 — DEC-088, plan 39 y gate 39 abierto; SC-256-DOC.
 - SLICE-255: Gate prep R14 complementos — DEC-087, plan/gate 39, filas 255–260 doc 10; SC-255-DOC.

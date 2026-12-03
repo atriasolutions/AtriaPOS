@@ -10,6 +10,8 @@ export 'dte_gateway_factory.dart';
 export 'boleta_delivery_factory.dart';
 export 'file_boleta_delivery.dart';
 export 'http_boleta_delivery.dart';
+export 'sale_emitted_complement_factory.dart';
+export 'http_sale_emitted_complement.dart';
 export 'drift_dte_queue_repository.dart';
 export 'file_certificate_store.dart';
 export 'sii_boleta_builder.dart';

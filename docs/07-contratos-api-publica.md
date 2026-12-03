@@ -994,7 +994,7 @@ Lista pendientes para UI supervisor. Ítems incluyen `documentType` (39 boleta, 
 
 **Auto-retry (app):** `PosComposition.autoRetryPendingDteIfNeeded` — DEC-083; no expuesto como HTTP.
 
-**Complemento (SLICE-246, DEC-084):** tras EMITIDA, `SaleEmittedComplementPort` (NoOp por defecto); no HTTP público.
+**Complemento (SLICE-246/258, DEC-084/088):** tras EMITIDA, `SaleEmittedComplementPort`; default NoOp; webhook opcional `SALE_EMITTED_COMPLEMENT=http` — [`r14-sale-emitted-webhook.md`](../runbooks/r14-sale-emitted-webhook.md). Sin endpoint HTTP público en OpenAPI.
 
 Consulta de certificado: ver **API-010**.
 

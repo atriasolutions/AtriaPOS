@@ -225,6 +225,7 @@ class PosComposition {
     final boletaDeliveryPort = createBoletaDeliveryPort(
       filePath: defaultBoletaFile,
     );
+    final saleEmittedComplementPort = createSaleEmittedComplementPort();
     final users = DriftUserRepository(db);
     final sessions = InMemorySessionProvider();
     final hasher = BcryptPinHasher();
@@ -329,6 +330,7 @@ class PosComposition {
         clock: trustedClock,
         invoiceCustomerRepository: DriftInvoiceCustomerRepository(db),
         boletaDeliveryPort: boletaDeliveryPort,
+        saleEmittedComplementPort: saleEmittedComplementPort,
       ),
       inventoryService: InventoryService(
         storeRepository: storeRepo,
@@ -357,6 +359,7 @@ class PosComposition {
         creditNoteRepository: DriftCreditNoteRepository(db),
         dteGateway: dteGateway,
         sessionProvider: sessions,
+        saleEmittedComplementPort: saleEmittedComplementPort,
       ),
       fiscalService: FiscalService(
         certificateStore: certificateStore,
