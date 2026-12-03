@@ -45,9 +45,9 @@
 | 33 | [Backlog marco núcleo](33-backlog-marco-nucleo.md) | Qué se puede incluir sin salir de docs 00/04 (post-R10) |
 | 34 | [R11 caja/inventario](34-esbozo-revision-r11.md) | Gate cerrado: hold / void-lote / reposición (229–233) |
 | 35 | [R12 catálogo/operación](35-esbozo-revision-r12.md) | Gate cerrado: PLU, margen, clientes factura, barcode PDF (235–239) |
-| — | [Plan fiscal R3](21-plan-revision-3.md) | Slices 242–248; **no** es el doc 21 Bloque A |
+| — | [Plan fiscal R3](21-plan-revision-3.md) | Slices 242–248 ✅ cerrado; **no** es el doc 21 Bloque A |
 | 36 | [Gate prep R3](36-gate-r3-prep.md) | Prep cerrado (241–242) |
-| 37 | [Gate R3 fiscal](37-gate-r3.md) | Programa emisión núcleo (243–248) |
+| 37 | [Gate R3 fiscal](37-gate-r3.md) | Programa emisión núcleo — **cerrado** |
 | 08b | [Esquema SQLite v1 borrador](08b-esquema-sqlite-v1.md) | DDL pendiente Gate 2 |
 | — | [ADRs](decisiones/README.md) | Plantilla decisiones |
 

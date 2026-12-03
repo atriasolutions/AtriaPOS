@@ -1,6 +1,6 @@
 # 20b — Esbozo revisión 3 (SII / Kora)
 
-**Estado:** **plan autorizado** — [`21-plan-revision-3.md`](21-plan-revision-3.md), gate [`37-gate-r3.md`](37-gate-r3.md), DEC-082 (SLICE-242); código desde SLICE-243.  
+**Estado:** **programa R3 cerrado** — slices 242–248 ✅; gate [`37-gate-r3.md`](37-gate-r3.md); plan [`21-plan-revision-3.md`](21-plan-revision-3.md).  
 **Prerrequisito:** R12 ✅, A-2 ✅ (SLICE-240); revisión 2 cerrada — **cumplido** (acta 19 §12, SLICE-77).  
 **No forma parte de la revisión 2** ([`20-plan-revision-2-atria-pos.md`](20-plan-revision-2-atria-pos.md)).
 
@@ -41,4 +41,4 @@ Integrar la **emisión de boletas hacia el SII** como canal **Kora**, complement
 
 ## Próximo paso
 
-Implementar **SLICE-243** (cola DTE) según plan R3; gate 37 abierto.
+Operación / piloto: activación **live** según runbooks SII; próximo programa vía doc 33 y nuevo gate con DEC (sin ampliar R3 en caliente).

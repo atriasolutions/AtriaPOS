@@ -23,8 +23,8 @@ Cerrar la cola **catálogo / cobro mostrador** del backlog núcleo (doc 33 B-3�
 ## Fuera de alcance
 
 - e2e masivo `pos_app` / CI rojo (backlog **A-2** doc 33).
-- RF-052 envío boleta por correo/WhatsApp (**C-1**).
-- Emisión SII live, cola DTE producción, Kora (**C-3** / `20b`).
+- ~~RF-052 envío boleta stub~~ → R3 SLICE-247 ✅ (proveedor real fuera de MVP).
+- Emisión SII **live** en piloto tienda (fuera de gate R12; runbook R3).
 - Fiado, loyalty, cotizaciones, OC proveedor (marco 00/04).
 - Venta por peso, variantes talla-color (DEC-009-R9).
 
@@ -39,8 +39,8 @@ Cerrar la cola **catálogo / cobro mostrador** del backlog núcleo (doc 33 B-3�
 ## Próximo programa sugerido
 
 1. ~~Calidad **A-2**~~ → SLICE-240 ✅.  
-2. Prep R3 → SLICE-241 / [`36-gate-r3-prep.md`](36-gate-r3-prep.md).  
-3. RF-052 cuando exista DTE live (C-1, DEC-081).
+2. ~~Prep y programa R3~~ → SLICE-241–248 ✅ / [`37-gate-r3.md`](37-gate-r3.md).  
+3. Piloto SII live y backlog post-R3 → [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md).
 
 ## Referencias
 

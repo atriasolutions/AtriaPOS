@@ -1,6 +1,6 @@
 # 21 — Revisión R3 · Fiscal núcleo (SII / Kora opcional)
 
-**Estado:** Gate R3 **abierto** (242 ✅ doc; 243–248 planificados).  
+**Estado:** Gate R3 **cerrado** (242–248 ✅, 2026-12-03; gate [`37`](37-gate-r3.md)).  
 **Prerrequisito:** R12 ✅ (235–239); prep R3 ✅ (SLICE-240–241, gate [`36`](36-gate-r3-prep.md)); piloto R10 con DTE fake (DEC-074).  
 **No confundir con:** [`21-plan-revision-operacion-productos.md`](21-plan-revision-operacion-productos.md) (Bloque A R4, cerrado).  
 **Esbozo:** [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).  
@@ -32,7 +32,7 @@ Certificados o contraseñas en git; ERP; Transbank live; emisor Kora obligatorio
 | 245 | SLICE-245 | Ops | Runbook activación cert en tienda post-R10 | RF-003 | SC-245-OPS ✅ |
 | 246 | SLICE-246 | Adapters | Evento venta emitida vía `ComplementPort` (stub Kora) | doc 14 | SC-246-* ✅ (`complement`) |
 | 247 | SLICE-247 | Core/POS | RF-052 envío boleta | RF-052 | SC-247-* ✅ |
-| 248 | SLICE-248 | Docs | Cierre gate R3 | — | SC-248-DOC |
+| 248 | SLICE-248 | Docs | Cierre gate R3 | — | SC-248-DOC ✅ |
 
 **TDD:** comportamiento en `packages/core` y UI en `apps/pos_app`; doc [`07`](07-contratos-api-publica.md) + OpenAPI al cambiar contratos.
 
@@ -70,6 +70,14 @@ Activación en tienda: [`runbooks/r3-activacion-cert-tienda.md`](../runbooks/r3-
 - [x] Gate [`37-gate-r3.md`](37-gate-r3.md) y cierre prep [`36-gate-r3-prep.md`](36-gate-r3-prep.md).
 - [x] Acceptance `slice_242_gate_r3.md`.
 - [x] **Sin** código fiscal 243+ en este slice.
+
+## DoD cierre (SLICE-248)
+
+- [x] SLICE-243…247: tests SC-* verdes + acceptance en `test/acceptance/`.
+- [x] DEC-083…085 registrados en doc 16.
+- [x] Filas 242–248 ✅ en doc 10.
+- [x] Gate [`37-gate-r3.md`](37-gate-r3.md) y este plan en estado **cerrado**.
+- [x] Acceptance `slice_248_cierre_gate_r3.md`.
 
 ## Referencias
 

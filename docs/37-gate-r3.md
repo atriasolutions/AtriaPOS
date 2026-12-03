@@ -1,6 +1,6 @@
 # 37 — Gate R3 fiscal núcleo
 
-**Estado:** **Abierto** (242–247 ✅; falta 248).  
+**Estado:** **Cerrado** (242–248 ✅, 2026-12-03).  
 **Prerrequisito:** Prep R3 cerrado — gate [`36`](36-gate-r3-prep.md), SLICE-240–241 ✅.  
 **Plan madre:** [`21-plan-revision-3.md`](21-plan-revision-3.md).
 
@@ -17,8 +17,8 @@ Cerrar el programa **emisión SII desde núcleo POS**: cola operativa, gateway c
 | Gateway replay en CI; doc `SII_GATEWAY` | 244 ✅ |
 | Runbook cert tienda | 245 ✅ |
 | Stub complemento venta emitida | 246 ✅ |
-| RF-052 envío boleta | 247 |
-| Cierre documental | 248 |
+| RF-052 envío boleta | 247 ✅ |
+| Cierre documental | 248 ✅ |
 
 ## Fuera de alcance
 
@@ -36,11 +36,19 @@ Cerrar el programa **emisión SII desde núcleo POS**: cola operativa, gateway c
 - [x] SLICE-245: runbook tienda sin secretos en repo.
 - [x] SLICE-246: complemento opcional; núcleo verde sin Kora.
 - [x] SLICE-247: RF-052 según contrato acordado.
-- [ ] Filas 242–248 ✅ en doc 10.
+- [x] Filas 242–248 ✅ en doc 10.
+- [x] Este archivo y plan [`21`](21-plan-revision-3.md) en estado cerrado.
+- [x] Acceptance `test/acceptance/slice_248_cierre_gate_r3.md`.
+
+## Próximo programa sugerido
+
+1. Piloto **SII live** en tienda vía runbook [`r3-activacion-cert-tienda.md`](../runbooks/r3-activacion-cert-tienda.md) (sin secretos en repo).  
+2. Adaptador real **BoletaDeliveryPort** cuando exista proveedor (post DEC-085).  
+3. Nuevo gate solo con DEC y filas en doc 10 ([`33`](33-backlog-marco-nucleo.md)).
 
 ## Referencias
 
-- DEC-082: [`decisiones/DEC-082-r3-dte-frontera.md`](decisiones/DEC-082-r3-dte-frontera.md)
-- Esbozo: [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md)
-- Backlog: [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md)
-- Próximo slice activo: **SLICE-243**
+- DEC-082…085: [`16-registro-decisiones.md`](16-registro-decisiones.md)  
+- Esbozo: [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md)  
+- Backlog: [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md)  
+- Acceptance: `test/acceptance/slice_242_gate_r3.md` … `slice_248_cierre_gate_r3.md`

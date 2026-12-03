@@ -1,6 +1,6 @@
 # 36 — Gate preparación R3 (fiscal / Kora)
 
-**Estado:** **Cerrado** (prep SLICE-241–242 ✅; implementación fiscal en gate [`37`](37-gate-r3.md)).  
+**Estado:** **Cerrado** (prep SLICE-241–242 ✅; implementación fiscal gate [`37`](37-gate-r3.md) **cerrado** 242–248).  
 **Prerrequisito:** R12 ✅ (235–239, [`35-gate-r12.md`](35-gate-r12.md)), A-2 ✅ (SLICE-240).  
 **Plan madre:** [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 

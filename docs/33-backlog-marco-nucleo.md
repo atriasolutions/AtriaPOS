@@ -1,8 +1,8 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
-**Estado:** **R12 cerrado** (235–239 ✅, [`35`](35-esbozo-revision-r12.md), DEC-077…080). R11 ✅ (229–233).  
-**Cola abierta:** **SLICE-248** cierre gate R3. RF-052 (C-1) ✅ SLICE-247. **A-2 ✅** 240. **C-3 plan ✅** [`21-plan-revision-3.md`](21-plan-revision-3.md) / DEC-082 / gate [`37`](37-gate-r3.md). **Companion:** SLICE-234 ✅.  
-**Fuera de este inventario:** fiscal live / Kora — [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
+**Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
+**Cola abierta:** definir siguiente gate (doc 10 + DEC); mantener `ci-local` verde (A-2 ✅). Piloto SII **live** solo vía runbook, no nuevo slice sin DEC. **Companion:** SLICE-234 ✅.  
+**Fuera de este inventario:** Transbank live, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
 
@@ -60,7 +60,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 |----|-----|------|
 | C-1 | RF-052 [S] boleta correo/WhatsApp | ✅ SLICE-247 stub DEC-085 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
-| C-3 | RF-003 / cola SII live | Plan R3 ✅; implementación slices 243–248 |
+| C-3 | RF-003 / cola SII live | R3 núcleo ✅ 242–248; **live** = piloto tienda + runbook |
 
 No mezclar en el mismo gate: pinpad live, ticket térmico piloto (227 N/A).
 
@@ -77,11 +77,11 @@ flowchart TB
   marco -.-> out
 ```
 
-## Prioridad (post-R12)
+## Prioridad (post-R3)
 
-1. **SLICE-243** cola DTE ([`21-plan-revision-3.md`](21-plan-revision-3.md)).  
-2. **C-1** RF-052 en SLICE-247.  
-3. Mantener `ci-local` en verde (SLICE-240).
+1. Mantener `ci-local` en verde (SLICE-240).  
+2. Piloto certificación / **SII_GATEWAY=live** en tienda (runbooks; sin secretos en repo).  
+3. Backlog marco sin RF fuera de 00/04 — nuevo programa con gate y DEC.
 
 ## Relación con WinPOS (caja + inventario)
 
