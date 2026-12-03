@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-255: Gate prep R14 complementos — DEC-087, plan/gate 39, filas 255–260 doc 10; SC-255-DOC.
 - SLICE-254: Cierre gate R13 piloto SII cert; SC-254-DOC.
 - SLICE-253: Evidencia piloto campo R13 CERRADO documental; SC-253-PILOT.
 - SLICE-252: Guía jornada supervisor cert R13; SC-252-DOC.

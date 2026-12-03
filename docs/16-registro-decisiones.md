@@ -90,6 +90,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-084 | P1 | Evento complemento venta emitida (NoOp default) | ✅ | [ADR](decisiones/DEC-084-complement-venta-emitida.md) | SLICE-246 |
 | DEC-085 | P1 | RF-052 BoletaDeliveryPort stub (sin SMTP/WA) | ✅ | [ADR](decisiones/DEC-085-boleta-delivery-stub.md) | SLICE-247 |
 | DEC-086 | P0 | Piloto SII cert R13 (no prod, sin secretos en repo) | ✅ | [ADR](decisiones/DEC-086-piloto-sii-cert.md) | SLICE-249 |
+| DEC-087 | P0 | Gate prep R14 complementos (puertos, sin Kora DTE) | ✅ | [ADR](decisiones/DEC-087-gate-prep-r14-complementos.md) | SLICE-255 |
 
 ---
 

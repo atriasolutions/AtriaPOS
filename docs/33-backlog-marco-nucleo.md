@@ -2,7 +2,7 @@
 
 **Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
 **Estado R13:** **cerrado** (249–254 ✅, gate [`38`](38-gate-piloto-sii-cert.md), DEC-086).  
-**Cola abierta:** definir siguiente gate (doc 10 + DEC); mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
+**Cola abierta:** **R14 complementos** (256–260, prep ✅ SLICE-255, DEC-087). Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** Transbank live, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -59,7 +59,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 
 | ID | RF | Nota |
 |----|-----|------|
-| C-1 | RF-052 [S] boleta correo/WhatsApp | ✅ SLICE-247 stub DEC-085 |
+| C-1 | RF-052 [S] boleta correo/WhatsApp | Stub ✅247; adaptador real → **R14** 257 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
 | C-3 | RF-003 / cola SII live | R3 ✅; piloto cert R13 ✅; **producción SII** → DEC nueva |
 
@@ -80,9 +80,9 @@ flowchart TB
 
 ## Prioridad (post-R13)
 
-1. Mantener `ci-local` en verde (SLICE-240).  
-2. Jornada **live** en tienda repetible con [`r13-piloto-sii-cert-indice.md`](../runbooks/r13-piloto-sii-cert-indice.md) (sin secretos en repo).  
-3. SII **producción** o complementos reales solo con nuevo gate y DEC en doc 10.
+1. **R14** complementos — SLICE-256 apertura gate; 257–259 implementación.  
+2. Mantener `ci-local` en verde (SLICE-240).  
+3. SII **producción** solo con DEC nueva (fuera R14).
 
 ## Relación con WinPOS (caja + inventario)
 
@@ -95,3 +95,4 @@ Lo comparable **dentro del marco** es hold, reposición simple y kardex coherent
 - Plan R12: [`35-esbozo-revision-r12.md`](35-esbozo-revision-r12.md) · gate [`35-gate-r12.md`](35-gate-r12.md) · DEC-077…080  
 - Plan R3: [`21-plan-revision-3.md`](21-plan-revision-3.md) · gate [`37-gate-r3.md`](37-gate-r3.md) · DEC-082…085  
 - Piloto cert R13: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md) · gate [`38-gate-piloto-sii-cert.md`](38-gate-piloto-sii-cert.md) · DEC-086  
+- Complementos R14: [`39-plan-complementos-r14.md`](39-plan-complementos-r14.md) · prep [`39-gate-r14-prep.md`](39-gate-r14-prep.md) · DEC-087  
