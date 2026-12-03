@@ -13,7 +13,7 @@ Operador necesita imprimir etiquetas con QR de productos sin capturas manuales.
 1. Formato **PDF**, página **A4**.
 2. Grilla fija inicial **3 columnas × 5 filas** (15 etiquetas por hoja).
 3. Cada etiqueta: nombre acortado, imagen QR, payload legible (truncado si excede ancho).
-4. Exportación de **código de barras** diferida a slice posterior.
+4. Exportación de **código de barras** en SLICE-238 (DEC-080).
 
 ## Consecuencias
 

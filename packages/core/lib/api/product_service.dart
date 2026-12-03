@@ -660,6 +660,7 @@ class ProductService {
             ? null
             : categoryNames[product.categoryId!],
         shortPlu: product.shortPlu,
+        barcode: product.barcode,
         qrPayload: product.qrPayload,
         catalogHidden: product.catalogHidden,
         photoLocalPath: product.photoLocalPath,

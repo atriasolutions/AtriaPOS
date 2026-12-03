@@ -183,7 +183,7 @@ class _ProductStockListScreenState extends State<ProductStockListScreen> {
           ],
           IconButton(
             key: const Key('product_stock_export_pdf'),
-            tooltip: 'Exportar etiquetas QR',
+            tooltip: 'Exportar etiquetas PDF',
             onPressed: _selectedIds.isEmpty ? null : _exportPdf,
             icon: const Icon(Icons.picture_as_pdf_outlined),
           ),
@@ -273,7 +273,8 @@ class _ProductStockListScreenState extends State<ProductStockListScreen> {
           Padding(
             padding: const EdgeInsets.all(8),
             child: Text(
-              'Código de barras en etiquetas: próximamente.',
+              key: const Key('product_stock_labels_hint'),
+              'PDF con código de barras y/o QR del producto (grilla A4).',
               style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,

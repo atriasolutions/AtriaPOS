@@ -59,7 +59,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 | ID | RF | Nota |
 |----|-----|------|
 | C-1 | RF-052 [S] boleta correo/WhatsApp | Valor real con DTE live → post-R3 |
-| C-2 | RF-092 barcode en PDF etiquetas | Catálogo local; “próximamente” en UI |
+| C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
 | C-3 | RF-003 / cola SII live | **Programa `20b`**, no R11 |
 
 No mezclar en el mismo gate: pinpad live, ticket térmico piloto (227 N/A).

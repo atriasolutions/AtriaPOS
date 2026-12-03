@@ -95,6 +95,7 @@ class ProductResponse {
     this.heightCm,
     this.shortPlu,
     this.costClp,
+    this.barcode,
   });
 
   final String id;
@@ -106,6 +107,7 @@ class ProductResponse {
   final String? categoryId;
   final String? categoryName;
   final String? shortPlu;
+  final String? barcode;
   final String? qrPayload;
   final bool catalogHidden;
   final String? photoLocalPath;

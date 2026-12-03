@@ -313,10 +313,11 @@ Con **turno abierto**, supervisor o dueño:
 - Dado sesión vencida, entonces `SESION_EXPIRADA`.
 - Dado rol y plantilla con alta de catálogo (como menú «Nuevo producto», SLICE-84), cuando abre Stock de productos, entonces ve acción **Nuevo producto** que abre el mismo flujo de creación (RF-010).
 
-### RF-092 [S] Exportar etiquetas QR (SLICE-81)
+### RF-092 [S] Exportar etiquetas QR (SLICE-81, SLICE-238)
 
-- Dado productos seleccionados con QR, cuando exporta a PDF, entonces genera hojas A4 con grilla de etiquetas (DEC-051) imprimibles.
-- Código de barras en PDF queda fuera de este slice (anotación «próximamente» en UI).
+- Dado productos seleccionados con QR y/o código de barras, cuando exporta a PDF, entonces genera hojas A4 con grilla de etiquetas (DEC-051) imprimibles.
+- Sin QR ni barcode en el SKU seleccionado → se omite; si ninguno exportable, mensaje en UI (SLICE-238, DEC-080).
+- EAN-13/8 o Code128 según largo del código almacenado; puede mostrar QR y barcode en la misma celda.
 
 ### RF-094 [M] Sesión de escaneo operativa (SLICE-85, DEC-052)
 

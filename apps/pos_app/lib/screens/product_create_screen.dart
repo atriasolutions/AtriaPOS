@@ -489,6 +489,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
                       brand: created.brand,
                       categoryId: created.categoryId,
                       categoryName: created.categoryName,
+                      barcode: created.barcode,
                       qrPayload: created.qrPayload,
                       catalogHidden: created.catalogHidden,
                       photoLocalPath: path,
