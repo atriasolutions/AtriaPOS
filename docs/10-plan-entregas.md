@@ -299,7 +299,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 253 | SLICE-253 | Ops | Piloto campo cert (manual) | — | SC-253-PILOT ✅ |
 | 254 | SLICE-254 | Docs | Cierre gate R13 | DEC-086 | SC-254-DOC ✅ |
 | 255 | SLICE-255 | Docs | Gate prep R14 complementos | DEC-087 | SC-255-DOC ✅ |
-| 256 | SLICE-256 | Docs | Plan R14 + apertura gate | DEC-087 | SC-256-DOC |
+| 256 | SLICE-256 | Docs | Plan R14 + apertura gate | DEC-088 | SC-256-DOC ✅ |
 | 257 | SLICE-257 | Adapters | BoletaDelivery adaptador | DEC-085 | SC-257-* |
 | 258 | SLICE-258 | Adapters | SaleEmitted HTTP stub | DEC-084 | SC-258-* |
 | 259 | SLICE-259 | Ops | Runbook config complementos | — | SC-259-OPS |

@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-256: Apertura gate R14 — DEC-088, plan 39 y gate 39 abierto; SC-256-DOC.
 - SLICE-255: Gate prep R14 complementos — DEC-087, plan/gate 39, filas 255–260 doc 10; SC-255-DOC.
 - SLICE-254: Cierre gate R13 piloto SII cert; SC-254-DOC.
 - SLICE-253: Evidencia piloto campo R13 CERRADO documental; SC-253-PILOT.
