@@ -953,6 +953,8 @@ Validación: lista vacía, `countedQty` negativo, producto duplicado o inexisten
 
 ## API-005 — Cola DTE
 
+Requiere permiso **`consultarCertificado`** (mismo que certificado SII, SLICE-243).
+
 ### `POST /v0/stores/{storeId}/dte-queue/retry`
 
 Reintenta pendientes. Response: `{ "processed": 2, "failed": 0 }`.
@@ -960,6 +962,8 @@ Reintenta pendientes. Response: `{ "processed": 2, "failed": 0 }`.
 ### `GET /v0/stores/{storeId}/dte-queue`
 
 Lista pendientes para UI supervisor. Ítems incluyen `documentType` (39 boleta, 61 NC) y `documentId` (SLICE-92).
+
+**Auto-retry (app):** `PosComposition.autoRetryPendingDteIfNeeded` — DEC-083; no expuesto como HTTP.
 
 Consulta de certificado: ver **API-010**.
 

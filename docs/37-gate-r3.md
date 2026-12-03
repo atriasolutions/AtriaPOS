@@ -13,7 +13,7 @@ Cerrar el programa **emisión SII desde núcleo POS**: cola operativa, gateway c
 | Tema | Slice |
 |------|-------|
 | DEC-082 + plan + filas doc 10 | 242 ✅ |
-| Cola DTE reintentos / UI supervisor | 243 |
+| Cola DTE reintentos / UI supervisor | 243 ✅ |
 | Gateway replay en CI; doc `SII_GATEWAY` | 244 |
 | Runbook cert tienda | 245 |
 | Stub complemento venta emitida | 246 |
@@ -31,7 +31,7 @@ Cerrar el programa **emisión SII desde núcleo POS**: cola operativa, gateway c
 ## DoD gate (SC-248-DOC)
 
 - [x] DEC-082 en doc 16 (SLICE-242).
-- [ ] SLICE-243: cola DTE comportamiento + UI supervisor.
+- [x] SLICE-243: cola DTE comportamiento + UI supervisor.
 - [ ] SLICE-244: replay en tests/CI; documentación activación modo.
 - [ ] SLICE-245: runbook tienda sin secretos en repo.
 - [ ] SLICE-246: complemento opcional; núcleo verde sin Kora.

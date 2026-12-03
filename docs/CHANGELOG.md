@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-243: Cola DTE RF-051 — auth API-005, auto-retry DEC-083, UI tipo documento; SC-243-*.
 - SLICE-242: Plan R3 fiscal — `21-plan-revision-3.md`, DEC-082, `37-gate-r3.md`, cierre prep 36; filas 242–248 doc 10; SC-242-DOC.
 - SLICE-241: Gate prep R3 — DEC-081, `36-gate-r3-prep.md`, 20b ampliado; RF-052 defer; SC-241-DOC.
 - SLICE-240: e2e `pos_app` verdes (A-2), OpenAPI cost/margins, helper cajero Opciones; SC-240-*.

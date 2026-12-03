@@ -1,10 +1,12 @@
 import '../domain/domain.dart';
+import 'auth_helpers.dart';
 import 'emit_credit_note_dte.dart';
 import 'emit_sale_dte.dart';
 import 'ports/credit_note_repository.dart';
 import 'ports/dte_gateway.dart';
 import 'ports/dte_queue_repository.dart';
 import 'ports/sale_repository.dart';
+import 'ports/session_provider.dart';
 
 class RetryPendingDteResult {
   const RetryPendingDteResult({
@@ -21,15 +23,23 @@ class RetryPendingDte {
     this._queue,
     this._sales,
     this._creditNotes,
-    this._dte,
-  );
+    this._dte, [
+    this._sessions,
+  ]);
 
   final DteQueueRepository _queue;
   final SaleRepository _sales;
   final CreditNoteRepository _creditNotes;
   final DteGateway _dte;
+  final SessionProvider? _sessions;
 
   Future<RetryPendingDteResult> call(StoreId storeId) async {
+    if (_sessions != null) {
+      AuthPolicy.require(
+        requireActiveSession(_sessions!),
+        Permission.consultarCertificado,
+      );
+    }
     final pending = await _queue.listPending(storeId);
     var processed = 0;
     var failed = 0;

@@ -27,7 +27,7 @@ Certificados o contraseñas en git; ERP; Transbank live; emisor Kora obligatorio
 | # | Slice | Capa | Entregable | RF / DEC | DoD |
 |---|-------|------|------------|----------|-----|
 | 242 | SLICE-242 | Docs | Plan R3 + apertura gate | DEC-082 | SC-242-DOC ✅ |
-| 243 | SLICE-243 | Core/POS | Cola DTE: reintentos, estados, UI supervisor | RF-051 | SC-243-* |
+| 243 | SLICE-243 | Core/POS | Cola DTE: reintentos, estados, UI supervisor | RF-051 | SC-243-* ✅ |
 | 244 | SLICE-244 | Adapters | Gateway `replay` en tests/CI; doc `SII_GATEWAY` tienda | RF-050, DEC-020 | SC-244-* |
 | 245 | SLICE-245 | Ops | Runbook activación cert en tienda post-R10 | RF-003 | SC-245-OPS |
 | 246 | SLICE-246 | Adapters | Evento venta emitida vía `ComplementPort` (stub Kora) | doc 14 | SC-246-* (`complement`) |

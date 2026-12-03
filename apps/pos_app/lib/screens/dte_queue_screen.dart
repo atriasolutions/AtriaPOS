@@ -1,4 +1,5 @@
 import 'package:core/api/api.dart';
+import 'package:core/domain/domain.dart';
 import 'package:flutter/material.dart';
 
 import '../di/pos_composition.dart';
@@ -73,12 +74,14 @@ class _DteQueueScreenState extends State<DteQueueScreen> {
                   itemCount: _items.length,
                   itemBuilder: (context, index) {
                     final item = _items[index];
+                    final tipo =
+                        DteDocumentType.displayLabel(item.documentType);
                     return ListTile(
                       key: Key('dte_queue_tile_${item.saleId}'),
-                      title: Text('Venta ${item.saleId}'),
+                      title: Text('$tipo · venta ${item.saleId}'),
                       subtitle: Text(
                         'Intentos: ${item.attempts}\n'
-                        '${item.lastError ?? "Sin detalle"}',
+                        '${item.lastError ?? 'Sin detalle'}',
                       ),
                     );
                   },

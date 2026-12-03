@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:core/api/api.dart';
 import 'package:core/application/application.dart';
 import 'package:flutter/material.dart';
@@ -23,21 +25,30 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   bool _checking = true;
   Widget? _home;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.composition.onSessionExpired = _goLogin;
     _resolveStart();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.composition.onSessionExpired = null;
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(widget.composition.autoRetryPendingDteIfNeeded());
+    }
   }
 
   void _goLogin() {
@@ -91,6 +102,7 @@ class _AppShellState extends State<AppShell> {
       _home = home;
       _checking = false;
     });
+    await widget.composition.autoRetryPendingDteIfNeeded();
   }
 
   @override

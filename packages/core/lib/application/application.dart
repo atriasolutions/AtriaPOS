@@ -22,6 +22,7 @@ export 'in_memory_credit_note_repository.dart';
 export 'ports/credit_note_repository.dart';
 export 'fakes/fake_dte_gateway.dart';
 export 'in_memory_dte_queue_repository.dart';
+export 'dte_auto_retry_policy.dart';
 export 'list_pending_dte.dart';
 export 'ports/dte_gateway.dart';
 export 'ports/dte_queue_repository.dart';

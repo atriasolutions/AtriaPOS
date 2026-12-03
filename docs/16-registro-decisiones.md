@@ -86,6 +86,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-080 | P1 | Barcode en PDF etiquetas (enmienda DEC-051) | ✅ | [ADR](decisiones/DEC-080-barcode-pdf-etiquetas.md) | SLICE-238 |
 | DEC-081 | P0 | Gate preparación R3 fiscal/Kora; defer RF-052 | ✅ | [ADR](decisiones/DEC-081-r3-gate-prep.md) | SLICE-241 |
 | DEC-082 | P0 | Frontera DTE R3: modos gateway, cola, RF-052 | ✅ | [ADR](decisiones/DEC-082-r3-dte-frontera.md) | SLICE-242 |
+| DEC-083 | P1 | Auto-retry cola DTE (resume + debounce 2 min) | ✅ | [ADR](decisiones/DEC-083-dte-auto-retry.md) | SLICE-243 |
 
 ---
 

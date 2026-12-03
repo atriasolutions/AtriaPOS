@@ -93,6 +93,36 @@ class PosComposition {
   final ScanDedupGate scanDedupGate;
   final String? databaseFilePath;
 
+  DateTime? _lastDteAutoRetryAt;
+
+  /// Reintento automático cola DTE (DEC-083); sin pasar por API con roles.
+  Future<void> autoRetryPendingDteIfNeeded() async {
+    final storeId = activeStoreId;
+    if (storeId == null) return;
+    final pending = await dteQueue.listPending(storeId);
+    final now = trustedClock.now();
+    if (!DteAutoRetryPolicy.shouldRun(
+      now: now,
+      lastRun: _lastDteAutoRetryAt,
+      hasPending: pending.isNotEmpty,
+    )) {
+      return;
+    }
+    _lastDteAutoRetryAt = now;
+    final retry = RetryPendingDte(
+      dteQueue,
+      sales,
+      DriftCreditNoteRepository(database),
+      dteGateway,
+    );
+    await retry(storeId);
+  }
+
+  @visibleForTesting
+  void resetDteAutoRetryScheduleForTest() {
+    _lastDteAutoRetryAt = null;
+  }
+
   /// Companion LAN como escáner por defecto en Windows (SLICE-104).
   static bool lanCompanionDefault = true;
 
@@ -319,6 +349,7 @@ class PosComposition {
         saleRepository: sales,
         creditNoteRepository: DriftCreditNoteRepository(db),
         dteGateway: dteGateway,
+        sessionProvider: sessions,
       ),
       fiscalService: FiscalService(
         certificateStore: certificateStore,
