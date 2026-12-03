@@ -1,6 +1,6 @@
 # 20b — Esbozo revisión 3 (SII / Kora)
 
-**Estado:** **preparación** — gate doc [`36-gate-r3-prep.md`](36-gate-r3-prep.md), DEC-081 (SLICE-241); sin slices de código fiscal.  
+**Estado:** **plan autorizado** — [`21-plan-revision-3.md`](21-plan-revision-3.md), gate [`37-gate-r3.md`](37-gate-r3.md), DEC-082 (SLICE-242); código desde SLICE-243.  
 **Prerrequisito:** R12 ✅, A-2 ✅ (SLICE-240); revisión 2 cerrada — **cumplido** (acta 19 §12, SLICE-77).  
 **No forma parte de la revisión 2** ([`20-plan-revision-2-atria-pos.md`](20-plan-revision-2-atria-pos.md)).
 
@@ -41,4 +41,4 @@ Integrar la **emisión de boletas hacia el SII** como canal **Kora**, complement
 
 ## Próximo paso
 
-Redactar **`docs/21-plan-revision-3.md`** con filas doc 10; cerrar ítem pendiente del DoD en gate 36.
+Implementar **SLICE-243** (cola DTE) según plan R3; gate 37 abierto.

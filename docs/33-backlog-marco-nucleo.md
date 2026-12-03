@@ -1,7 +1,7 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
 **Estado:** **R12 cerrado** (235–239 ✅, [`35`](35-esbozo-revision-r12.md), DEC-077…080). R11 ✅ (229–233).  
-**Cola abierta:** RF-052 (C-1, defer DEC-081), implementación fiscal R3 (post gate 36). **A-2 ✅** SLICE-240. **C-3 prep ✅** SLICE-241 / DEC-081. **Companion:** SLICE-234 ✅.  
+**Cola abierta:** **SLICE-243** cola DTE (programa R3). RF-052 (C-1, SLICE-247). **A-2 ✅** 240. **C-3 plan ✅** [`21-plan-revision-3.md`](21-plan-revision-3.md) / DEC-082 / gate [`37`](37-gate-r3.md). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** fiscal live / Kora — [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -60,7 +60,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 |----|-----|------|
 | C-1 | RF-052 [S] boleta correo/WhatsApp | **Defer** DEC-081 hasta DTE live + plan R3 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
-| C-3 | RF-003 / cola SII live | Gate prep ✅ doc 36; código en plan R3 pendiente |
+| C-3 | RF-003 / cola SII live | Plan R3 ✅; implementación slices 243–248 |
 
 No mezclar en el mismo gate: pinpad live, ticket térmico piloto (227 N/A).
 
@@ -79,8 +79,8 @@ flowchart TB
 
 ## Prioridad (post-R12)
 
-1. **`21-plan-revision-3.md`** y primer slice fiscal (post DEC-081).  
-2. **C-1** RF-052 cuando haya DTE live.  
+1. **SLICE-243** cola DTE ([`21-plan-revision-3.md`](21-plan-revision-3.md)).  
+2. **C-1** RF-052 en SLICE-247.  
 3. Mantener `ci-local` en verde (SLICE-240).
 
 ## Relación con WinPOS (caja + inventario)
@@ -92,3 +92,4 @@ Lo comparable **dentro del marco** es hold, reposición simple y kardex coherent
 - Plan R10 cerrado: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md)  
 - Plan R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md) · gate [`34-gate-r11.md`](34-gate-r11.md) · DEC-075  
 - Plan R12: [`35-esbozo-revision-r12.md`](35-esbozo-revision-r12.md) · gate [`35-gate-r12.md`](35-gate-r12.md) · DEC-077…080  
+- Plan R3: [`21-plan-revision-3.md`](21-plan-revision-3.md) · prep [`36-gate-r3-prep.md`](36-gate-r3-prep.md) · gate [`37-gate-r3.md`](37-gate-r3.md) · DEC-082  

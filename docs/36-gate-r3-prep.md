@@ -1,6 +1,6 @@
 # 36 — Gate preparación R3 (fiscal / Kora)
 
-**Estado:** **Abierto** — preparación documental (SLICE-241 ✅ doc, implementación **fuera**).  
+**Estado:** **Cerrado** (prep SLICE-241–242 ✅; implementación fiscal en gate [`37`](37-gate-r3.md)).  
 **Prerrequisito:** R12 ✅ (235–239, [`35-gate-r12.md`](35-gate-r12.md)), A-2 ✅ (SLICE-240).  
 **Plan madre:** [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
@@ -29,12 +29,12 @@ Acordar alcance y fronteras del programa fiscal/Kora **antes** de slices con SII
 - [x] DEC-081 en doc 16.
 - [x] Este archivo y 20b actualizados.
 - [x] C-1 y C-3 reflejados en doc 33.
-- [ ] `21-plan-revision-3.md` con orden de slices (siguiente hito post-241).
+- [x] `21-plan-revision-3.md` con orden de slices (SLICE-242).
 
 ## Próximo programa sugerido
 
-1. Redactar **`21-plan-revision-3.md`** (slices DEC + contratos).  
-2. Primer slice implementación fiscal solo tras gate prep cerrado y piloto acordado.
+1. ~~Redactar plan R3~~ → SLICE-242 ✅.  
+2. Implementación: **SLICE-243** en gate [`37-gate-r3.md`](37-gate-r3.md).
 
 ## Referencias
 

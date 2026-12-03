@@ -2,7 +2,7 @@
 
 Índice de definición previa al desarrollo.
 
-**Gates:** [Gate 1](12-cierre-gate-1.md) ✅ → [Plan definición](15-plan-definicion-pre-implementacion.md) → [Gate 2](17-cierre-gate-2.md) antes de SLICE-1 TDD → **revisión 2** ✅ (SLICE-59…77, acta [19](19-revision-progreso-20251120.md) §12) → **revisión intermedia UX** ([20c](20c-plan-revision-intermedia-operacion.md), SLICE-78…83) → **Bloque A** ✅ (SLICE-85…94, acta §14) → **Bloque B** [22](22-plan-companion-web.md) (planificación habilitada) → **R5** [24](24-plan-revision-multi-rubro.md) (SLICE-161–167) → **R6** [25](25-plan-revision-operacion-comercial.md) (Gate 169 ✅; Ola 1 170–175 ✅; Gate Ola 2 [176](25-ola-2-backoffice.md) ✅; código Ola 2 desde 177) → **R7** [27](27-plan-revision-catalogo-barrio.md) (Gate 190 ✅; código 191–197) → **R8** [28](28-plan-revision-operacion-tienda.md) (Ola 1 ✅) → **R9** [29](29-plan-revision-higiene-catalogo.md) ✅ → **R10 piloto tienda** [32](32-plan-revision-piloto-r10.md) ✅ → backlog núcleo [33](33-backlog-marco-nucleo.md) · **R11** [34](34-esbozo-revision-r11.md) ✅ (229–233) · **R12** [35](35-esbozo-revision-r12.md) ✅ (235–239) → A-2 SLICE-240 ✅ → prep R3 [36](36-gate-r3-prep.md) / [20b](20b-esbozo-revision-3.md) (SLICE-241).
+**Gates:** [Gate 1](12-cierre-gate-1.md) ✅ → [Plan definición](15-plan-definicion-pre-implementacion.md) → [Gate 2](17-cierre-gate-2.md) antes de SLICE-1 TDD → **revisión 2** ✅ (SLICE-59…77, acta [19](19-revision-progreso-20251120.md) §12) → **revisión intermedia UX** ([20c](20c-plan-revision-intermedia-operacion.md), SLICE-78…83) → **Bloque A** ✅ (SLICE-85…94, acta §14) → **Bloque B** [22](22-plan-companion-web.md) (planificación habilitada) → **R5** [24](24-plan-revision-multi-rubro.md) (SLICE-161–167) → **R6** [25](25-plan-revision-operacion-comercial.md) (Gate 169 ✅; Ola 1 170–175 ✅; Gate Ola 2 [176](25-ola-2-backoffice.md) ✅; código Ola 2 desde 177) → **R7** [27](27-plan-revision-catalogo-barrio.md) (Gate 190 ✅; código 191–197) → **R8** [28](28-plan-revision-operacion-tienda.md) (Ola 1 ✅) → **R9** [29](29-plan-revision-higiene-catalogo.md) ✅ → **R10 piloto tienda** [32](32-plan-revision-piloto-r10.md) ✅ → backlog núcleo [33](33-backlog-marco-nucleo.md) · **R11** [34](34-esbozo-revision-r11.md) ✅ (229–233) · **R12** [35](35-esbozo-revision-r12.md) ✅ (235–239) → A-2 SLICE-240 ✅ → **R3** [21-plan-revision-3.md](21-plan-revision-3.md) (242 ✅; gate [37](37-gate-r3.md); prep [36](36-gate-r3-prep.md) cerrado).
 
 | # | Documento | Propósito |
 |---|-----------|-----------|
@@ -45,6 +45,9 @@
 | 33 | [Backlog marco núcleo](33-backlog-marco-nucleo.md) | Qué se puede incluir sin salir de docs 00/04 (post-R10) |
 | 34 | [R11 caja/inventario](34-esbozo-revision-r11.md) | Gate cerrado: hold / void-lote / reposición (229–233) |
 | 35 | [R12 catálogo/operación](35-esbozo-revision-r12.md) | Gate cerrado: PLU, margen, clientes factura, barcode PDF (235–239) |
+| — | [Plan fiscal R3](21-plan-revision-3.md) | Slices 242–248; **no** es el doc 21 Bloque A |
+| 36 | [Gate prep R3](36-gate-r3-prep.md) | Prep cerrado (241–242) |
+| 37 | [Gate R3 fiscal](37-gate-r3.md) | Programa emisión núcleo (243–248) |
 | 08b | [Esquema SQLite v1 borrador](08b-esquema-sqlite-v1.md) | DDL pendiente Gate 2 |
 | — | [ADRs](decisiones/README.md) | Plantilla decisiones |
 

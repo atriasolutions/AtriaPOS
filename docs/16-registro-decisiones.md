@@ -85,6 +85,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-079 | P1 | Clientes habituales factura (lista en cobro) | ✅ | [ADR](decisiones/DEC-079-clientes-habituales-factura.md) | SLICE-237 |
 | DEC-080 | P1 | Barcode en PDF etiquetas (enmienda DEC-051) | ✅ | [ADR](decisiones/DEC-080-barcode-pdf-etiquetas.md) | SLICE-238 |
 | DEC-081 | P0 | Gate preparación R3 fiscal/Kora; defer RF-052 | ✅ | [ADR](decisiones/DEC-081-r3-gate-prep.md) | SLICE-241 |
+| DEC-082 | P0 | Frontera DTE R3: modos gateway, cola, RF-052 | ✅ | [ADR](decisiones/DEC-082-r3-dte-frontera.md) | SLICE-242 |
 
 ---
 
