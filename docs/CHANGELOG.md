@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-241: Gate prep R3 — DEC-081, `36-gate-r3-prep.md`, 20b ampliado; RF-052 defer; SC-241-DOC.
+- SLICE-240: e2e `pos_app` verdes (A-2), OpenAPI cost/margins, helper cajero Opciones; SC-240-*.
 - SLICE-239: Cierre gate R12 — `35-gate-r12.md`, filas 235–239 doc 10; SC-239-DOC.
 - SLICE-238: Barcode en PDF etiquetas catálogo, DEC-080; SC-238-*.
 - SLICE-237: Clientes habituales en factura — lista en cobro, DEC-079; SC-237-*.

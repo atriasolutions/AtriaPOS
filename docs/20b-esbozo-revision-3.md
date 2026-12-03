@@ -1,7 +1,7 @@
 # 20b — Esbozo revisión 3 (SII / Kora)
 
-**Estado:** stub — sin slices ni fechas  
-**Prerrequisito:** revisión 2 cerrada — **cumplido** (acta 19 §12, SLICE-77, 2026-11-24)  
+**Estado:** **preparación** — gate doc [`36-gate-r3-prep.md`](36-gate-r3-prep.md), DEC-081 (SLICE-241); sin slices de código fiscal.  
+**Prerrequisito:** R12 ✅, A-2 ✅ (SLICE-240); revisión 2 cerrada — **cumplido** (acta 19 §12, SLICE-77).  
 **No forma parte de la revisión 2** ([`20-plan-revision-2-atria-pos.md`](20-plan-revision-2-atria-pos.md)).
 
 ---
@@ -23,6 +23,22 @@ Integrar la **emisión de boletas hacia el SII** como canal **Kora**, complement
 - Orden de slices, contratos API y RF definitivos.
 - Compromiso de fechas o ambientes SII.
 
-## Próximo paso (cuando corresponda)
+## Temas candidatos R3 (sin orden ni fechas)
 
-Redactar `docs/21-plan-revision-3.md` (o ampliar este archivo) tras cierre documental de revisión 2.
+| Área | Notas |
+|------|--------|
+| `DteGateway` SII certificación / producción | Fuera de piloto fake; certificados fuera del repo |
+| Cola DTE y reintentos productivos | Coexistencia con venta local-first |
+| Canal Kora emisor | Opcional; no sustituir checkout núcleo |
+| Evidencia y runbooks SII | Extender piloto R10, no automatizar secretos |
+| RF-052 post-live | Solo tras gateway DTE real (doc 33 C-1) |
+
+## Exclusiones hasta nuevo DEC
+
+- Transbank terminal live (programa aparte).
+- Fiado, loyalty, cotizaciones.
+- ERP / cadena / omnicanal.
+
+## Próximo paso
+
+Redactar **`docs/21-plan-revision-3.md`** con filas doc 10; cerrar ítem pendiente del DoD en gate 36.

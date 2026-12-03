@@ -1,7 +1,7 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
 **Estado:** **R12 cerrado** (235–239 ✅, [`35`](35-esbozo-revision-r12.md), DEC-077…080). R11 ✅ (229–233).  
-**Cola abierta:** e2e `pos_app` (A-2), RF-052 (C-1), fiscal `20b` (C-3). **Companion:** SLICE-234 ✅.  
+**Cola abierta:** RF-052 (C-1, defer DEC-081), implementación fiscal R3 (post gate 36). **A-2 ✅** SLICE-240. **C-3 prep ✅** SLICE-241 / DEC-081. **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** fiscal live / Kora — [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -42,7 +42,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 | ID | Tema | RF / evidencia | Esfuerzo | DEC |
 |----|------|----------------|----------|-----|
 | A-1 | Anulación restaura **lotes FEFO** | RF-032 + RF-085; SLICE-230 ✅ | Core | DEC-075 |
-| A-2 | e2e `pos_app` verdes (`ci-local`) | R10: ~8 tests rojos | POS tests | — (calidad, paralelo) |
+| A-2 | e2e `pos_app` verdes (`ci-local`) | SLICE-240 ✅ | POS tests | — (calidad, paralelo) |
 
 ### B — Extensiones mostrador / inventario (una tienda)
 
@@ -58,9 +58,9 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 
 | ID | RF | Nota |
 |----|-----|------|
-| C-1 | RF-052 [S] boleta correo/WhatsApp | Valor real con DTE live → post-R3 |
+| C-1 | RF-052 [S] boleta correo/WhatsApp | **Defer** DEC-081 hasta DTE live + plan R3 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
-| C-3 | RF-003 / cola SII live | **Programa `20b`**, no R11 |
+| C-3 | RF-003 / cola SII live | Gate prep ✅ doc 36; código en plan R3 pendiente |
 
 No mezclar en el mismo gate: pinpad live, ticket térmico piloto (227 N/A).
 
@@ -79,9 +79,9 @@ flowchart TB
 
 ## Prioridad (post-R12)
 
-1. **A-2** e2e / `ci-local` si bloquea piloto o merge.  
-2. **C-3** fiscal / Kora (`20b`) según negocio.  
-3. **C-1** RF-052 cuando haya DTE live.
+1. **`21-plan-revision-3.md`** y primer slice fiscal (post DEC-081).  
+2. **C-1** RF-052 cuando haya DTE live.  
+3. Mantener `ci-local` en verde (SLICE-240).
 
 ## Relación con WinPOS (caja + inventario)
 

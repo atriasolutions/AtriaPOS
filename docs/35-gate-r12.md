@@ -38,9 +38,9 @@ Cerrar la cola **catálogo / cobro mostrador** del backlog núcleo (doc 33 B-3�
 
 ## Próximo programa sugerido
 
-1. Calidad **A-2** (`ci-local.ps1` / e2e `pos_app`) si es bloqueante para piloto.  
-2. Fiscal / Kora según [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).  
-3. RF-052 cuando exista DTE live (C-1).
+1. ~~Calidad **A-2**~~ → SLICE-240 ✅.  
+2. Prep R3 → SLICE-241 / [`36-gate-r3-prep.md`](36-gate-r3-prep.md).  
+3. RF-052 cuando exista DTE live (C-1, DEC-081).
 
 ## Referencias
 

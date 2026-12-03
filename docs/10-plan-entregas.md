@@ -283,6 +283,8 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 237 | SLICE-237 | Core/POS | Lista clientes factura en cobro | RF-097 ext. | SC-237-* ✅ |
 | 238 | SLICE-238 | POS | Barcode en PDF etiquetas | RF-092 ext. | SC-238-* ✅ |
 | 239 | SLICE-239 | Docs | Cierre gate R12 | DEC-077…080 | SC-239-DOC ✅ |
+| 240 | SLICE-240 | Calidad | e2e `pos_app` verdes + OpenAPI margen | — | SC-240-* ✅ |
+| 241 | SLICE-241 | Docs | Gate prep R3 fiscal/Kora (C-3) | DEC-081 | SC-241-DOC ✅ |
 
 Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Piloto R10: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md). R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.
 
