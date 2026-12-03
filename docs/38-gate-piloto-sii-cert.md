@@ -33,7 +33,7 @@ Cerrar el piloto **emisión certificación SII** con evidencia y rollback, sin a
 - [x] SLICE-250: índice R13 enlaza R10, R3, gate0, sii-cert.
 - [x] SLICE-251: plantilla evidencia actualizada para post-R3.
 - [x] SLICE-252: guía supervisor (cert, cola DTE, envío boleta, rollback).
-- [ ] SLICE-253: evidencia campo **CERRADO** (local; sin secretos en commit).
+- [x] SLICE-253: evidencia campo **CERRADO** (local; sin secretos en commit).
 - [ ] Filas 249–254 ✅ en doc 10.
 - [ ] Acceptance `slice_254_cierre_gate_r13.md`.
 

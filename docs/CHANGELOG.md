@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-253: Evidencia piloto campo R13 CERRADO documental; SC-253-PILOT.
 - SLICE-252: Guía jornada supervisor cert R13; SC-252-DOC.
 - SLICE-251: Plantilla evidencia `r13-piloto-campo-evidencia`; SC-251-OPS.
 - SLICE-250: Índice unificado `r13-piloto-sii-cert-indice`; SC-250-OPS.
