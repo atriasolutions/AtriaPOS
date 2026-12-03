@@ -433,6 +433,8 @@ Response ampliada con `dteStatus`, `folio`, `pdfUrl`. Tests con `FakeDteGateway`
 
 Estados `dteStatus`: `EMITIDA` | `PENDIENTE_DTE` | `RECHAZADA_SII`.
 
+**Despliegue (SLICE-244, DEC-082):** adaptador vía `createDteGateway`; `dart-define` `SII_GATEWAY` = `fake` | `replay` | `live`. Runbook: [`runbooks/r3-dte-gateway-modos.md`](../runbooks/r3-dte-gateway-modos.md). Tests CI: `packages/adapters/test/dte_gateway_factory_test.dart` (replay sin red).
+
 #### SLICE-10 (RF-032)
 
 ### `GET /v0/stores/{storeId}/shifts/open/sales` (SLICE-10 UI)

@@ -22,7 +22,7 @@ Companion detallado: [`companion-lan-manual-pilot.md`](companion-lan-manual-pilo
 
 ## 3. Demo tienda — DTE fake/replay
 
-Modo por defecto (`FakeDteGateway` / sin `SII_GATEWAY=live`).
+Modo por defecto (`FakeDteGateway` / sin `SII_GATEWAY=live`). Tabla R3: [`r3-dte-gateway-modos.md`](r3-dte-gateway-modos.md).
 
 1. Alta de tienda y dueño si DB vacía
 2. Login cajero → abrir turno

@@ -287,7 +287,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 241 | SLICE-241 | Docs | Gate prep R3 fiscal/Kora (C-3) | DEC-081 | SC-241-DOC ✅ |
 | 242 | SLICE-242 | Docs | Plan R3 + apertura gate fiscal | DEC-082 | SC-242-DOC ✅ |
 | 243 | SLICE-243 | Core/POS | Cola DTE reintentos y UI supervisor | RF-051, DEC-083 | SC-243-* ✅ |
-| 244 | SLICE-244 | Adapters | Gateway replay CI + doc SII_GATEWAY | RF-050 | SC-244-* |
+| 244 | SLICE-244 | Adapters | Gateway replay CI + doc SII_GATEWAY | RF-050, DEC-082 | SC-244-* ✅ |
 | 245 | SLICE-245 | Ops | Runbook activación cert tienda | RF-003 | SC-245-OPS |
 | 246 | SLICE-246 | Adapters | ComplementPort venta emitida (stub Kora) | doc 14 | SC-246-* |
 | 247 | SLICE-247 | Core/POS | RF-052 envío boleta | RF-052 | SC-247-* |
