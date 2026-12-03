@@ -55,7 +55,9 @@ class ProductService {
         _clearPhoto = ClearProductPhoto(repository, photoStorage, sessions),
         _getPhotoBytes = GetProductPhotoBytes(repository, photoStorage),
         _setPhysicalSpecs =
-            SetProductPhysicalSpecs(repository, sessions);
+            SetProductPhysicalSpecs(repository, sessions),
+        _setCost = SetProductCost(repository, sessions),
+        _listProductMargins = ListProductMargins(repository, sessions);
 
   final ProductRepository _repository;
   final StoreProductCategoryRepository _categories;
@@ -73,8 +75,16 @@ class ProductService {
   final ClearProductPhoto _clearPhoto;
   final GetProductPhotoBytes _getPhotoBytes;
   final SetProductPhysicalSpecs _setPhysicalSpecs;
+  final SetProductCost _setCost;
+  final ListProductMargins _listProductMargins;
 
   ProductPhotoStorage get photoStorage => _photoStorage;
+
+  bool _sessionCanViewCost() {
+    final role = _sessions.current?.role;
+    if (role == null) return false;
+    return AuthPolicy.allows(role, Permission.consultarReportes);
+  }
 
   Future<ApiResult<ProductResponse>> createProduct(
     StoreId storeId,
@@ -103,7 +113,7 @@ class ProductService {
       );
       final names = await _categoryNameMap(storeId);
       return ApiSuccess(
-        _toResponse(product, names),
+        _toResponse(product, names, includeCost: _sessionCanViewCost()),
         statusCode: 201,
       );
     } on ValidationFailure catch (e) {
@@ -266,6 +276,47 @@ class ProductService {
     }
   }
 
+  Future<ApiResult<ProductMarginsResponse>> listProductMargins(
+    StoreId storeId,
+  ) async {
+    try {
+      final snapshot = await _listProductMargins(storeId);
+      return ApiSuccess(
+        ProductMarginsResponse(
+          asOf: snapshot.asOfUtc.toIso8601String(),
+          withCostCount: snapshot.withCostCount,
+          items: [
+            for (final i in snapshot.items)
+              ProductMarginItemResponse(
+                productId: i.productId,
+                name: i.name,
+                salePriceClp: i.salePriceClp,
+                costClp: i.costClp,
+                marginClp: i.marginClp,
+                marginPercent: i.marginPercent,
+              ),
+          ],
+        ),
+        statusCode: 200,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
   Future<ApiResult<RestockSuggestionsResponse>> listRestockSuggestions(
     StoreId storeId,
   ) async {
@@ -320,7 +371,10 @@ class ProductService {
         ),
       );
       final names = await _categoryNameMap(storeId);
-      return ApiSuccess(_toResponse(product, names), statusCode: 200);
+      return ApiSuccess(
+        _toResponse(product, names, includeCost: _sessionCanViewCost()),
+        statusCode: 200,
+      );
     } on ValidationFailure catch (e) {
       return ApiFailure(
         ApiErrorBody(code: e.code, message: e.message),
@@ -358,7 +412,10 @@ class ProductService {
         ClearProductPhotoInput(storeId: storeId, productId: productId),
       );
       final names = await _categoryNameMap(storeId);
-      return ApiSuccess(_toResponse(product, names), statusCode: 200);
+      return ApiSuccess(
+        _toResponse(product, names, includeCost: _sessionCanViewCost()),
+        statusCode: 200,
+      );
     } on NotFoundFailure catch (e) {
       return ApiFailure(
         ApiErrorBody(code: e.code, message: e.message, details: e.details),
@@ -410,6 +467,52 @@ class ProductService {
     }
   }
 
+  Future<ApiResult<ProductResponse>> setProductCost(
+    StoreId storeId,
+    ProductId productId,
+    SetProductCostRequest request,
+  ) async {
+    try {
+      final product = await _setCost(
+        SetProductCostInput(
+          storeId: storeId,
+          productId: productId,
+          costClp: request.costClp,
+        ),
+      );
+      final names = await _categoryNameMap(storeId);
+      return ApiSuccess(
+        _toResponse(product, names, includeCost: true),
+        statusCode: 200,
+      );
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    } on NotFoundFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message, details: e.details),
+        statusCode: 404,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
+
   Future<ApiResult<ProductResponse>> setProductPhysicalSpecs(
     StoreId storeId,
     ProductId productId,
@@ -427,7 +530,10 @@ class ProductService {
         ),
       );
       final names = await _categoryNameMap(storeId);
-      return ApiSuccess(_toResponse(product, names), statusCode: 200);
+      return ApiSuccess(
+        _toResponse(product, names, includeCost: _sessionCanViewCost()),
+        statusCode: 200,
+      );
     } on ValidationFailure catch (e) {
       return ApiFailure(
         ApiErrorBody(code: e.code, message: e.message),
@@ -470,7 +576,10 @@ class ProductService {
         ),
       );
       final names = await _categoryNameMap(storeId);
-      return ApiSuccess(_toResponse(product, names), statusCode: 200);
+      return ApiSuccess(
+        _toResponse(product, names, includeCost: _sessionCanViewCost()),
+        statusCode: 200,
+      );
     } on NotFoundFailure catch (e) {
       return ApiFailure(
         ApiErrorBody(code: e.code, message: e.message, details: e.details),
@@ -500,7 +609,9 @@ class ProductService {
     try {
       final products = await _list(storeId);
       final names = await _categoryNameMap(storeId);
-      final items = products.map((p) => _toResponse(p, names)).toList();
+      final includeCost = _sessionCanViewCost();
+      final items =
+          products.map((p) => _toResponse(p, names, includeCost: includeCost)).toList();
       return ApiSuccess(
         ListStoreProductsResponse(items: items),
         statusCode: 200,
@@ -534,13 +645,15 @@ class ProductService {
 
   ProductResponse _toResponse(
     Product product,
-    Map<String, String> categoryNames,
-  ) =>
+    Map<String, String> categoryNames, {
+    bool includeCost = false,
+  }) =>
       ProductResponse(
         id: product.id,
         name: product.name,
         salePriceClp: product.salePriceClp,
         stock: product.stock,
+        costClp: includeCost ? product.costClp : null,
         brand: product.brand,
         categoryId: product.categoryId,
         categoryName: product.categoryId == null

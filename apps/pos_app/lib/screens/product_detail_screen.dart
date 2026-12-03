@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:core/api/api.dart';
 import 'package:core/domain/domain.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../di/pos_composition.dart';
 import '../util/api_failure_handler.dart';
@@ -30,19 +31,77 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   bool _savingVisibility = false;
   bool _catalogChanged = false;
   String? _photoLocalPath;
+  late final TextEditingController _costController;
+  int? _costClp;
+  bool _savingCost = false;
 
   @override
   void initState() {
     super.initState();
     _catalogHidden = widget.product.catalogHidden;
     _photoLocalPath = widget.product.photoLocalPath;
+    _costClp = widget.product.costClp;
+    _costController = TextEditingController(
+      text: widget.product.costClp?.toString() ?? '',
+    );
     unawaited(_load());
+  }
+
+  @override
+  void dispose() {
+    _costController.dispose();
+    super.dispose();
   }
 
   bool get _canSetCatalogVisibility {
     final role = widget.composition.sessionProvider.current?.role;
     if (role == null) return false;
     return AuthPolicy.allows(role, Permission.configurarCatalogo);
+  }
+
+  bool get _canEditCost => _canSetCatalogVisibility;
+
+  Future<void> _saveCost() async {
+    final costRaw = _costController.text.trim();
+    final int? costClp;
+    if (costRaw.isEmpty) {
+      costClp = null;
+    } else {
+      final parsed = int.tryParse(costRaw);
+      if (parsed == null || parsed < 0) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('El costo debe ser un número ≥ 0.')),
+        );
+        return;
+      }
+      costClp = parsed;
+    }
+    if (costClp == _costClp) return;
+
+    setState(() => _savingCost = true);
+    final result = await widget.composition.productService.setProductCost(
+      widget.composition.requireStoreId,
+      widget.product.id,
+      SetProductCostRequest(costClp: costClp),
+    );
+    if (!mounted) return;
+    setState(() => _savingCost = false);
+
+    switch (result) {
+      case ApiSuccess<ProductResponse>(data: final data):
+        setState(() => _costClp = data.costClp);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            key: Key('product_cost_saved_snackbar'),
+            content: Text('Costo actualizado.'),
+          ),
+        );
+      case ApiFailure<ProductResponse>(error: final e):
+        if (handleApiFailure(context, widget.composition, e)) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.message)),
+        );
+    }
   }
 
   Future<void> _load() async {
@@ -166,6 +225,33 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               'Stock actual: ${p.stock}',
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            Text(
+              'Precio venta: \$${p.salePriceClp}',
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            if (_canEditCost) ...[
+              const SizedBox(height: 16),
+              TextField(
+                key: const Key('product_detail_cost_field'),
+                controller: _costController,
+                decoration: const InputDecoration(
+                  labelText: 'Costo (CLP, opcional)',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                onSubmitted: (_) => _saveCost(),
+              ),
+              const SizedBox(height: 8),
+              FilledButton(
+                key: const Key('product_detail_cost_save_button'),
+                onPressed: _savingCost ? null : _saveCost,
+                child: const Text('Guardar costo'),
+              ),
+            ] else if (_costClp != null) ...[
+              const SizedBox(height: 8),
+              Text('Costo: \$$_costClp'),
+            ],
             if (_catalogHidden) ...[
               const SizedBox(height: 8),
               Text(

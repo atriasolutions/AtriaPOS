@@ -148,6 +148,26 @@ Requiere `configurarCatalogo`. Campos opcionales informativos (DEC-009-R9): gram
 
 **Alta:** `CreateProductRequest` acepta los mismos campos opcionales.
 
+### `PUT /v0/stores/{storeId}/products/{productId}/cost` (RF-061, SLICE-236)
+
+Requiere `configurarCatalogo`. Entero CLP ≥ 0; `costClp` null limpia costo.
+
+**Request (in-process `SetProductCostRequest`)**
+
+```json
+{ "costClp": 650 }
+```
+
+**Response 200** — `ProductResponse` con `costClp` si el rol puede ver costo (`consultarReportes`).
+
+### `GET /v0/stores/{storeId}/product-margins` (RF-061, SLICE-236)
+
+Requiere `consultarReportes`. Orden por nombre.
+
+**Response 200** — `ProductMarginsResponse`: `asOf`, `withCostCount`, `items[]` con `productId`, `name`, `salePriceClp`, `costClp`, `marginClp`, `marginPercent` (null sin costo). Fórmula DEC-078.
+
+In-process: `ProductService.setProductCost`, `ProductService.listProductMargins`. UI: menú **Margen por producto**; campo `product_create_cost_field`. Tests SC-236-*.
+
 ---
 
 ### `GET /v0/stores/{storeId}/products/{productId}/lot-stock` (RF-085 ext., SLICE-219)

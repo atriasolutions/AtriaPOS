@@ -13,7 +13,7 @@ PLU interno, margen por producto, clientes habituales en factura, barcode en PDF
 | # | Slice | Entregable |
 |---|-------|------------|
 | 235 | PLU corto | Campo + búsqueda Vender ✅ |
-| 236 | Margen | Pendiente |
+| 236 | Margen | Costo UI + reporte ✅ |
 | 237 | Cliente factura lista | Pendiente |
 | 238 | Barcode PDF | Pendiente |
 | 239 | Cierre gate R12 | Pendiente |

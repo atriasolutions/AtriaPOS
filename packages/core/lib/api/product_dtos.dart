@@ -55,6 +55,12 @@ class SetProductCatalogHiddenRequest {
   final bool catalogHidden;
 }
 
+class SetProductCostRequest {
+  const SetProductCostRequest({this.costClp});
+
+  final int? costClp;
+}
+
 class SetProductPhotoRequest {
   const SetProductPhotoRequest({required this.imageBytes});
 
@@ -88,12 +94,14 @@ class ProductResponse {
     this.widthCm,
     this.heightCm,
     this.shortPlu,
+    this.costClp,
   });
 
   final String id;
   final String name;
   final int salePriceClp;
   final int stock;
+  final int? costClp;
   final String? brand;
   final String? categoryId;
   final String? categoryName;
@@ -222,4 +230,34 @@ class RestockSuggestionsResponse {
   final String asOf;
   final int defaultLowStockThreshold;
   final List<RestockSuggestionItemResponse> items;
+}
+
+class ProductMarginItemResponse {
+  const ProductMarginItemResponse({
+    required this.productId,
+    required this.name,
+    required this.salePriceClp,
+    this.costClp,
+    this.marginClp,
+    this.marginPercent,
+  });
+
+  final String productId;
+  final String name;
+  final int salePriceClp;
+  final int? costClp;
+  final int? marginClp;
+  final int? marginPercent;
+}
+
+class ProductMarginsResponse {
+  const ProductMarginsResponse({
+    required this.asOf,
+    required this.withCostCount,
+    required this.items,
+  });
+
+  final String asOf;
+  final int withCostCount;
+  final List<ProductMarginItemResponse> items;
 }

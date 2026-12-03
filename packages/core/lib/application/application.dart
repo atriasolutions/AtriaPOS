@@ -104,6 +104,8 @@ export 'create_product.dart';
 export 'set_product_catalog_hidden.dart';
 export 'set_product_photo.dart';
 export 'set_product_physical_specs.dart';
+export 'set_product_cost.dart';
+export 'list_product_margins.dart';
 export 'clear_product_photo.dart';
 export 'get_product_photo_bytes.dart';
 export 'in_memory_product_photo_storage.dart';

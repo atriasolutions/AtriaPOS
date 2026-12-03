@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-236: Margen por producto — costo UI, `ListProductMargins`, DEC-078; SC-236-*.
 - SLICE-235: PLU corto por tienda, búsqueda Vender, DEC-077; SC-235-*; gate R12 abierto (doc 35).
 - SLICE-234: Companion HTML preview + envío confirmado (foto armed, DEC-061); SC-234-*.
 - SLICE-233: Cierre gate R11 — 229–233 ✅, DEC-075; SC-233-DOC.

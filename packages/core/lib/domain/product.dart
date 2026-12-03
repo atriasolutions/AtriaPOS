@@ -115,6 +115,33 @@ class Product {
     );
   }
 
+  Product withCost(int? costClp) {
+    if (costClp != null && costClp < 0) {
+      throw const ValidationFailure('El costo no puede ser negativo');
+    }
+    return Product(
+      id: id,
+      storeId: storeId,
+      name: name,
+      salePriceClp: salePriceClp,
+      stock: stock,
+      barcode: barcode,
+      brand: brand,
+      categoryId: categoryId,
+      shortPlu: shortPlu,
+      qrPayload: qrPayload,
+      costClp: costClp,
+      blockWhenOutOfStock: blockWhenOutOfStock,
+      lowStockThreshold: lowStockThreshold,
+      catalogHidden: catalogHidden,
+      photoLocalPath: photoLocalPath,
+      weightGrams: weightGrams,
+      lengthCm: lengthCm,
+      widthCm: widthCm,
+      heightCm: heightCm,
+    );
+  }
+
   Product withPhysicalSpecs({
     int? weightGrams,
     int? lengthCm,

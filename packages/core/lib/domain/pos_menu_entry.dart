@@ -58,6 +58,10 @@ enum PosMenuEntry {
     feature: PosFeature.stockInsights,
     permission: Permission.consultarReportes,
   ),
+  productMargins(
+    feature: PosFeature.stockInsights,
+    permission: Permission.consultarReportes,
+  ),
   productCreate(
     feature: PosFeature.productCreate,
     permission: Permission.configurarCatalogo,

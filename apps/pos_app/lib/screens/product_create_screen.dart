@@ -30,6 +30,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
   final _barcodeController = TextEditingController();
   final _brandController = TextEditingController();
   final _shortPluController = TextEditingController();
+  final _costController = TextEditingController();
   final _lowStockThresholdController = TextEditingController();
   bool _submitting = false;
   bool _generateProductQr = true;
@@ -99,6 +100,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     _barcodeController.dispose();
     _brandController.dispose();
     _shortPluController.dispose();
+    _costController.dispose();
     _lowStockThresholdController.dispose();
     super.dispose();
   }
@@ -125,6 +127,18 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     final brand = brandRaw.isEmpty ? null : brandRaw;
     final shortPluRaw = _shortPluController.text.trim();
     final shortPlu = shortPluRaw.isEmpty ? null : shortPluRaw;
+    final costRaw = _costController.text.trim();
+    final int? costClp;
+    if (costRaw.isEmpty) {
+      costClp = null;
+    } else {
+      final parsedCost = int.tryParse(costRaw);
+      if (parsedCost == null || parsedCost < 0) {
+        _snack('El costo debe ser un número entero ≥ 0.');
+        return;
+      }
+      costClp = parsedCost;
+    }
     if (_barcodeRequired && barcode == null) {
       _snack('El código de barras es obligatorio en esta tienda.');
       return;
@@ -155,6 +169,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         lowStockThreshold: lowStockThreshold,
         generateProductQr: _generateProductQr,
         shortPlu: shortPlu,
+        costClp: costClp,
       ),
     );
     if (!mounted) return;
@@ -181,6 +196,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
           _barcodeController.clear();
           _brandController.clear();
           _shortPluController.clear();
+          _costController.clear();
           _lowStockThresholdController.clear();
           _selectedCategoryId = null;
         }
@@ -298,6 +314,20 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     );
   }
 
+  Widget _buildCostField() {
+    return TextField(
+      key: const Key('product_create_cost_field'),
+      controller: _costController,
+      decoration: const InputDecoration(
+        labelText: 'Costo (CLP, opcional)',
+        helperText: 'Solo supervisor. Habilita margen en reportes.',
+        border: OutlineInputBorder(),
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    );
+  }
+
   Widget _buildStockField() {
     return TextField(
       key: const Key('product_create_stock_field'),
@@ -383,6 +413,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         gap,
         _buildPriceField(),
         gap,
+        _buildCostField(),
+        gap,
         _buildStockField(),
         gap,
         _buildLowStockThresholdField(),
@@ -400,6 +432,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       _buildCategoryField(),
       gap,
       _buildPriceField(),
+      gap,
+      _buildCostField(),
       gap,
       _buildStockField(),
       gap,

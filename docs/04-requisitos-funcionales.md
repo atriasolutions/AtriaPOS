@@ -243,9 +243,11 @@ Canal configurable.
 
 Total, ticket promedio, cantidad transacciones.
 
-### RF-061 [S] Margen por producto
+### RF-061 [S] Margen por producto (SLICE-236, R12, DEC-078)
 
-Requiere costo cargado.
+- Costo opcional en alta/ficha (`costClp`, supervisor, `configurarCatalogo`).
+- Listado **Margen por producto**: precio venta, costo, margen $ y % sobre venta; sin costo → sin dato en margen.
+- Costo visible solo con `consultarReportes` (no en búsqueda Vender ni listado cajero).
 
 ### RF-062 [C] Export CSV para contador
 
