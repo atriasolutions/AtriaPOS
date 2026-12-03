@@ -1,6 +1,6 @@
 # 39 — Gate complementos productivos (R14)
 
-**Estado:** **Abierto** (256 ✅ doc; 257–260 pendientes).  
+**Estado:** **Cerrado** (255–260 ✅, 2026-12-03).  
 **Prerrequisito:** Prep R14 cerrado — [`39-gate-r14-prep.md`](39-gate-r14-prep.md), SLICE-255 ✅.  
 **Plan madre:** [`39-plan-complementos-r14.md`](39-plan-complementos-r14.md).
 
@@ -12,11 +12,11 @@ Cerrar adaptadores opcionales post-venta (`BoletaDelivery`, `SaleEmittedCompleme
 
 | Tema | Slice |
 |------|-------|
-| DEC-088 + plan + filas doc 10 | 256 ✅ |
+| DEC-087 prep + DEC-088 | 255–256 ✅ |
 | BoletaDelivery adaptador file/http | 257 ✅ |
 | SaleEmitted HTTP complement | 258 ✅ |
 | Runbook config complementos tienda | 259 ✅ |
-| Cierre documental | 260 |
+| Cierre documental | 260 ✅ |
 
 ## Fuera de alcance
 
@@ -31,16 +31,17 @@ Cerrar adaptadores opcionales post-venta (`BoletaDelivery`, `SaleEmittedCompleme
 - [x] SLICE-257: BoletaDelivery file/http + factory; núcleo default noop.
 - [x] SLICE-258: SaleEmitted HTTP; fallo no bloquea venta.
 - [x] SLICE-259: runbook `BOLETA_DELIVERY` / webhook sin secretos en git.
-- [ ] Filas 255–260 ✅ en doc 10.
-- [ ] Acceptance `slice_260_cierre_gate_r14.md`.
+- [x] Filas 255–260 ✅ en doc 10.
+- [x] Acceptance `slice_260_cierre_gate_r14.md`.
+- [x] Este archivo y plan 39 en estado **cerrado**.
 
-## Prerrequisitos desarrollo
+## Próximo programa sugerido
 
-1. `dart test packages/core` verde con adaptadores en noop.
-2. Leer doc 14 y DEC-084/085 antes de cablear `PosComposition`.
+1. Activar complementos en tienda con [`r14-activacion-complementos-tienda.md`](../runbooks/r14-activacion-complementos-tienda.md) (default sigue `noop`).
+2. SII **producción** o adaptadores SMTP/WA reales → nuevo gate + DEC.
+3. Backlog marco [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md).
 
 ## Referencias
 
-- DEC-088: [`decisiones/DEC-088-r14-complementos-frontera.md`](decisiones/DEC-088-r14-complementos-frontera.md)
-- Acceptance apertura: `test/acceptance/slice_256_gate_r14.md`
-- Prep: DEC-087, SLICE-255
+- DEC-087…088: [`16-registro-decisiones.md`](16-registro-decisiones.md)
+- Acceptance: `test/acceptance/slice_255_*` … `slice_260_cierre_gate_r14.md`

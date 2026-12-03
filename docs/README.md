@@ -49,7 +49,8 @@
 | 36 | [Gate prep R3](36-gate-r3-prep.md) | Prep cerrado (241–242) |
 | 37 | [Gate R3 fiscal](37-gate-r3.md) | Programa emisión núcleo — **cerrado** |
 | 38 | [Piloto SII cert R13](38-plan-piloto-sii-cert.md) | Gate piloto certificación — **cerrado** |
-| 39 | [Complementos R14](39-plan-complementos-r14.md) | Gate 39 **abierto** (256+; implementación 257–260) |
+| 39 | [Complementos R14](39-plan-complementos-r14.md) | Gate complementos — **cerrado** |
+| 40 | [SII producción R15](40-plan-sii-produccion.md) | Prep cerrada — gate en SLICE-262 |
 | 08b | [Esquema SQLite v1 borrador](08b-esquema-sqlite-v1.md) | DDL pendiente Gate 2 |
 | — | [ADRs](decisiones/README.md) | Plantilla decisiones |
 

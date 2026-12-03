@@ -303,9 +303,16 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 257 | SLICE-257 | Adapters | BoletaDelivery adaptador | DEC-088 | SC-257-* ✅ |
 | 258 | SLICE-258 | Adapters | SaleEmitted HTTP stub | DEC-084 | SC-258-* ✅ |
 | 259 | SLICE-259 | Ops | Runbook config complementos | — | SC-259-OPS ✅ |
-| 260 | SLICE-260 | Docs | Cierre gate R14 | — | SC-260-DOC |
+| 260 | SLICE-260 | Docs | Cierre gate R14 | — | SC-260-DOC ✅ |
+| 261 | SLICE-261 | Docs | Gate prep R15 SII producción | DEC-089 | SC-261-DOC ✅ |
+| 262 | SLICE-262 | Docs | Plan R15 + apertura gate | DEC-090 | SC-262-DOC |
+| 263 | SLICE-263 | Ops | Índice runbooks prod | DEC-090 | SC-263-OPS |
+| 264 | SLICE-264 | Ops | Plantilla evidencia R15 | RF-003 | SC-264-OPS |
+| 265 | SLICE-265 | Docs | Guía jornada supervisor prod | RF-051 | SC-265-DOC |
+| 266 | SLICE-266 | Ops | Piloto campo prod (manual) | — | SC-266-PILOT |
+| 267 | SLICE-267 | Docs | Cierre gate R15 | — | SC-267-DOC |
 
-Detalle R3: [`21-plan-revision-3.md`](21-plan-revision-3.md). Piloto cert R13: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md). Complementos R14: [`39-plan-complementos-r14.md`](39-plan-complementos-r14.md). Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Piloto R10: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md). R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.
+Detalle R3: [`21-plan-revision-3.md`](21-plan-revision-3.md). Piloto cert R13: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md). Complementos R14: [`39-plan-complementos-r14.md`](39-plan-complementos-r14.md). SII prod R15: [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md). Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Piloto R10: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md). R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.
 
 ## Orden TDD sugerido (semana orientativa)
 

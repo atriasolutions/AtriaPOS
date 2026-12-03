@@ -1,6 +1,6 @@
 # 39 — Gate preparación R14 (complementos)
 
-**Estado:** **Cerrado** (prep SLICE-255 ✅; implementación en gate [`39-gate-r14.md`](39-gate-r14.md)).  
+**Estado:** **Cerrado** (prep SLICE-255 ✅; gate [`39-gate-r14.md`](39-gate-r14.md) **cerrado** 255–260).  
 **Prerrequisito:** R3 ✅; R13 ✅.  
 **Plan madre:** [`39-esbozo-complementos-r14.md`](39-esbozo-complementos-r14.md).
 

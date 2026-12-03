@@ -1,8 +1,9 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
 **Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
-**Estado R13:** **cerrado** (249–254 ✅, gate [`38`](38-gate-piloto-sii-cert.md), DEC-086).  
-**Cola abierta:** **SLICE-260** cierre gate R14. Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
+**Estado R13:** **cerrado** (249–254 ✅). **R14 complementos:** **cerrado** (255–260 ✅, gate [`39`](39-gate-r14.md), DEC-087–088).  
+**R15 SII prod:** prep **cerrado** (SLICE-261 ✅, DEC-089); gate [`40-gate-r15-prep.md`](40-gate-r15-prep.md); slices 262–267 en doc 10.  
+**Cola activa:** SLICE-262 (apertura gate R15 + DEC-090). Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** Transbank live, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -59,9 +60,9 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 
 | ID | RF | Nota |
 |----|-----|------|
-| C-1 | RF-052 [S] boleta correo/WhatsApp | Stub ✅247; adaptador real → **R14** 257 |
+| C-1 | RF-052 [S] boleta correo/WhatsApp | Núcleo ✅247; adaptador file/http ✅ R14 257 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
-| C-3 | RF-003 / cola SII live | R3 ✅; piloto cert R13 ✅; **producción SII** → DEC nueva |
+| C-3 | RF-003 / cola SII live | R3 ✅; cert R13 ✅; **producción** → programa R15 (261–267, DEC-089) |
 
 No mezclar en el mismo gate: pinpad live, ticket térmico piloto (227 N/A).
 
@@ -78,11 +79,12 @@ flowchart TB
   marco -.-> out
 ```
 
-## Prioridad (post-R13)
+## Prioridad (post-R14)
 
-1. **R14** complementos — SLICE-256 apertura gate; 257–259 implementación.  
-2. Mantener `ci-local` en verde (SLICE-240).  
-3. SII **producción** solo con DEC nueva (fuera R14).
+1. Mantener `ci-local` en verde (SLICE-240).  
+2. **SLICE-262** — gate R15 + DEC-090 (frontera prod).  
+3. Activación complementos runbook [`r14-activacion-complementos-tienda.md`](../runbooks/r14-activacion-complementos-tienda.md) (opcional).  
+4. SMTP/WA nativo en núcleo → fuera de R15; requiere DEC aparte.
 
 ## Relación con WinPOS (caja + inventario)
 
@@ -96,3 +98,4 @@ Lo comparable **dentro del marco** es hold, reposición simple y kardex coherent
 - Plan R3: [`21-plan-revision-3.md`](21-plan-revision-3.md) · gate [`37-gate-r3.md`](37-gate-r3.md) · DEC-082…085  
 - Piloto cert R13: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md) · gate [`38-gate-piloto-sii-cert.md`](38-gate-piloto-sii-cert.md) · DEC-086  
 - Complementos R14: [`39-plan-complementos-r14.md`](39-plan-complementos-r14.md) · prep [`39-gate-r14-prep.md`](39-gate-r14-prep.md) · DEC-087  
+- SII prod R15: [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md) · prep [`40-gate-r15-prep.md`](40-gate-r15-prep.md) · DEC-089  

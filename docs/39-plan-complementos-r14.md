@@ -1,6 +1,6 @@
 # 39 — Revisión R14 · Complementos productivos
 
-**Estado:** Gate R14 **abierto** (257–259 ✅; falta 260 cierre).  
+**Estado:** Gate R14 **cerrado** (255–260 ✅, 2026-12-03).  
 **Prerrequisito:** DEC-087 prep; R13 ✅.  
 **Gate:** [`39-gate-r14.md`](39-gate-r14.md).  
 **Esbozo:** [`39-esbozo-complementos-r14.md`](39-esbozo-complementos-r14.md).  
@@ -30,7 +30,7 @@ SII prod, Kora emisor DTE, fiado, ERP, secretos en git.
 | 257 | SLICE-257 | Adapters | BoletaDelivery adaptador configurable | DEC-088 | SC-257-* ✅ |
 | 258 | SLICE-258 | Adapters | SaleEmitted complement HTTP stub | DEC-088 | SC-258-* ✅ |
 | 259 | SLICE-259 | Ops | Runbook config complementos tienda | — | SC-259-OPS ✅ |
-| 260 | SLICE-260 | Docs | Cierre gate R14 | — | SC-260-DOC |
+| 260 | SLICE-260 | Docs | Cierre gate R14 | — | SC-260-DOC ✅ |
 
 ```mermaid
 flowchart LR
@@ -42,6 +42,13 @@ flowchart LR
   s260[260_cierre]
   s255 --> s256 --> s257 --> s258 --> s259 --> s260
 ```
+
+## DoD cierre (SLICE-260)
+
+- [x] SLICE-257…259: adapters + runbooks + tests SC-* verdes.
+- [x] Filas 255–260 ✅ en doc 10.
+- [x] Gate [`39-gate-r14.md`](39-gate-r14.md) y este plan en estado **cerrado**.
+- [x] Acceptance `slice_260_cierre_gate_r14.md`.
 
 ## DoD apertura (SLICE-256)
 

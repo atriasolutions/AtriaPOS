@@ -1,6 +1,6 @@
 # 39 — Esbozo revisión R14 · Complementos productivos
 
-**Estado:** **plan autorizado** — DEC-088 (SLICE-256); implementación 257–260; gate [`39-gate-r14.md`](39-gate-r14.md) **abierto**.  
+**Estado:** **programa R14 cerrado** — slices 255–260 ✅; gate [`39-gate-r14.md`](39-gate-r14.md).  
 **Prerrequisito:** R3 ✅; R13 ✅; stubs DEC-084/085 en núcleo.
 
 ## Objetivo
@@ -23,4 +23,4 @@ Ofrecer adaptadores **opcionales** para envío de boleta post-venta y evento ven
 
 ## Próximo paso
 
-Implementar **SLICE-257** (`BoletaDelivery` adaptador) según DEC-088.
+Activación tienda vía runbooks R14; nuevo gate si se requiere SMTP/WA nativo o Kora DTE.
