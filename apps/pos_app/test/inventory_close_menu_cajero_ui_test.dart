@@ -5,6 +5,8 @@ import 'package:pos_app/config/store_config.dart';
 import 'package:pos_app/di/pos_composition.dart';
 import 'package:pos_app/screens/sale_screen.dart';
 
+import 'cajero_options_assertions.dart';
+
 void main() {
   testWidgets('SC-088-UI-04 cajero sin menú cierre inventario', (tester) async {
     final composition = PosComposition.memory();
@@ -25,7 +27,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('operation_menu_button')), findsNothing);
+    await assertCajeroRestrictedOptionsMenu(tester);
     expect(find.byKey(const Key('operation_menu_inventory_close')), findsNothing);
   });
 }

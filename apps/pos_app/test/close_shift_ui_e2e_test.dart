@@ -193,8 +193,8 @@ void main() {
 
     expect(find.byKey(const Key('close_shift_report_dialog')), findsOneWidget);
     expect(find.byKey(const Key('close_shift_payment_totals')), findsOneWidget);
-    expect(find.textContaining('EFECTIVO'), findsWidgets);
-    expect(find.textContaining('DEBITO'), findsWidgets);
+    expect(find.textContaining('Efectivo'), findsWidgets);
+    expect(find.textContaining('Débito'), findsWidgets);
     expect(find.textContaining('6000'), findsWidgets);
     expect(find.textContaining('4000'), findsWidgets);
   });

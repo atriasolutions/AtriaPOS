@@ -68,7 +68,7 @@ Future<void> runSaleFlowScenario(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('confirm_checkout_button')));
   await settleIgnoringClock(tester);
 
-  expect(find.textContaining('EMITIDA'), findsOneWidget);
+  expect(find.textContaining('Emitida'), findsOneWidget);
   await tester.tap(find.text('Listo'));
   await settleIgnoringClock(tester);
 

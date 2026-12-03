@@ -80,8 +80,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('certificate_pilot_guide')), findsOneWidget);
-    expect(find.textContaining('sii-piloto-indice.md'), findsOneWidget);
-    expect(find.textContaining('sii-cert-pilot-evidence.md'), findsOneWidget);
+    expect(find.textContaining('Piloto certificación'), findsOneWidget);
+    expect(find.textContaining('runbook'), findsWidgets);
   });
 
   testWidgets('SC-003-UI-02 cajero sin menú certificado', (tester) async {

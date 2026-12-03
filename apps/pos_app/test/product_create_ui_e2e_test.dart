@@ -7,6 +7,8 @@ import 'package:pos_app/scanner/scanner_ingress.dart';
 import 'package:pos_app/screens/product_create_screen.dart';
 import 'package:pos_app/screens/sale_screen.dart';
 
+import 'cajero_options_assertions.dart';
+
 Future<void> _tapProductCreateSubmit(WidgetTester tester) async {
   final submit = find.byKey(const Key('product_create_submit_button'));
   await tester.ensureVisible(submit);
@@ -105,8 +107,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('operation_menu_button')), findsNothing);
-    expect(find.byKey(const Key('operation_menu_product')), findsNothing);
+    await assertCajeroRestrictedOptionsMenu(tester);
   });
 
   testWidgets('SC-010-UI-03 precio cero rechazado en UI', (tester) async {

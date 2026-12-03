@@ -52,8 +52,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bebidas').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('product_create_submit_button')));
+    final submit = find.byKey(const Key('product_create_submit_button'));
+    await tester.ensureVisible(submit);
+    await tester.tap(submit);
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('product_create_success_snackbar')), findsOneWidget);
 
     await tester.pumpWidget(
       MaterialApp(home: SaleScreen(composition: composition)),

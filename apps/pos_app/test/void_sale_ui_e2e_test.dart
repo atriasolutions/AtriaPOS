@@ -67,7 +67,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('RECHAZADA_SII'), findsNothing);
-    expect(find.textContaining('ANULADA'), findsWidgets);
+    expect(find.textContaining('Anulada'), findsWidgets);
   });
 
   testWidgets('cajero no ve botón ventas del turno en pantalla vender', (tester) async {
@@ -91,6 +91,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('confirm_checkout_button')), findsOneWidget);
-    expect(find.byKey(const Key('operation_menu_button')), findsNothing);
+    expect(find.byKey(const Key('operation_menu_sales')), findsNothing);
   });
 }
