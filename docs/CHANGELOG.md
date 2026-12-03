@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-239: Cierre gate R12 — `35-gate-r12.md`, filas 235–239 doc 10; SC-239-DOC.
 - SLICE-238: Barcode en PDF etiquetas catálogo, DEC-080; SC-238-*.
 - SLICE-237: Clientes habituales en factura — lista en cobro, DEC-079; SC-237-*.
 - SLICE-236: Margen por producto — costo UI, `ListProductMargins`, DEC-078; SC-236-*.

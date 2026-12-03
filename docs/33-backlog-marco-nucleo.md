@@ -1,7 +1,7 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
-**Estado:** inventario post-R10; **R11 cerrado** (229–233 ✅, [`34`](34-esbozo-revision-r11.md), DEC-075).  
-**Cola:** margen RF-061, cliente habitual factura, e2e `pos_app`, RF-052. **PLU:** SLICE-235 ✅. **Companion:** SLICE-234 (foto preview+armed) ✅.  
+**Estado:** **R12 cerrado** (235–239 ✅, [`35`](35-esbozo-revision-r12.md), DEC-077…080). R11 ✅ (229–233).  
+**Cola abierta:** e2e `pos_app` (A-2), RF-052 (C-1), fiscal `20b` (C-3). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** fiscal live / Kora — [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -51,8 +51,8 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 | B-1 | **Hold** (carro en espera) | Máx. 3/turno; etiqueta; **no** cotización; SLICE-231 ✅ | RF-030 ext. | Core + UI |
 | B-2 | **Lista de reposición** | Pedir = umbral − stock; **sin** OC; SLICE-232 ✅ | RF-022 ext. | Core + UI |
 | B-3 | **PLU corto** interno | SLICE-235 ✅ | RF-010/011 ext. | Core + UI |
-| B-4 | Cliente habitual **factura** | Extender `InvoiceCustomer`; RUT/nombre; **sin** saldo ni historial loyalty | API factura existente | Core + UI |
-| B-5 | **Margen por producto** | `costClp`; reporte supervisor; sin BI | RF-061 [S] | Core + UI |
+| B-4 | Cliente habitual **factura** | SLICE-237 ✅ | RF-097 ext. | Core + UI |
+| B-5 | **Margen por producto** | SLICE-236 ✅ | RF-061 [S] | Core + UI |
 
 ### C — RF escritos, no mezclar con R11 fiscal
 
@@ -77,13 +77,11 @@ flowchart TB
   marco -.-> out
 ```
 
-## Prioridad (post-R11)
+## Prioridad (post-R12)
 
-1. A-1 void + lotes.  
-2. B-1 hold.  
-3. B-2 reposición.  
-4. Cola 33: B-3…B-5, A-2 (o A-2 **antes** si se exige `ci-local` verde).  
-5. C-1…C-3 en sus programas.
+1. **A-2** e2e / `ci-local` si bloquea piloto o merge.  
+2. **C-3** fiscal / Kora (`20b`) según negocio.  
+3. **C-1** RF-052 cuando haya DTE live.
 
 ## Relación con WinPOS (caja + inventario)
 
@@ -93,3 +91,4 @@ Lo comparable **dentro del marco** es hold, reposición simple y kardex coherent
 
 - Plan R10 cerrado: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md)  
 - Plan R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md) · gate [`34-gate-r11.md`](34-gate-r11.md) · DEC-075  
+- Plan R12: [`35-esbozo-revision-r12.md`](35-esbozo-revision-r12.md) · gate [`35-gate-r12.md`](35-gate-r12.md) · DEC-077…080  
