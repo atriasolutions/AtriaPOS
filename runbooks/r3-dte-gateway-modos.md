@@ -29,6 +29,10 @@ flutter run -d windows --dart-define=SII_GATEWAY=live --dart-define=SII_AMBIENTE
 - `packages/adapters`: `SC-244-01/02` en `dte_gateway_factory_test.dart` (modo `replay` vía factory, sin `dart-define`).
 - Suite completa: `scripts/ci-local.ps1` y workflow `.github/workflows/ci.yml`.
 
+## Producción SII
+
+Ambiente `SII_AMBIENTE=prod` solo en tienda con piloto cert **cerrado** y Gate 0 — ver [`r15-sii-produccion-indice.md`](r15-sii-produccion-indice.md) (DEC-090). **No** usar prod en CI.
+
 ## Rollback
 
 Volver a `fake` o omitir `dart-define` antes de jornadas de demo sin certificado.

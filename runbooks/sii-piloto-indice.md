@@ -1,6 +1,7 @@
 # Índice — piloto certificación SII (SC-080-03)
 
-**Programa vigente (post-R3):** [`r13-piloto-sii-cert-indice.md`](r13-piloto-sii-cert-indice.md) (gate R13, DEC-086).
+**Programa vigente (post-R3):** [`r13-piloto-sii-cert-indice.md`](r13-piloto-sii-cert-indice.md) (gate R13, DEC-086).  
+**Producción (post-R13):** [`r15-sii-produccion-indice.md`](r15-sii-produccion-indice.md) (gate R15, DEC-090).
 
 Ruta tienda piloto (maestro): [`tienda-piloto-indice.md`](tienda-piloto-indice.md).
 

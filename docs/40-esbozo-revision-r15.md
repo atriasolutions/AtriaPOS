@@ -41,7 +41,7 @@ Planificar la **activación controlada** de folios y emisión DTE en ambiente **
 
 ## Próximo paso
 
-**SLICE-263** — índice runbooks producción. Gate: [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md).
+**SLICE-264** — plantilla evidencia piloto prod. Índice: [`../runbooks/r15-sii-produccion-indice.md`](../runbooks/r15-sii-produccion-indice.md).
 
 ## Referencias
 

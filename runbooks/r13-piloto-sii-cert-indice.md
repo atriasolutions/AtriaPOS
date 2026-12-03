@@ -37,3 +37,7 @@
 ## Rollback rápido
 
 Ver § Rollback en [`r3-activacion-cert-tienda.md`](r3-activacion-cert-tienda.md) y [`sii-cert.md`](sii-cert.md).
+
+## Producción SII (posterior)
+
+Solo tras R13 **CERRADO** y DEC-090: [`r15-sii-produccion-indice.md`](r15-sii-produccion-indice.md).
