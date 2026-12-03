@@ -43,11 +43,14 @@ Crea producto en tienda.
   "initialStock": 20,
   "blockWhenOutOfStock": true,
   "lowStockThreshold": 8,
-  "generateProductQr": true
+  "generateProductQr": true,
+  "shortPlu": "YOG-01"
 }
 ```
 
 `generateProductQr` (opcional, default `true`): si es `false`, el producto se crea sin `qrPayload` (RF-010/016).
+
+`shortPlu` (opcional, SLICE-235): PLU interno único por tienda; se normaliza a mayúsculas (DEC-077).
 
 **Response 201**
 

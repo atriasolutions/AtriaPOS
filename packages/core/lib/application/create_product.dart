@@ -21,6 +21,8 @@ class CreateProductInput {
     this.lengthCm,
     this.widthCm,
     this.heightCm,
+    this.generateProductQr = true,
+    this.shortPlu,
   });
 
   final StoreId storeId;
@@ -37,6 +39,8 @@ class CreateProductInput {
   final int? lengthCm;
   final int? widthCm;
   final int? heightCm;
+  final bool generateProductQr;
+  final String? shortPlu;
 }
 
 class CreateProduct {
@@ -73,6 +77,22 @@ class CreateProduct {
       }
     }
 
+    String? normalizedShortPlu;
+    if (input.shortPlu != null && input.shortPlu!.trim().isNotEmpty) {
+      normalizedShortPlu = ProductShortPlu.normalize(input.shortPlu);
+      ProductShortPlu.validateFormat(normalizedShortPlu!);
+      final pluExists = await _repository.findByShortPlu(
+        input.storeId,
+        normalizedShortPlu,
+      );
+      if (pluExists != null) {
+        throw ConflictFailure(
+          'Ya existe un producto con ese PLU en esta tienda',
+          details: {'shortPlu': normalizedShortPlu},
+        );
+      }
+    }
+
     final product = Product.create(
       id: newProductId(),
       storeId: input.storeId,
@@ -89,6 +109,8 @@ class CreateProduct {
       lengthCm: input.lengthCm,
       widthCm: input.widthCm,
       heightCm: input.heightCm,
+      generateProductQr: input.generateProductQr,
+      shortPlu: normalizedShortPlu,
     );
 
     await _repository.save(product);

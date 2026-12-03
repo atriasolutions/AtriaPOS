@@ -24,6 +24,18 @@ void main() {
     expect(product.barcode, isNull);
   });
 
+  test('SC-010-QR-02 create sin QR cuando generateProductQr es false', () async {
+    final product = await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Sin QR',
+        salePriceClp: 990,
+        generateProductQr: false,
+      ),
+    );
+    expect(product.qrPayload, isNull);
+  });
+
   test('SC-197-01 crea producto con umbral stock bajo opcional', () async {
     final product = await createProduct(
       const CreateProductInput(

@@ -20,6 +20,7 @@ class DriftProductRepository implements ProductRepository {
             barcode: Value(product.barcode),
             brand: Value(product.brand),
             categoryId: Value(product.categoryId),
+            shortPlu: Value(product.shortPlu),
             qrPayload: Value(product.qrPayload),
             stock: Value(product.stock),
             blockWhenOutOfStock: Value(product.blockWhenOutOfStock),
@@ -41,6 +42,18 @@ class DriftProductRepository implements ProductRepository {
   Future<Product?> findById(StoreId storeId, ProductId id) async {
     final row = await (_db.select(_db.products)
           ..where((t) => t.id.equals(id) & t.storeId.equals(storeId)))
+        .getSingleOrNull();
+    return row == null ? null : _map(row);
+  }
+
+  @override
+  Future<Product?> findByShortPlu(StoreId storeId, String shortPlu) async {
+    final normalized = ProductShortPlu.normalize(shortPlu);
+    if (normalized == null) return null;
+    final row = await (_db.select(_db.products)
+          ..where(
+            (t) => t.storeId.equals(storeId) & t.shortPlu.equals(normalized),
+          ))
         .getSingleOrNull();
     return row == null ? null : _map(row);
   }
@@ -77,6 +90,17 @@ class DriftProductRepository implements ProductRepository {
           .map(_map)
           .where((p) => _visibleForSale(p, excludeCatalogHidden))
           .toList();
+    }
+
+    final byShortPlu = await findByShortPlu(storeId, q);
+    if (byShortPlu != null) {
+      if (!_visibleForSale(byShortPlu, excludeCatalogHidden)) return [];
+      if (catFilter != null &&
+          catFilter.isNotEmpty &&
+          byShortPlu.categoryId != catFilter) {
+        return [];
+      }
+      return [byShortPlu];
     }
 
     final byBarcode = await findByBarcode(storeId, q);
@@ -132,6 +156,8 @@ class DriftProductRepository implements ProductRepository {
             return false;
           }
           if (r.name.toLowerCase().contains(lower)) return true;
+          final plu = r.shortPlu?.toLowerCase() ?? '';
+          if (plu.isNotEmpty && plu.contains(lower)) return true;
           final brand = r.brand?.toLowerCase() ?? '';
           return brand.isNotEmpty && brand.contains(lower);
         })
@@ -157,6 +183,7 @@ class DriftProductRepository implements ProductRepository {
         barcode: row.barcode,
         brand: row.brand,
         categoryId: row.categoryId,
+        shortPlu: row.shortPlu,
         qrPayload: row.qrPayload,
         stock: row.stock,
         blockWhenOutOfStock: row.blockWhenOutOfStock,

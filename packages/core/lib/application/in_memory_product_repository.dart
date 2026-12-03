@@ -28,6 +28,16 @@ class InMemoryProductRepository implements ProductRepository {
   }
 
   @override
+  Future<Product?> findByShortPlu(StoreId storeId, String shortPlu) async {
+    final normalized = ProductShortPlu.normalize(shortPlu);
+    if (normalized == null) return null;
+    for (final p in _byId.values) {
+      if (p.storeId == storeId && p.shortPlu == normalized) return p;
+    }
+    return null;
+  }
+
+  @override
   Future<List<Product>> search(
     StoreId storeId,
     String query, {
@@ -49,6 +59,17 @@ class InMemoryProductRepository implements ProductRepository {
           .toList();
       list.sort((a, b) => a.name.compareTo(b.name));
       return list;
+    }
+
+    final byShortPlu = await findByShortPlu(storeId, q);
+    if (byShortPlu != null) {
+      if (!_visibleForSale(byShortPlu, excludeCatalogHidden)) return [];
+      if (catFilter != null &&
+          catFilter.isNotEmpty &&
+          byShortPlu.categoryId != catFilter) {
+        return [];
+      }
+      return [byShortPlu];
     }
 
     final byBarcode = await findByBarcode(storeId, q);
@@ -97,6 +118,8 @@ class InMemoryProductRepository implements ProductRepository {
         return false;
       }
       if (p.name.toLowerCase().contains(lower)) return true;
+      final plu = p.shortPlu?.toLowerCase() ?? '';
+      if (plu.isNotEmpty && plu.contains(lower)) return true;
       final brand = p.brand?.toLowerCase() ?? '';
       return brand.isNotEmpty && brand.contains(lower);
     }).toList();

@@ -74,6 +74,12 @@ Por texto, barcode manual o escaneo (cliente).
 
 - Dado texto parcial del nombre, cuando busca en POS, entonces lista coincidencias ordenadas por relevancia en &lt; 500 ms (local).
 
+### RF-010/011 ext. [S] PLU corto (SLICE-235, R12, DEC-077)
+
+- Dado supervisor, cuando crea producto con **PLU interno** opcional (1–16 caracteres alfanuméricos y guion), entonces persiste normalizado en mayúsculas y es único en la tienda.
+- Dado PLU duplicado o formato inválido, cuando guarda, entonces `CONFLICTO` o `VALIDACION` según caso.
+- Dado PLU en producto, cuando busca por PLU exacto o parcial en Vender, entonces encuentra el producto (prioridad exacta sobre barcode).
+
 ### RF-012 [S] Stock inicial al crear producto
 
 Opcional cantidad inicial.

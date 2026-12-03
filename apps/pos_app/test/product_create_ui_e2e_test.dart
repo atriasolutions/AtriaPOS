@@ -315,4 +315,49 @@ void main() {
     expect(match.single.lowStockThreshold, 15);
     expect(match.single.stock, 3);
   });
+
+  testWidgets('SC-010-UI-QR-01 sin QR si desmarca casilla', (tester) async {
+    final composition = PosComposition.memory();
+    addTearDown(composition.close);
+    await composition.ensureDemoStore();
+    await composition.ensureDemoUsers();
+    await composition.authService.login(
+      kDemoStoreId,
+      const LoginRequest(username: 'usr_supervisor', pin: PosComposition.demoPin),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProductCreateScreen(composition: composition),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final qrCheckbox = find.descendant(
+      of: find.byKey(const Key('product_create_generate_qr_checkbox')),
+      matching: find.byType(Checkbox),
+    );
+    await tester.ensureVisible(qrCheckbox);
+    await tester.tap(qrCheckbox);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Checkbox>(qrCheckbox).value, isFalse);
+
+    await tester.enterText(
+      find.byKey(const Key('product_create_name_field')),
+      'Sin codigo QR',
+    );
+    await tester.enterText(
+      find.byKey(const Key('product_create_price_field')),
+      '500',
+    );
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -400),
+    );
+    await tester.pumpAndSettle();
+    await _tapProductCreateSubmit(tester);
+
+    expect(find.byKey(const Key('product_create_success_snackbar')), findsOneWidget);
+    expect(find.byKey(const Key('product_qr_image')), findsNothing);
+  });
 }

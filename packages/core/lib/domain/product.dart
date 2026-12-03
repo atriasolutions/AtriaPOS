@@ -15,6 +15,7 @@ class Product {
     this.barcode,
     this.brand,
     this.categoryId,
+    this.shortPlu,
     this.qrPayload,
     this.costClp,
     this.blockWhenOutOfStock = true,
@@ -35,6 +36,7 @@ class Product {
   final String? barcode;
   final String? brand;
   final String? categoryId;
+  final String? shortPlu;
   final String? qrPayload;
   final int stock;
   final bool blockWhenOutOfStock;
@@ -55,6 +57,7 @@ class Product {
     String? barcode,
     String? brand,
     String? categoryId,
+    String? shortPlu,
     int? costClp,
     bool blockWhenOutOfStock = true,
     int? lowStockThreshold,
@@ -62,6 +65,7 @@ class Product {
     int? lengthCm,
     int? widthCm,
     int? heightCm,
+    bool generateProductQr = true,
   }) {
     final trimmedName = name.trim();
     if (trimmedName.isEmpty) {
@@ -97,7 +101,9 @@ class Product {
       barcode: barcode?.trim().isEmpty == true ? null : barcode?.trim(),
       brand: brand?.trim().isEmpty == true ? null : brand?.trim(),
       categoryId: categoryId?.trim().isEmpty == true ? null : categoryId?.trim(),
-      qrPayload: buildProductQrPayload(storeId, id),
+      shortPlu: shortPlu,
+      qrPayload:
+          generateProductQr ? buildProductQrPayload(storeId, id) : null,
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,
       lowStockThreshold: lowStockThreshold,
@@ -130,6 +136,7 @@ class Product {
       barcode: barcode,
       brand: brand,
       categoryId: categoryId,
+      shortPlu: shortPlu,
       qrPayload: qrPayload,
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,
@@ -154,6 +161,7 @@ class Product {
       barcode: barcode,
       brand: brand,
       categoryId: categoryId,
+      shortPlu: shortPlu,
       qrPayload: qrPayload,
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,
@@ -177,6 +185,7 @@ class Product {
       barcode: barcode,
       brand: brand,
       categoryId: categoryId,
+      shortPlu: shortPlu,
       qrPayload: qrPayload,
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,
@@ -206,6 +215,7 @@ class Product {
       barcode: barcode,
       brand: brand,
       categoryId: categoryId,
+      shortPlu: shortPlu,
       qrPayload: qrPayload,
       costClp: costClp,
       blockWhenOutOfStock: blockWhenOutOfStock,

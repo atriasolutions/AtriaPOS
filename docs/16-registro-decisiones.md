@@ -80,6 +80,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-073 | P1 | Barcode obligatorio por tienda (R7) | ✅ | [Barcode override](decisiones/DEC-073-barcode-required-override.md) | SLICE-190 |
 | DEC-074 | P1 | Cierre piloto barrio v1 (sin BLE obligatorio) | ✅ | [Piloto R10](decisiones/DEC-074-piloto-barrio-r10.md) | SLICE-223 |
 | DEC-075 | P1 | R11 hold / reposición / void+lote (una tienda) | ✅ | [R11 caja](decisiones/DEC-075-r11-caja-inventario.md) | SLICE-229 |
+| DEC-077 | P1 | PLU corto por tienda | ✅ | [ADR](decisiones/DEC-077-plu-corto.md) | SLICE-235 |
 
 ---
 

@@ -902,6 +902,8 @@ class _SaleScreenState extends State<SaleScreen> {
                         ),
                         subtitle: Text(
                           [
+                            if (p.shortPlu != null && p.shortPlu!.isNotEmpty)
+                              'PLU ${p.shortPlu}',
                             if (p.categoryName != null &&
                                 p.categoryName!.isNotEmpty)
                               p.categoryName!,

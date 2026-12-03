@@ -1,7 +1,7 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
 **Estado:** inventario post-R10; **R11 cerrado** (229–233 ✅, [`34`](34-esbozo-revision-r11.md), DEC-075).  
-**Cola:** PLU, margen RF-061, cliente habitual factura, e2e `pos_app`, RF-052. **Companion:** SLICE-234 (foto preview+armed) ✅.  
+**Cola:** margen RF-061, cliente habitual factura, e2e `pos_app`, RF-052. **PLU:** SLICE-235 ✅. **Companion:** SLICE-234 (foto preview+armed) ✅.  
 **Fuera de este inventario:** fiscal live / Kora — [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -50,7 +50,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 |----|------|-------------------|-----|----------|
 | B-1 | **Hold** (carro en espera) | Máx. 3/turno; etiqueta; **no** cotización; SLICE-231 ✅ | RF-030 ext. | Core + UI |
 | B-2 | **Lista de reposición** | Pedir = umbral − stock; **sin** OC; SLICE-232 ✅ | RF-022 ext. | Core + UI |
-| B-3 | **PLU corto** interno | Campo opcional + búsqueda local; no catálogo global | RF-010/011 ext. | Core + UI |
+| B-3 | **PLU corto** interno | SLICE-235 ✅ | RF-010/011 ext. | Core + UI |
 | B-4 | Cliente habitual **factura** | Extender `InvoiceCustomer`; RUT/nombre; **sin** saldo ni historial loyalty | API factura existente | Core + UI |
 | B-5 | **Margen por producto** | `costClp`; reporte supervisor; sin BI | RF-061 [S] | Core + UI |
 

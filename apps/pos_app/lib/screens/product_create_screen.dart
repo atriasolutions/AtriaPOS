@@ -29,8 +29,10 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
   final _stockController = TextEditingController(text: '0');
   final _barcodeController = TextEditingController();
   final _brandController = TextEditingController();
+  final _shortPluController = TextEditingController();
   final _lowStockThresholdController = TextEditingController();
   bool _submitting = false;
+  bool _generateProductQr = true;
   bool _barcodeRequired = false;
   bool _catalogPolicyLoaded = false;
   String? _createdQrPayload;
@@ -96,6 +98,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     _stockController.dispose();
     _barcodeController.dispose();
     _brandController.dispose();
+    _shortPluController.dispose();
     _lowStockThresholdController.dispose();
     super.dispose();
   }
@@ -120,6 +123,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     final barcode = barcodeRaw.isEmpty ? null : barcodeRaw;
     final brandRaw = _brandController.text.trim();
     final brand = brandRaw.isEmpty ? null : brandRaw;
+    final shortPluRaw = _shortPluController.text.trim();
+    final shortPlu = shortPluRaw.isEmpty ? null : shortPluRaw;
     if (_barcodeRequired && barcode == null) {
       _snack('El código de barras es obligatorio en esta tienda.');
       return;
@@ -148,6 +153,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         brand: brand,
         categoryId: _selectedCategoryId,
         lowStockThreshold: lowStockThreshold,
+        generateProductQr: _generateProductQr,
+        shortPlu: shortPlu,
       ),
     );
     if (!mounted) return;
@@ -173,6 +180,7 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
           _stockController.text = '0';
           _barcodeController.clear();
           _brandController.clear();
+          _shortPluController.clear();
           _lowStockThresholdController.clear();
           _selectedCategoryId = null;
         }
@@ -250,6 +258,20 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
     );
   }
 
+  Widget _buildShortPluField() {
+    return TextField(
+      key: const Key('product_create_short_plu_field'),
+      controller: _shortPluController,
+      decoration: const InputDecoration(
+        labelText: 'PLU interno (opcional)',
+        helperText: 'Código corto para buscar en Vender (máx. 16 caracteres)',
+        border: OutlineInputBorder(),
+      ),
+      textCapitalization: TextCapitalization.characters,
+      maxLength: 16,
+    );
+  }
+
   Widget _buildBrandField() {
     return TextField(
       key: const Key('product_create_brand_field'),
@@ -286,6 +308,22 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       ),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    );
+  }
+
+  Widget _buildGenerateQrCheckbox() {
+    return CheckboxListTile(
+      key: const Key('product_create_generate_qr_checkbox'),
+      value: _generateProductQr,
+      onChanged: _submitting
+          ? null
+          : (value) => setState(() => _generateProductQr = value ?? false),
+      controlAffinity: ListTileControlAffinity.leading,
+      contentPadding: EdgeInsets.zero,
+      title: const Text('Generar código QR del producto'),
+      subtitle: const Text(
+        'Opcional. Sirve para escanear en Vender o companion sin código de barras.',
+      ),
     );
   }
 
@@ -339,6 +377,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         gap,
         _buildBrandField(),
         gap,
+        _buildShortPluField(),
+        gap,
         _buildCategoryField(),
         gap,
         _buildPriceField(),
@@ -346,12 +386,16 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
         _buildStockField(),
         gap,
         _buildLowStockThresholdField(),
+        gap,
+        _buildGenerateQrCheckbox(),
       ];
     }
     return [
       _buildNameField(),
       gap,
       _buildBrandField(),
+      gap,
+      _buildShortPluField(),
       gap,
       _buildCategoryField(),
       gap,
@@ -362,6 +406,8 @@ class _ProductCreateScreenState extends State<ProductCreateScreen> {
       _buildLowStockThresholdField(),
       gap,
       _buildBarcodeField(),
+      gap,
+      _buildGenerateQrCheckbox(),
     ];
   }
 

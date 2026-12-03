@@ -97,6 +97,8 @@ class ProductService {
           lengthCm: request.lengthCm,
           widthCm: request.widthCm,
           heightCm: request.heightCm,
+          generateProductQr: request.generateProductQr,
+          shortPlu: request.shortPlu,
         ),
       );
       final names = await _categoryNameMap(storeId);
@@ -544,6 +546,7 @@ class ProductService {
         categoryName: product.categoryId == null
             ? null
             : categoryNames[product.categoryId!],
+        shortPlu: product.shortPlu,
         qrPayload: product.qrPayload,
         catalogHidden: product.catalogHidden,
         photoLocalPath: product.photoLocalPath,
@@ -568,6 +571,7 @@ class ProductService {
             ? null
             : categoryNames[product.categoryId!],
         photoLocalPath: product.photoLocalPath,
+        shortPlu: product.shortPlu,
       );
 
   /// Expuesto para tests de integración con repositorio compartido.

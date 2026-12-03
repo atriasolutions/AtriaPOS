@@ -14,6 +14,8 @@ class CreateProductRequest {
     this.lengthCm,
     this.widthCm,
     this.heightCm,
+    this.generateProductQr = true,
+    this.shortPlu,
   });
 
   final String name;
@@ -29,6 +31,8 @@ class CreateProductRequest {
   final int? lengthCm;
   final int? widthCm;
   final int? heightCm;
+  final bool generateProductQr;
+  final String? shortPlu;
 }
 
 class SetProductPhysicalSpecsRequest {
@@ -83,6 +87,7 @@ class ProductResponse {
     this.lengthCm,
     this.widthCm,
     this.heightCm,
+    this.shortPlu,
   });
 
   final String id;
@@ -92,6 +97,7 @@ class ProductResponse {
   final String? brand;
   final String? categoryId;
   final String? categoryName;
+  final String? shortPlu;
   final String? qrPayload;
   final bool catalogHidden;
   final String? photoLocalPath;
@@ -111,6 +117,7 @@ class ProductSearchItem {
     this.categoryId,
     this.categoryName,
     this.photoLocalPath,
+    this.shortPlu,
   });
 
   final String id;
@@ -121,6 +128,7 @@ class ProductSearchItem {
   final String? categoryId;
   final String? categoryName;
   final String? photoLocalPath;
+  final String? shortPlu;
 }
 
 class SearchProductsResponse {

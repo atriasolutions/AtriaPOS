@@ -24,6 +24,22 @@ void main() {
     await db.close();
   });
 
+  test('SC-235-05 Drift persiste PLU y búsqueda exacta', () async {
+    await createProduct(
+      const CreateProductInput(
+        storeId: storeId,
+        name: 'Harina',
+        salePriceClp: 800,
+        shortPlu: 'HAR-1',
+      ),
+    );
+    final results = await searchProducts(storeId, 'har-1');
+    expect(results, hasLength(1));
+    expect(results.first.shortPlu, 'HAR-1');
+    final row = await repository.findById(storeId, results.first.id);
+    expect(row?.shortPlu, 'HAR-1');
+  });
+
   test('persiste producto y búsqueda por texto', () async {
     await createProduct(
       const CreateProductInput(

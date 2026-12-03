@@ -44,6 +44,7 @@ export 'product_lot_sale_allocation.dart';
 export 'product_sales_rank.dart';
 export 'top_sales_period_policy.dart';
 export 'product_qr.dart';
+export 'product_short_plu.dart';
 export 'product_id.dart';
 export 'product_exchange.dart';
 export 'product_exchange_id.dart';

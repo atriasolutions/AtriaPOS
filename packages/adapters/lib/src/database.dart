@@ -49,6 +49,8 @@ class Products extends Table {
   TextColumn get barcode => text().nullable()();
   TextColumn get brand => text().nullable()();
   TextColumn get categoryId => text().named('category_id').nullable()();
+  TextColumn get shortPlu =>
+      text().named('short_plu').nullable()();
   TextColumn get qrPayload => text().nullable()();
   IntColumn get stock => integer()();
   BoolColumn get blockWhenOutOfStock => boolean()();
@@ -398,7 +400,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 34;
+  int get schemaVersion => 35;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -407,6 +409,10 @@ class AppDatabase extends _$AppDatabase {
           await customStatement(
             'CREATE UNIQUE INDEX idx_products_store_barcode '
             'ON products (store_id, barcode) WHERE barcode IS NOT NULL',
+          );
+          await customStatement(
+            'CREATE UNIQUE INDEX idx_products_store_short_plu '
+            'ON products (store_id, short_plu) WHERE short_plu IS NOT NULL',
           );
           await customStatement(
             'CREATE INDEX idx_products_store_name ON products (store_id, name)',
@@ -607,6 +613,13 @@ ALTER TABLE dte_queue_new RENAME TO dte_queue;
           }
           if (from < 34) {
             await m.createTable(productLotBalances);
+          }
+          if (from < 35) {
+            await m.addColumn(products, products.shortPlu);
+            await customStatement(
+              'CREATE UNIQUE INDEX IF NOT EXISTS idx_products_store_short_plu '
+              'ON products (store_id, short_plu) WHERE short_plu IS NOT NULL',
+            );
           }
         },
       );
