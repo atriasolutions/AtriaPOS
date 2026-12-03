@@ -27,7 +27,7 @@ SII prod, Kora emisor DTE, fiado, ERP, secretos en git.
 |---|-------|------|------------|----------|-----|
 | 255 | SLICE-255 | Docs | Gate prep R14 + DEC-087 | DEC-087 | SC-255-DOC ✅ |
 | 256 | SLICE-256 | Docs | Plan R14 + apertura gate 39 | DEC-088 | SC-256-DOC ✅ |
-| 257 | SLICE-257 | Adapters | BoletaDelivery adaptador configurable | DEC-085 ext. | SC-257-* |
+| 257 | SLICE-257 | Adapters | BoletaDelivery adaptador configurable | DEC-088 | SC-257-* ✅ |
 | 258 | SLICE-258 | Adapters | SaleEmitted complement HTTP stub | DEC-084 ext. | SC-258-* |
 | 259 | SLICE-259 | Ops | Runbook config complementos tienda | — | SC-259-OPS |
 | 260 | SLICE-260 | Docs | Cierre gate R14 | — | SC-260-DOC |

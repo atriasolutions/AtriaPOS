@@ -480,7 +480,7 @@ Errores: `403`, `404`, `400`, `409` (exceso / sin unidades).
 
 ### `POST /v0/stores/{storeId}/sales/{saleId}/boleta-delivery` (RF-052, SLICE-247)
 
-Requiere `vender`. Venta debe existir y `dteStatus` **EMITIDA**. Puerto `BoletaDeliveryPort` stub en MVP (DEC-085); sin SMTP ni WhatsApp real en núcleo.
+Requiere `vender`. Venta debe existir y `dteStatus` **EMITIDA**. Puerto `BoletaDeliveryPort` en núcleo (DEC-085); adaptador tienda `noop` | `file` | `http` (DEC-088, SLICE-257) vía `BOLETA_DELIVERY` — ver [`r14-boleta-delivery-modos.md`](../runbooks/r14-boleta-delivery-modos.md).
 
 **Request**
 
@@ -498,10 +498,10 @@ Requiere `vender`. Venta debe existir y `dteStatus` **EMITIDA**. Puerto `BoletaD
 
 **Errores**
 
-- `400` `VALIDACION`: destino vacío, correo sin `@`, teléfono corto, venta no encontrada, DTE no emitida, canal inválido.
+- `400` `VALIDACION`: destino vacío, correo sin `@`, teléfono corto, venta no encontrada, DTE no emitida, canal inválido, webhook no disponible (modo `http`).
 - `403` `PERMISO_DENEGADO` sin sesión / sin permiso.
 
-Tests: SC-247-* en `send_sale_boleta_test.dart`, `boleta_delivery_api_test.dart`, `boleta_delivery_ui_e2e_test.dart`.
+Tests: SC-247-* en `send_sale_boleta_test.dart`, `boleta_delivery_api_test.dart`, `boleta_delivery_ui_e2e_test.dart`; SC-257-* en `boleta_delivery_factory_test.dart`.
 
 - `SaleService.sendBoletaDelivery`.
 

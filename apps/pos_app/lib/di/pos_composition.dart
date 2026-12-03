@@ -219,6 +219,12 @@ class PosComposition {
           stores: storeRepo,
           certificateStoreForReplay: certificateStore,
         );
+    final defaultBoletaFile = databaseFilePath != null
+        ? '${File(databaseFilePath).parent.path}${Platform.pathSeparator}boleta_delivery.jsonl'
+        : null;
+    final boletaDeliveryPort = createBoletaDeliveryPort(
+      filePath: defaultBoletaFile,
+    );
     final users = DriftUserRepository(db);
     final sessions = InMemorySessionProvider();
     final hasher = BcryptPinHasher();
@@ -322,6 +328,7 @@ class PosComposition {
         sessionProvider: sessions,
         clock: trustedClock,
         invoiceCustomerRepository: DriftInvoiceCustomerRepository(db),
+        boletaDeliveryPort: boletaDeliveryPort,
       ),
       inventoryService: InventoryService(
         storeRepository: storeRepo,
