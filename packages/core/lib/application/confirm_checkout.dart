@@ -5,8 +5,10 @@ import 'ports/session_provider.dart';
 import 'ports/cart_repository.dart';
 import 'ports/invoice_customer_repository.dart';
 import 'ports/collaborator_repository.dart';
+import 'fakes/noop_sale_emitted_complement.dart';
 import 'ports/dte_gateway.dart';
 import 'ports/dte_queue_repository.dart';
+import 'ports/sale_emitted_complement_port.dart';
 import 'ports/product_repository.dart';
 import 'ports/sale_repository.dart';
 import 'ports/shift_repository.dart';
@@ -115,9 +117,12 @@ class ConfirmCheckout {
     TrustedClock? clock,
     InvoiceCustomerRepository? invoiceCustomers,
     ProductLotStockRepository? lotStock,
+    SaleEmittedComplementPort? saleEmittedComplement,
   ])  : _clock = clock ?? MutableTrustedClock(),
         _invoiceCustomers = invoiceCustomers,
-        _lotStock = lotStock ?? InMemoryProductLotStockRepository();
+        _lotStock = lotStock ?? InMemoryProductLotStockRepository(),
+        _saleEmittedComplement =
+            saleEmittedComplement ?? const NoOpSaleEmittedComplementPort();
 
   final CartRepository _carts;
   final ProductRepository _products;
@@ -132,6 +137,7 @@ class ConfirmCheckout {
   final TrustedClock _clock;
   final InvoiceCustomerRepository? _invoiceCustomers;
   final ProductLotStockRepository _lotStock;
+  final SaleEmittedComplementPort _saleEmittedComplement;
 
   Future<ConfirmCheckoutResult> call(ConfirmCheckoutInput input) async {
     final session = requireActiveSession(_sessions);
@@ -326,7 +332,13 @@ class ConfirmCheckout {
     if (remembered != null) {
       await _invoiceCustomers?.save(input.storeId, remembered);
     }
-    sale = await emitSaleDte(sale, _dte, _dteQueue, _clock);
+    sale = await emitSaleDte(
+      sale,
+      _dte,
+      _dteQueue,
+      _clock,
+      _saleEmittedComplement,
+    );
     await _sales.save(sale);
     await _carts.save(cart.markCompleted());
 

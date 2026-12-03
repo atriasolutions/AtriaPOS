@@ -967,6 +967,8 @@ Lista pendientes para UI supervisor. Ítems incluyen `documentType` (39 boleta, 
 
 **Auto-retry (app):** `PosComposition.autoRetryPendingDteIfNeeded` — DEC-083; no expuesto como HTTP.
 
+**Complemento (SLICE-246, DEC-084):** tras EMITIDA, `SaleEmittedComplementPort` (NoOp por defecto); no HTTP público.
+
 Consulta de certificado: ver **API-010**.
 
 ---

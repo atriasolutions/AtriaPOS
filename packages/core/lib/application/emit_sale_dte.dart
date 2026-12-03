@@ -1,6 +1,8 @@
 import '../domain/domain.dart';
+import 'fakes/noop_sale_emitted_complement.dart';
 import 'ports/dte_gateway.dart';
 import 'ports/dte_queue_repository.dart';
+import 'ports/sale_emitted_complement_port.dart';
 import 'ports/trusted_clock.dart';
 
 Future<Sale> emitSaleDte(
@@ -8,7 +10,9 @@ Future<Sale> emitSaleDte(
   DteGateway gateway,
   DteQueueRepository queue, [
   TrustedClock? clock,
+  SaleEmittedComplementPort? complement,
 ]) async {
+  final complementPort = complement ?? const NoOpSaleEmittedComplementPort();
   final trustedClock = clock ?? MutableTrustedClock();
   if (sale.dteStatus == DteStatus.emitida) {
     return sale;
@@ -19,11 +23,19 @@ Future<Sale> emitSaleDte(
   switch (result.status) {
     case DteStatus.emitida:
       await queue.remove(sale.storeId, sale.id);
-      return sale.withDte(
+      final updated = sale.withDte(
         dteStatus: DteStatus.emitida,
         folio: result.folio,
         pdfUrl: result.pdfUrl,
       );
+      try {
+        await complementPort.onSaleEmitted(
+          SaleEmittedComplementEvent.fromSale(updated),
+        );
+      } catch (_) {
+        // R-K4: fallo complemento no bloquea venta emitida.
+      }
+      return updated;
     case DteStatus.rechazadaSii:
       await queue.remove(sale.storeId, sale.id);
       return sale.withDte(dteStatus: DteStatus.rechazadaSii);

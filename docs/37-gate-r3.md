@@ -16,7 +16,7 @@ Cerrar el programa **emisión SII desde núcleo POS**: cola operativa, gateway c
 | Cola DTE reintentos / UI supervisor | 243 ✅ |
 | Gateway replay en CI; doc `SII_GATEWAY` | 244 ✅ |
 | Runbook cert tienda | 245 ✅ |
-| Stub complemento venta emitida | 246 |
+| Stub complemento venta emitida | 246 ✅ |
 | RF-052 envío boleta | 247 |
 | Cierre documental | 248 |
 
@@ -34,7 +34,7 @@ Cerrar el programa **emisión SII desde núcleo POS**: cola operativa, gateway c
 - [x] SLICE-243: cola DTE comportamiento + UI supervisor.
 - [x] SLICE-244: replay en tests/CI; documentación activación modo.
 - [x] SLICE-245: runbook tienda sin secretos en repo.
-- [ ] SLICE-246: complemento opcional; núcleo verde sin Kora.
+- [x] SLICE-246: complemento opcional; núcleo verde sin Kora.
 - [ ] SLICE-247: RF-052 según contrato acordado.
 - [ ] Filas 242–248 ✅ en doc 10.
 

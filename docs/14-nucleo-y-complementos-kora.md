@@ -84,6 +84,7 @@ La línea punteada es **unidireccional de publicación** (POS → complemento) o
 | `CrmSyncPort` | No | `NoOpCrmSync` | `KoraCrmSyncAdapter` |
 | `CatalogComplementPort` | No | `NoOp` | Publicar/recibir catálogo Kora |
 | `ReportingExportPort` | No [C] | CSV local | Reportes Kora |
+| `SaleEmittedComplementPort` | No | `NoOp` (SLICE-246) | Sync post-venta emitida Kora |
 
 ## Fricciones que **sí** hay que diseñar (sin hacer Kora obligatorio)
 

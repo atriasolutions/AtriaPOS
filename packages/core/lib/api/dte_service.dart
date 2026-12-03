@@ -11,6 +11,7 @@ class DteService {
     CreditNoteRepository? creditNoteRepository,
     DteGateway? dteGateway,
     SessionProvider? sessionProvider,
+    SaleEmittedComplementPort? saleEmittedComplementPort,
   }) {
     final queue = queueRepository ?? InMemoryDteQueueRepository();
     final sales = saleRepository ?? InMemorySaleRepository();
@@ -18,7 +19,14 @@ class DteService {
         creditNoteRepository ?? InMemoryCreditNoteRepository();
     final dte = dteGateway ?? FakeDteGateway();
     final sessions = sessionProvider ?? InMemorySessionProvider.supervisor();
-    return DteService._(queue, sales, creditNotes, dte, sessions);
+    return DteService._(
+      queue,
+      sales,
+      creditNotes,
+      dte,
+      sessions,
+      saleEmittedComplementPort,
+    );
   }
 
   DteService._(
@@ -27,8 +35,16 @@ class DteService {
     CreditNoteRepository creditNotes,
     DteGateway dte,
     SessionProvider sessions,
+    SaleEmittedComplementPort? saleEmittedComplementPort,
   )   : _listPending = ListPendingDte(queue, sessions),
-        _retry = RetryPendingDte(queue, sales, creditNotes, dte, sessions);
+        _retry = RetryPendingDte(
+          queue,
+          sales,
+          creditNotes,
+          dte,
+          sessions,
+          saleEmittedComplementPort,
+        );
 
   final ListPendingDte _listPending;
   final RetryPendingDte _retry;

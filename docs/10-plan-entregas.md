@@ -289,7 +289,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 243 | SLICE-243 | Core/POS | Cola DTE reintentos y UI supervisor | RF-051, DEC-083 | SC-243-* ✅ |
 | 244 | SLICE-244 | Adapters | Gateway replay CI + doc SII_GATEWAY | RF-050, DEC-082 | SC-244-* ✅ |
 | 245 | SLICE-245 | Ops | Runbook activación cert tienda | RF-003 | SC-245-OPS ✅ |
-| 246 | SLICE-246 | Adapters | ComplementPort venta emitida (stub Kora) | doc 14 | SC-246-* |
+| 246 | SLICE-246 | Adapters | ComplementPort venta emitida (stub Kora) | DEC-084 | SC-246-* ✅ |
 | 247 | SLICE-247 | Core/POS | RF-052 envío boleta | RF-052 | SC-247-* |
 | 248 | SLICE-248 | Docs | Cierre gate R3 | DEC-082 | SC-248-DOC |
 

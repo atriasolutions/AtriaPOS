@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-246: `SaleEmittedComplementPort`, stub NoOp/recording, DEC-084; SC-246-*.
 - SLICE-245: Runbook activación cert SII en tienda post-R10; SC-245-OPS.
 - SLICE-244: Gateway replay en adapters CI + runbook `r3-dte-gateway-modos.md`; SC-244-*.
 - SLICE-243: Cola DTE RF-051 — auth API-005, auto-retry DEC-083, UI tipo documento; SC-243-*.

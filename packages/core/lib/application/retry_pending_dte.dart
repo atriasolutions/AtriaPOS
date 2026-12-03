@@ -2,6 +2,8 @@ import '../domain/domain.dart';
 import 'auth_helpers.dart';
 import 'emit_credit_note_dte.dart';
 import 'emit_sale_dte.dart';
+import 'fakes/noop_sale_emitted_complement.dart';
+import 'ports/sale_emitted_complement_port.dart';
 import 'ports/credit_note_repository.dart';
 import 'ports/dte_gateway.dart';
 import 'ports/dte_queue_repository.dart';
@@ -25,13 +27,16 @@ class RetryPendingDte {
     this._creditNotes,
     this._dte, [
     this._sessions,
-  ]);
+    SaleEmittedComplementPort? saleEmittedComplement,
+  ]) : _saleEmittedComplement =
+            saleEmittedComplement ?? const NoOpSaleEmittedComplementPort();
 
   final DteQueueRepository _queue;
   final SaleRepository _sales;
   final CreditNoteRepository _creditNotes;
   final DteGateway _dte;
   final SessionProvider? _sessions;
+  final SaleEmittedComplementPort _saleEmittedComplement;
 
   Future<RetryPendingDteResult> call(StoreId storeId) async {
     if (_sessions != null) {
@@ -83,7 +88,13 @@ class RetryPendingDte {
         continue;
       }
 
-      final updated = await emitSaleDte(sale, _dte, _queue);
+      final updated = await emitSaleDte(
+        sale,
+        _dte,
+        _queue,
+        null,
+        _saleEmittedComplement,
+      );
       await _sales.save(updated);
 
       if (updated.dteStatus == DteStatus.emitida) {

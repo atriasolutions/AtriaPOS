@@ -22,6 +22,7 @@ class SaleService {
     CreditNoteRepository? creditNoteRepository,
     TrustedClock? clock,
     InvoiceCustomerRepository? invoiceCustomerRepository,
+    SaleEmittedComplementPort? saleEmittedComplementPort,
   }) {
     final carts = cartRepository ?? InMemoryCartRepository();
     final trustedClock = clock ?? MutableTrustedClock();
@@ -59,6 +60,7 @@ class SaleService {
       exchanges,
       creditNotes,
       invoiceCustomerRepository,
+      saleEmittedComplementPort,
     );
   }
 
@@ -78,6 +80,7 @@ class SaleService {
     ProductExchangeRepository exchanges,
     CreditNoteRepository creditNotes,
     InvoiceCustomerRepository? invoiceCustomerRepository,
+    SaleEmittedComplementPort? saleEmittedComplementPort,
   )   : _createCart = CreateCart(carts, shifts, sessions),
         _addLine = AddCartLine(carts, products, sessions),
         _updateLine = UpdateCartLineQuantity(carts, sessions),
@@ -103,6 +106,7 @@ class SaleService {
           clock,
           invoiceCustomerRepository,
           lotStock,
+          saleEmittedComplementPort,
         ),
         _voidSale = VoidSale(
           sales,
