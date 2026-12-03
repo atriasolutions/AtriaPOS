@@ -1,6 +1,6 @@
 # 37 — Gate R3 fiscal núcleo
 
-**Estado:** **Abierto** (242 ✅ doc; 243–248 pendientes).  
+**Estado:** **Abierto** (242–247 ✅; falta 248).  
 **Prerrequisito:** Prep R3 cerrado — gate [`36`](36-gate-r3-prep.md), SLICE-240–241 ✅.  
 **Plan madre:** [`21-plan-revision-3.md`](21-plan-revision-3.md).
 
@@ -35,7 +35,7 @@ Cerrar el programa **emisión SII desde núcleo POS**: cola operativa, gateway c
 - [x] SLICE-244: replay en tests/CI; documentación activación modo.
 - [x] SLICE-245: runbook tienda sin secretos en repo.
 - [x] SLICE-246: complemento opcional; núcleo verde sin Kora.
-- [ ] SLICE-247: RF-052 según contrato acordado.
+- [x] SLICE-247: RF-052 según contrato acordado.
 - [ ] Filas 242–248 ✅ en doc 10.
 
 ## Referencias

@@ -478,6 +478,33 @@ Errores: `403`, `404`, `400`, `409` (exceso / sin unidades).
 - `SaleService.issueCreditNote`.
 - Tests: SC-092-* en `issue_credit_note_test.dart`, `credit_note_api_test.dart`.
 
+### `POST /v0/stores/{storeId}/sales/{saleId}/boleta-delivery` (RF-052, SLICE-247)
+
+Requiere `vender`. Venta debe existir y `dteStatus` **EMITIDA**. Puerto `BoletaDeliveryPort` stub en MVP (DEC-085); sin SMTP ni WhatsApp real en núcleo.
+
+**Request**
+
+```json
+{ "channel": "CORREO", "destination": "cliente@ejemplo.cl" }
+```
+
+`channel`: `CORREO` | `WHATSAPP`.
+
+**Response 200**
+
+```json
+{ "channel": "CORREO", "destination": "cliente@ejemplo.cl" }
+```
+
+**Errores**
+
+- `400` `VALIDACION`: destino vacío, correo sin `@`, teléfono corto, venta no encontrada, DTE no emitida, canal inválido.
+- `403` `PERMISO_DENEGADO` sin sesión / sin permiso.
+
+Tests: SC-247-* en `send_sale_boleta_test.dart`, `boleta_delivery_api_test.dart`, `boleta_delivery_ui_e2e_test.dart`.
+
+- `SaleService.sendBoletaDelivery`.
+
 ### `POST /v0/stores/{storeId}/sales/{saleId}/void`
 
 **Response 200**

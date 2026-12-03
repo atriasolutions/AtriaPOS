@@ -23,6 +23,7 @@ class SaleService {
     TrustedClock? clock,
     InvoiceCustomerRepository? invoiceCustomerRepository,
     SaleEmittedComplementPort? saleEmittedComplementPort,
+    BoletaDeliveryPort? boletaDeliveryPort,
   }) {
     final carts = cartRepository ?? InMemoryCartRepository();
     final trustedClock = clock ?? MutableTrustedClock();
@@ -30,8 +31,7 @@ class SaleService {
     final sales = saleRepository ?? InMemorySaleRepository();
     final exchanges =
         productExchangeRepository ?? InMemoryProductExchangeRepository();
-    final creditNotes =
-        creditNoteRepository ?? InMemoryCreditNoteRepository();
+    final creditNotes = creditNoteRepository ?? InMemoryCreditNoteRepository();
     final movements =
         stockMovementRepository ?? InMemoryStockMovementRepository();
     final lotStock =
@@ -42,8 +42,8 @@ class SaleService {
     final stores = storeRepository ?? InMemoryStoreRepository();
     final dte = dteGateway ?? FakeDteGateway();
     final dteQueue = dteQueueRepository ?? InMemoryDteQueueRepository();
-    final sessions =
-        sessionProvider ?? InMemorySessionProvider.supervisor();
+    final sessions = sessionProvider ?? InMemorySessionProvider.supervisor();
+    final delivery = boletaDeliveryPort ?? const NoOpBoletaDeliveryPort();
     return SaleService._(
       carts,
       products,
@@ -61,6 +61,7 @@ class SaleService {
       creditNotes,
       invoiceCustomerRepository,
       saleEmittedComplementPort,
+      delivery,
     );
   }
 
@@ -81,74 +82,76 @@ class SaleService {
     CreditNoteRepository creditNotes,
     InvoiceCustomerRepository? invoiceCustomerRepository,
     SaleEmittedComplementPort? saleEmittedComplementPort,
-  )   : _createCart = CreateCart(carts, shifts, sessions),
-        _addLine = AddCartLine(carts, products, sessions),
-        _updateLine = UpdateCartLineQuantity(carts, sessions),
-        _removeLine = RemoveCartLine(carts, sessions),
-        _getCart = GetCart(carts, sessions),
-        _applyPromotions = ApplyPromotions(carts, sessions),
-        _listLowStockAlerts = ListLowStockAlerts(products, sessions),
-        invoiceCustomers = invoiceCustomerRepository,
-        _listInvoiceCustomers = invoiceCustomerRepository != null
-            ? ListInvoiceCustomers(invoiceCustomerRepository, sessions)
-            : null,
-        _checkout = ConfirmCheckout(
-          carts,
-          products,
-          sales,
-          movements,
-          shifts,
-          collaborators,
-          stores,
-          dte,
-          dteQueue,
-          sessions,
-          clock,
-          invoiceCustomerRepository,
-          lotStock,
-          saleEmittedComplementPort,
-        ),
-        _voidSale = VoidSale(
-          sales,
-          products,
-          movements,
-          shifts,
-          dteQueue,
-          sessions,
-          lotStock,
-        ),
-        _listShiftSales = ListShiftSales(sales, shifts, sessions),
-        _registerProductExchange = RegisterProductExchange(
-          sales,
-          products,
-          movements,
-          shifts,
-          exchanges,
-          creditNotes,
-          sessions,
-          clock,
-        ),
-        _getSaleProductExchangeContext = GetSaleProductExchangeContext(
-          sales,
-          shifts,
-          exchanges,
-          sessions,
-        ),
-        _issueCreditNote = IssueCreditNote(
-          sales,
-          products,
-          movements,
-          shifts,
-          creditNotes,
-          dte,
-          dteQueue,
-          sessions,
-          clock,
-        ),
-        _holdCart = HoldCart(carts, shifts, sessions),
-        _resumeHeldCart = ResumeHeldCart(carts, shifts, sessions),
-        _listHeldCarts = ListHeldCarts(carts, shifts, sessions),
-        _sales = sales;
+    BoletaDeliveryPort boletaDeliveryPort,
+  ) : _createCart = CreateCart(carts, shifts, sessions),
+      _addLine = AddCartLine(carts, products, sessions),
+      _updateLine = UpdateCartLineQuantity(carts, sessions),
+      _removeLine = RemoveCartLine(carts, sessions),
+      _getCart = GetCart(carts, sessions),
+      _applyPromotions = ApplyPromotions(carts, sessions),
+      _listLowStockAlerts = ListLowStockAlerts(products, sessions),
+      invoiceCustomers = invoiceCustomerRepository,
+      _listInvoiceCustomers = invoiceCustomerRepository != null
+          ? ListInvoiceCustomers(invoiceCustomerRepository, sessions)
+          : null,
+      _checkout = ConfirmCheckout(
+        carts,
+        products,
+        sales,
+        movements,
+        shifts,
+        collaborators,
+        stores,
+        dte,
+        dteQueue,
+        sessions,
+        clock,
+        invoiceCustomerRepository,
+        lotStock,
+        saleEmittedComplementPort,
+      ),
+      _voidSale = VoidSale(
+        sales,
+        products,
+        movements,
+        shifts,
+        dteQueue,
+        sessions,
+        lotStock,
+      ),
+      _listShiftSales = ListShiftSales(sales, shifts, sessions),
+      _registerProductExchange = RegisterProductExchange(
+        sales,
+        products,
+        movements,
+        shifts,
+        exchanges,
+        creditNotes,
+        sessions,
+        clock,
+      ),
+      _getSaleProductExchangeContext = GetSaleProductExchangeContext(
+        sales,
+        shifts,
+        exchanges,
+        sessions,
+      ),
+      _issueCreditNote = IssueCreditNote(
+        sales,
+        products,
+        movements,
+        shifts,
+        creditNotes,
+        dte,
+        dteQueue,
+        sessions,
+        clock,
+      ),
+      _holdCart = HoldCart(carts, shifts, sessions),
+      _resumeHeldCart = ResumeHeldCart(carts, shifts, sessions),
+      _listHeldCarts = ListHeldCarts(carts, shifts, sessions),
+      _sendBoleta = SendSaleBoleta(sales, boletaDeliveryPort, sessions),
+      _sales = sales;
 
   final CreateCart _createCart;
   final SaleRepository _sales;
@@ -167,15 +170,13 @@ class SaleService {
   final HoldCart _holdCart;
   final ResumeHeldCart _resumeHeldCart;
   final ListHeldCarts _listHeldCarts;
+  final SendSaleBoleta _sendBoleta;
   final ListInvoiceCustomers? _listInvoiceCustomers;
 
   Future<ApiResult<CreateCartResponse>> createCart(StoreId storeId) async {
     try {
       final cart = await _createCart(storeId);
-      return ApiSuccess(
-        CreateCartResponse(cartId: cart.id),
-        statusCode: 201,
-      );
+      return ApiSuccess(CreateCartResponse(cartId: cart.id), statusCode: 201);
     } on CredentialFailure catch (e) {
       return ApiFailure(
         ApiErrorBody(code: e.code, message: e.message),
@@ -324,7 +325,10 @@ class SaleService {
     }
   }
 
-  Future<ApiResult<CartResponse>> getCart(StoreId storeId, CartId cartId) async {
+  Future<ApiResult<CartResponse>> getCart(
+    StoreId storeId,
+    CartId cartId,
+  ) async {
     try {
       final view = await _getCart(storeId, cartId);
       return ApiSuccess(_toCartResponse(view), statusCode: 200);
@@ -467,10 +471,7 @@ class SaleService {
           storeId: storeId,
           cartId: cartId,
           promotions: [
-            ApplyLinePromotionInput(
-              lineId: request.lineId,
-              spec: spec,
-            ),
+            ApplyLinePromotionInput(lineId: request.lineId, spec: spec),
           ],
         ),
       );
@@ -641,13 +642,13 @@ class SaleService {
       final paymentDtos = stored == null
           ? request.payments
           : stored.payments
-              .map(
-                (p) => CheckoutPaymentDto(
-                  method: p.method.apiValue,
-                  amountClp: p.amountClp,
-                ),
-              )
-              .toList();
+                .map(
+                  (p) => CheckoutPaymentDto(
+                    method: p.method.apiValue,
+                    amountClp: p.amountClp,
+                  ),
+                )
+                .toList();
       final lineProductIds =
           stored?.lines.map((l) => l.productId).toList() ?? const <String>[];
       final lowStockTriggered = lineProductIds.isEmpty
@@ -702,7 +703,9 @@ class SaleService {
     }
   }
 
-  Future<ApiResult<ListShiftSalesResponse>> listShiftSales(StoreId storeId) async {
+  Future<ApiResult<ListShiftSalesResponse>> listShiftSales(
+    StoreId storeId,
+  ) async {
     try {
       final items = await _listShiftSales(storeId);
       return ApiSuccess(
@@ -736,7 +739,7 @@ class SaleService {
   }
 
   Future<ApiResult<SaleProductExchangeContextResponse>>
-      getSaleProductExchangeContext(StoreId storeId, SaleId saleId) async {
+  getSaleProductExchangeContext(StoreId storeId, SaleId saleId) async {
     try {
       final ctx = await _getSaleProductExchangeContext(storeId, saleId);
       return ApiSuccess(
@@ -920,6 +923,44 @@ class SaleService {
     }
   }
 
+  Future<ApiResult<SendBoletaDeliveryResponse>> sendBoletaDelivery(
+    StoreId storeId,
+    SaleId saleId,
+    SendBoletaDeliveryRequest request,
+  ) async {
+    try {
+      final channel = BoletaDeliveryChannel.tryFromApi(request.channel);
+      if (channel == null) {
+        throw const ValidationFailure('Canal de envío inválido');
+      }
+      final result = await _sendBoleta(
+        SendSaleBoletaInput(
+          storeId: storeId,
+          saleId: saleId,
+          channel: channel,
+          destination: request.destination,
+        ),
+      );
+      return ApiSuccess(
+        SendBoletaDeliveryResponse(
+          channel: result.channel.apiValue,
+          destination: result.destination,
+        ),
+        statusCode: 200,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on ValidationFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 400,
+      );
+    }
+  }
+
   Future<ApiResult<VoidSaleResponse>> voidSale(
     StoreId storeId,
     SaleId saleId,
@@ -927,10 +968,7 @@ class SaleService {
     try {
       final sale = await _voidSale(storeId, saleId);
       return ApiSuccess(
-        VoidSaleResponse(
-          saleId: sale.id,
-          status: sale.status.apiValue,
-        ),
+        VoidSaleResponse(saleId: sale.id, status: sale.status.apiValue),
         statusCode: 200,
       );
     } on ForbiddenFailure catch (e) {
@@ -962,27 +1000,27 @@ class SaleService {
   }
 
   CartResponse _toCartResponse(CartView view) => CartResponse(
-        cartId: view.cart.id,
-        totalClp: view.totalClp,
-        status: switch (view.cart.status) {
-          CartStatus.open => 'OPEN',
-          CartStatus.completed => 'COMPLETED',
-          CartStatus.held => 'HELD',
-          CartStatus.discarded => 'DISCARDED',
-        },
-        holdLabel: view.cart.holdLabel,
-        lines: view.cart.lines
-            .map(
-              (l) => CartLineResponse(
-                lineId: l.lineId,
-                productId: l.productId,
-                name: l.productName,
-                quantity: l.quantity,
-                unitPriceClp: l.unitPriceClp,
-                discountClp: l.discountClp,
-                promoId: l.promoId,
-              ),
-            )
-            .toList(),
-      );
+    cartId: view.cart.id,
+    totalClp: view.totalClp,
+    status: switch (view.cart.status) {
+      CartStatus.open => 'OPEN',
+      CartStatus.completed => 'COMPLETED',
+      CartStatus.held => 'HELD',
+      CartStatus.discarded => 'DISCARDED',
+    },
+    holdLabel: view.cart.holdLabel,
+    lines: view.cart.lines
+        .map(
+          (l) => CartLineResponse(
+            lineId: l.lineId,
+            productId: l.productId,
+            name: l.productName,
+            quantity: l.quantity,
+            unitPriceClp: l.unitPriceClp,
+            discountClp: l.discountClp,
+            promoId: l.promoId,
+          ),
+        )
+        .toList(),
+  );
 }

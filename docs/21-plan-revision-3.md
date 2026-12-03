@@ -31,7 +31,7 @@ Certificados o contraseñas en git; ERP; Transbank live; emisor Kora obligatorio
 | 244 | SLICE-244 | Adapters | Gateway `replay` en tests/CI; doc `SII_GATEWAY` tienda | RF-050, DEC-020 | SC-244-* ✅ |
 | 245 | SLICE-245 | Ops | Runbook activación cert en tienda post-R10 | RF-003 | SC-245-OPS ✅ |
 | 246 | SLICE-246 | Adapters | Evento venta emitida vía `ComplementPort` (stub Kora) | doc 14 | SC-246-* ✅ (`complement`) |
-| 247 | SLICE-247 | Core/POS | RF-052 envío boleta | RF-052 | SC-247-* |
+| 247 | SLICE-247 | Core/POS | RF-052 envío boleta | RF-052 | SC-247-* ✅ |
 | 248 | SLICE-248 | Docs | Cierre gate R3 | — | SC-248-DOC |
 
 **TDD:** comportamiento en `packages/core` y UI en `apps/pos_app`; doc [`07`](07-contratos-api-publica.md) + OpenAPI al cambiar contratos.

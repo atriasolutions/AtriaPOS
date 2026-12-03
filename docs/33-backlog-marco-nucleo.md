@@ -1,7 +1,7 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
 **Estado:** **R12 cerrado** (235–239 ✅, [`35`](35-esbozo-revision-r12.md), DEC-077…080). R11 ✅ (229–233).  
-**Cola abierta:** **SLICE-243** cola DTE (programa R3). RF-052 (C-1, SLICE-247). **A-2 ✅** 240. **C-3 plan ✅** [`21-plan-revision-3.md`](21-plan-revision-3.md) / DEC-082 / gate [`37`](37-gate-r3.md). **Companion:** SLICE-234 ✅.  
+**Cola abierta:** **SLICE-248** cierre gate R3. RF-052 (C-1) ✅ SLICE-247. **A-2 ✅** 240. **C-3 plan ✅** [`21-plan-revision-3.md`](21-plan-revision-3.md) / DEC-082 / gate [`37`](37-gate-r3.md). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** fiscal live / Kora — [`20b-esbozo-revision-3.md`](20b-esbozo-revision-3.md).
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -58,7 +58,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 
 | ID | RF | Nota |
 |----|-----|------|
-| C-1 | RF-052 [S] boleta correo/WhatsApp | **Defer** DEC-081 hasta DTE live + plan R3 |
+| C-1 | RF-052 [S] boleta correo/WhatsApp | ✅ SLICE-247 stub DEC-085 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
 | C-3 | RF-003 / cola SII live | Plan R3 ✅; implementación slices 243–248 |
 

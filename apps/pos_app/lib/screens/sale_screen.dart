@@ -230,7 +230,10 @@ class _SaleScreenState extends State<SaleScreen> {
     }
   }
 
-  Future<void> _printReceipt(String saleId, {BuildContext? snackContext}) async {
+  Future<void> _printReceipt(
+    String saleId, {
+    BuildContext? snackContext,
+  }) async {
     final storeId = widget.composition.requireStoreId;
     try {
       final result = await widget.composition.printSaleReceipt(
@@ -502,8 +505,8 @@ class _SaleScreenState extends State<SaleScreen> {
     CheckoutResponse response, {
     String? terminalVoucherRef,
   }) async {
-    final printEnabled =
-        await widget.composition.receiptPrintEnabledForActiveStore();
+    final printEnabled = await widget.composition
+        .receiptPrintEnabledForActiveStore();
     if (printEnabled) {
       unawaited(_printReceipt(response.saleId, snackContext: context));
     }
@@ -516,83 +519,213 @@ class _SaleScreenState extends State<SaleScreen> {
               '${PaymentMethod.displayLabelForApi(p.method)}: \$${p.amountClp}',
         )
         .join('\n');
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        key: const Key('checkout_result_dialog'),
-        title: const Text('Venta registrada'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Total: \$${response.totalClp}'),
-            if (response.payments.length > 1) ...[
-              Text(paymentLines, key: const Key('checkout_result_payments')),
-            ],
-            if (response.changeClp > 0) Text('Vuelto: \$${response.changeClp}'),
-            Text(
-              'Fecha: ${formatChileDateTime(DateTime.parse(response.createdAt))}',
-            ),
-            Text(
-              'Boleta: ${DteStatus.displayLabelForApi(response.dteStatus)}',
-            ),
-            if (folioLine != null) Text(folioLine),
-            Text(
-              key: const Key('checkout_sale_id_label'),
-              'Código de venta: ${response.saleId}',
-            ),
-            if (terminalVoucherRef != null && terminalVoucherRef.isNotEmpty)
-              Text(
-                key: const Key('checkout_result_voucher'),
-                'Comprobante del terminal: $terminalVoucherRef',
-              ),
-            if (response.lowStockAlertsAfterSale.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                'Stock bajo tras esta venta:',
-                style: Theme.of(ctx).textTheme.titleSmall,
-              ),
-              ...response.lowStockAlertsAfterSale.map(
-                (a) => Text(
-                  key: Key('checkout_low_stock_alert_${a.productId}'),
-                  '· ${a.name}: quedan ${a.stock} (umbral ${a.lowStockThreshold})',
-                ),
-              ),
-            ],
-          ],
-        ),
-        actions: [
-          if (printEnabled)
-            TextButton(
-              key: const Key('checkout_reprint_receipt_button'),
-              onPressed: () async {
-                await _printReceipt(response.saleId, snackContext: ctx);
-              },
-              child: const Text('Reimprimir ticket'),
-            ),
-          TextButton(
-            key: const Key('checkout_copy_sale_id_button'),
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: response.saleId));
-              if (!ctx.mounted) return;
-              ScaffoldMessenger.of(ctx).showSnackBar(
-                const SnackBar(
-                  key: Key('checkout_sale_id_copied_snackbar'),
-                  content: Text(
-                    'Código de venta copiado al portapapeles.',
+    final canSendBoleta = response.dteStatus == DteStatus.emitida.apiValue;
+    var boletaChannel = BoletaDeliveryChannel.correo;
+    var boletaSending = false;
+    final boletaDestinationController = TextEditingController();
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => StatefulBuilder(
+          builder: (ctx, setState) => AlertDialog(
+            key: const Key('checkout_result_dialog'),
+            title: const Text('Venta registrada'),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Total: \$${response.totalClp}'),
+                  if (response.payments.length > 1) ...[
+                    Text(
+                      paymentLines,
+                      key: const Key('checkout_result_payments'),
+                    ),
+                  ],
+                  if (response.changeClp > 0)
+                    Text('Vuelto: \$${response.changeClp}'),
+                  Text(
+                    'Fecha: ${formatChileDateTime(DateTime.parse(response.createdAt))}',
                   ),
+                  Text(
+                    'Boleta: ${DteStatus.displayLabelForApi(response.dteStatus)}',
+                  ),
+                  if (folioLine != null) Text(folioLine),
+                  Text(
+                    key: const Key('checkout_sale_id_label'),
+                    'Código de venta: ${response.saleId}',
+                  ),
+                  if (terminalVoucherRef != null &&
+                      terminalVoucherRef.isNotEmpty)
+                    Text(
+                      key: const Key('checkout_result_voucher'),
+                      'Comprobante del terminal: $terminalVoucherRef',
+                    ),
+                  if (response.lowStockAlertsAfterSale.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      'Stock bajo tras esta venta:',
+                      style: Theme.of(ctx).textTheme.titleSmall,
+                    ),
+                    ...response.lowStockAlertsAfterSale.map(
+                      (a) => Text(
+                        key: Key('checkout_low_stock_alert_${a.productId}'),
+                        '· ${a.name}: quedan ${a.stock} (umbral ${a.lowStockThreshold})',
+                      ),
+                    ),
+                  ],
+                  if (canSendBoleta) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      key: const Key('checkout_boleta_delivery_section'),
+                      'Enviar boleta al cliente',
+                      style: Theme.of(ctx).textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        ChoiceChip(
+                          key: const Key('checkout_boleta_channel_correo'),
+                          label: const Text('Correo'),
+                          selected:
+                              boletaChannel == BoletaDeliveryChannel.correo,
+                          onSelected: boletaSending
+                              ? null
+                              : (selected) {
+                                  if (!selected) return;
+                                  setState(
+                                    () => boletaChannel =
+                                        BoletaDeliveryChannel.correo,
+                                  );
+                                },
+                        ),
+                        ChoiceChip(
+                          key: const Key('checkout_boleta_channel_whatsapp'),
+                          label: const Text('WhatsApp'),
+                          selected:
+                              boletaChannel == BoletaDeliveryChannel.whatsapp,
+                          onSelected: boletaSending
+                              ? null
+                              : (selected) {
+                                  if (!selected) return;
+                                  setState(
+                                    () => boletaChannel =
+                                        BoletaDeliveryChannel.whatsapp,
+                                  );
+                                },
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      key: const Key('checkout_boleta_destination'),
+                      controller: boletaDestinationController,
+                      enabled: !boletaSending,
+                      keyboardType:
+                          boletaChannel == BoletaDeliveryChannel.correo
+                          ? TextInputType.emailAddress
+                          : TextInputType.phone,
+                      decoration: InputDecoration(
+                        labelText: boletaChannel == BoletaDeliveryChannel.correo
+                            ? 'Correo electrónico'
+                            : 'Teléfono WhatsApp',
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            actions: [
+              if (printEnabled)
+                TextButton(
+                  key: const Key('checkout_reprint_receipt_button'),
+                  onPressed: boletaSending
+                      ? null
+                      : () async {
+                          await _printReceipt(
+                            response.saleId,
+                            snackContext: ctx,
+                          );
+                        },
+                  child: const Text('Reimprimir ticket'),
                 ),
-              );
-            },
-            child: const Text('Copiar código'),
+              if (canSendBoleta)
+                TextButton(
+                  key: const Key('checkout_boleta_send_button'),
+                  onPressed: boletaSending
+                      ? null
+                      : () async {
+                          setState(() => boletaSending = true);
+                          final result = await widget.composition.saleService
+                              .sendBoletaDelivery(
+                                widget.composition.requireStoreId,
+                                response.saleId,
+                                SendBoletaDeliveryRequest(
+                                  channel: boletaChannel.apiValue,
+                                  destination: boletaDestinationController.text,
+                                ),
+                              );
+                          if (!ctx.mounted) return;
+                          setState(() => boletaSending = false);
+                          switch (result) {
+                            case ApiSuccess<SendBoletaDeliveryResponse>():
+                              ScaffoldMessenger.of(ctx).showSnackBar(
+                                const SnackBar(
+                                  key: Key('checkout_boleta_sent_snackbar'),
+                                  content: Text(
+                                    'Boleta enviada al cliente (registro interno).',
+                                  ),
+                                ),
+                              );
+                            case ApiFailure<SendBoletaDeliveryResponse>(
+                              error: final e,
+                            ):
+                              if (handleApiFailure(
+                                ctx,
+                                widget.composition,
+                                e,
+                              )) {
+                                return;
+                              }
+                              ScaffoldMessenger.of(ctx).showSnackBar(
+                                SnackBar(content: Text(e.message)),
+                              );
+                          }
+                        },
+                  child: const Text('Enviar boleta'),
+                ),
+              TextButton(
+                key: const Key('checkout_copy_sale_id_button'),
+                onPressed: boletaSending
+                    ? null
+                    : () async {
+                        await Clipboard.setData(
+                          ClipboardData(text: response.saleId),
+                        );
+                        if (!ctx.mounted) return;
+                        ScaffoldMessenger.of(ctx).showSnackBar(
+                          const SnackBar(
+                            key: Key('checkout_sale_id_copied_snackbar'),
+                            content: Text(
+                              'Código de venta copiado al portapapeles.',
+                            ),
+                          ),
+                        );
+                      },
+                child: const Text('Copiar código'),
+              ),
+              TextButton(
+                onPressed: boletaSending ? null : () => Navigator.of(ctx).pop(),
+                child: const Text('Listo'),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Listo'),
-          ),
-        ],
-      ),
-    );
+        ),
+      );
+    } finally {
+      boletaDestinationController.dispose();
+    }
 
     final created = await widget.composition.saleService.createCart(
       widget.composition.requireStoreId,
@@ -647,9 +780,8 @@ class _SaleScreenState extends State<SaleScreen> {
     if (!mounted) return;
     switch (result) {
       case ApiSuccess<CartResponse>():
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Carro en espera.')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Carro en espera.')));
         final created = await widget.composition.saleService.createCart(
           widget.composition.requireStoreId,
         );
@@ -663,9 +795,8 @@ class _SaleScreenState extends State<SaleScreen> {
         }
       case ApiFailure<CartResponse>(error: final err):
         if (handleApiFailure(context, widget.composition, err)) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(err.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(err.message)));
     }
   }
 
@@ -677,9 +808,8 @@ class _SaleScreenState extends State<SaleScreen> {
     switch (result) {
       case ApiFailure<ListHeldCartsResponse>(error: final err):
         if (handleApiFailure(context, widget.composition, err)) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(err.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(err.message)));
         return;
       case ApiSuccess<ListHeldCartsResponse>(data: final data):
         if (data.items.isEmpty) {
@@ -731,9 +861,8 @@ class _SaleScreenState extends State<SaleScreen> {
             });
           case ApiFailure<CartResponse>(error: final err):
             if (handleApiFailure(context, widget.composition, err)) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(err.message)),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(err.message)));
         }
     }
   }
@@ -872,7 +1001,8 @@ class _SaleScreenState extends State<SaleScreen> {
                     itemBuilder: (context, index) {
                       final p = _searchResults[index];
                       final isLow = _lowStockProductIds.contains(p.id);
-                      final showPhoto = p.photoLocalPath != null &&
+                      final showPhoto =
+                          p.photoLocalPath != null &&
                           p.photoLocalPath!.isNotEmpty;
                       return ListTile(
                         key: Key('product_tile_${p.id}'),

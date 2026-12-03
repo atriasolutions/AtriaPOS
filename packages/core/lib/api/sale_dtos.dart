@@ -397,3 +397,23 @@ class RegisterProductExchangeResponse {
   final int newProductStock;
   final String? creditNoteId;
 }
+
+class SendBoletaDeliveryRequest {
+  const SendBoletaDeliveryRequest({
+    required this.channel,
+    required this.destination,
+  });
+
+  final String channel;
+  final String destination;
+}
+
+class SendBoletaDeliveryResponse {
+  const SendBoletaDeliveryResponse({
+    required this.channel,
+    required this.destination,
+  });
+
+  final String channel;
+  final String destination;
+}

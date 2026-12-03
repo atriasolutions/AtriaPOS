@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-247: RF-052 `SendSaleBoleta` + UI post-cobro, `BoletaDeliveryPort` stub, DEC-085; SC-247-*.
 - SLICE-246: `SaleEmittedComplementPort`, stub NoOp/recording, DEC-084; SC-246-*.
 - SLICE-245: Runbook activación cert SII en tienda post-R10; SC-245-OPS.
 - SLICE-244: Gateway replay en adapters CI + runbook `r3-dte-gateway-modos.md`; SC-244-*.

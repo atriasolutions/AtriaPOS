@@ -9,6 +9,7 @@ export 'stock_receipt_ref_policy.dart';
 export 'certificate_info.dart';
 export 'certificate_status.dart';
 export 'auth_session.dart';
+export 'boleta_delivery_channel.dart';
 export 'chile_datetime_format.dart';
 export 'cart.dart';
 export 'hold_cart_policy.dart';

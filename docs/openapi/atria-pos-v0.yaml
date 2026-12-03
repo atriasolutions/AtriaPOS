@@ -1243,6 +1243,26 @@ paths:
           description: NO_ENCONTRADO
         '409':
           description: CONFLICTO
+  /v0/stores/{storeId}/sales/{saleId}/boleta-delivery:
+    post:
+      tags: [API-002]
+      operationId: post_v0_stores__storeId__sales__saleId__boleta_delivery
+      summary: Ver doc 07 — `POST /v0/stores/{storeId}/sales/{saleId}/boleta-delivery`
+      responses:
+        '200':
+          description: Respuesta exitosa (shape en doc 07)
+        '400':
+          description: VALIDACION
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: NO_AUTORIZADO
+        '403':
+          description: PROHIBIDO o TURNO_CERRADO
+        '404':
+          description: NO_ENCONTRADO
   /v0/stores/{storeId}/sales/{saleId}/void:
     post:
       tags: [API-002]
