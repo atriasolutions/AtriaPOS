@@ -34,9 +34,9 @@ Referencia automatizada: `apps/pos_app/test/sale_flow_e2e_test.dart` (SC-060-01)
 
 Índice legacy: [`ble-piloto-indice.md`](ble-piloto-indice.md). Solo si el negocio exige BLE además de companion LAN.
 
-## 5. Piloto certificación SII (fuera R10)
+## 5. Piloto certificación SII (programa R13)
 
-Índice: [`sii-piloto-indice.md`](sii-piloto-indice.md). **Activación en caja:** [`r3-activacion-cert-tienda.md`](r3-activacion-cert-tienda.md) (SLICE-245). **Producción fiscal** solo con evidencia SII **CERRADO**.
+Índice maestro: [`r13-piloto-sii-cert-indice.md`](r13-piloto-sii-cert-indice.md). Atajos: [`sii-piloto-indice.md`](sii-piloto-indice.md). **Activación en caja:** [`r3-activacion-cert-tienda.md`](r3-activacion-cert-tienda.md). **Producción SII** fuera de DEC-086.
 
 ## 6. Periféricos ticket / HID (opcional slice 227)
 

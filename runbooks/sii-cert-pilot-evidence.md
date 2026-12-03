@@ -13,6 +13,11 @@ Completar en dispositivo piloto con certificación real (no commitear capturas c
 
 Estado actual: **CERRADO** (SLICE-37, 2026-11-19)
 
+### Ciclo R13 (SLICE-251)
+
+Plantilla operativa actualizada en [`r13-piloto-campo-evidencia.md`](r13-piloto-campo-evidencia.md).  
+No duplicar folios aquí; este archivo conserva evidencia histórica SLICE-37.
+
 ## Pre-vuelo
 
 | Ítem | Hecho |

@@ -29,9 +29,9 @@ flowchart LR
 | # | Slice | Capa | Entregable | DEC / RF | DoD |
 |---|-------|------|------------|----------|-----|
 | 249 | SLICE-249 | Docs | Gate + DEC-086 + filas 249–254 | DEC-086 | SC-249-DOC ✅ |
-| 250 | SLICE-250 | Ops | Índice unificado piloto cert | DEC-086 | SC-250-OPS |
-| 251 | SLICE-251 | Ops | Plantilla evidencia R13 | RF-003 | SC-251-OPS |
-| 252 | SLICE-252 | Docs | Guía jornada supervisor cert | RF-051, RF-052 | SC-252-DOC |
+| 250 | SLICE-250 | Ops | Índice unificado piloto cert | DEC-086 | SC-250-OPS ✅ |
+| 251 | SLICE-251 | Ops | Plantilla evidencia R13 | RF-003 | SC-251-OPS ✅ |
+| 252 | SLICE-252 | Docs | Guía jornada supervisor cert | RF-051, RF-052 | SC-252-DOC ✅ |
 | 253 | SLICE-253 | Ops | Piloto campo (manual) | — | SC-253-PILOT |
 | 254 | SLICE-254 | Docs | Cierre gate R13 | — | SC-254-DOC |
 

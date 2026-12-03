@@ -1,12 +1,14 @@
 # Índice — piloto certificación SII (SC-080-03)
 
+**Programa vigente (post-R3):** [`r13-piloto-sii-cert-indice.md`](r13-piloto-sii-cert-indice.md) (gate R13, DEC-086).
+
 Ruta tienda piloto (maestro): [`tienda-piloto-indice.md`](tienda-piloto-indice.md).
 
 Guía operativa para Fase B en ambiente **certificación** (no producción). No incluir secretos ni capturas con datos sensibles en el repositorio.
 
 ## Orden recomendado
 
-**Tienda post-R10:** checklist operativo [`r3-activacion-cert-tienda.md`](r3-activacion-cert-tienda.md) (SLICE-245).
+**Tienda post-R10 / post-R3:** usar índice R13 arriba; checklist [`r3-activacion-cert-tienda.md`](r3-activacion-cert-tienda.md) (SLICE-245).
 
 1. **Gate 0 — autorización cliente**  
    Completar [`docs/gate0-slice8b-piloto.md`](../docs/gate0-slice8b-piloto.md) antes de `SII_GATEWAY=live`.

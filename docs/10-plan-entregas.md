@@ -293,9 +293,9 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 247 | SLICE-247 | Core/POS | RF-052 envío boleta | RF-052 | SC-247-* ✅ |
 | 248 | SLICE-248 | Docs | Cierre gate R3 | DEC-082 | SC-248-DOC ✅ |
 | 249 | SLICE-249 | Docs | Gate R13 piloto SII cert + DEC-086 | DEC-086 | SC-249-DOC ✅ |
-| 250 | SLICE-250 | Ops | Índice unificado piloto cert | DEC-086 | SC-250-OPS |
-| 251 | SLICE-251 | Ops | Plantilla evidencia R13 | RF-003 | SC-251-OPS |
-| 252 | SLICE-252 | Docs | Guía jornada supervisor cert | RF-051, RF-052 | SC-252-DOC |
+| 250 | SLICE-250 | Ops | Índice unificado piloto cert | DEC-086 | SC-250-OPS ✅ |
+| 251 | SLICE-251 | Ops | Plantilla evidencia R13 | RF-003 | SC-251-OPS ✅ |
+| 252 | SLICE-252 | Docs | Guía jornada supervisor cert | RF-051, RF-052 | SC-252-DOC ✅ |
 | 253 | SLICE-253 | Ops | Piloto campo cert (manual) | — | SC-253-PILOT |
 | 254 | SLICE-254 | Docs | Cierre gate R13 | DEC-086 | SC-254-DOC |
 

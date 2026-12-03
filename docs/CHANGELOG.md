@@ -6,6 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-252: Guía jornada supervisor cert R13; SC-252-DOC.
+- SLICE-251: Plantilla evidencia `r13-piloto-campo-evidencia`; SC-251-OPS.
+- SLICE-250: Índice unificado `r13-piloto-sii-cert-indice`; SC-250-OPS.
 - SLICE-249: Gate R13 piloto SII cert — DEC-086, `38-plan`/`38-gate`, filas 249–254 doc 10; SC-249-DOC.
 - SLICE-248: Cierre gate R3 — `37-gate-r3.md`, plan 21 y doc 33 actualizados; SC-248-DOC.
 - SLICE-247: RF-052 `SendSaleBoleta` + UI post-cobro, `BoletaDeliveryPort` stub, DEC-085; SC-247-*.
