@@ -1,6 +1,6 @@
 # 40 — Gate preparación R15 (SII producción)
 
-**Estado:** **Cerrado** (prep SLICE-261 ✅; gate [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md) se abre en SLICE-262).  
+**Estado:** **Cerrado** (prep SLICE-261 ✅; gate [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md) **abierto** SLICE-262).  
 **Prerrequisito:** R3 ✅; R13 ✅; R14 ✅.  
 **Plan madre:** [`40-esbozo-revision-r15.md`](40-esbozo-revision-r15.md).
 

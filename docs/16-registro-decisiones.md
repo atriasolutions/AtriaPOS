@@ -93,6 +93,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-087 | P0 | Gate prep R14 complementos (puertos, sin Kora DTE) | ✅ | [ADR](decisiones/DEC-087-gate-prep-r14-complementos.md) | SLICE-255 |
 | DEC-088 | P0 | Frontera R14: adaptadores file/http, SaleEmitted | ✅ | [ADR](decisiones/DEC-088-r14-complementos-frontera.md) | SLICE-256 |
 | DEC-089 | P0 | Gate prep R15 SII producción (sin prod en CI) | ✅ | [ADR](decisiones/DEC-089-gate-prep-r15-sii-produccion.md) | SLICE-261 |
+| DEC-090 | P0 | Frontera R15: SII prod tienda, sin prod en CI | ✅ | [ADR](decisiones/DEC-090-r15-sii-produccion-frontera.md) | SLICE-262 |
 
 ---
 

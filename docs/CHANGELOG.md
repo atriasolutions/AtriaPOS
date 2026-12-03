@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-262: Apertura gate R15 — DEC-090, `40-gate-r15-sii-produccion`, plan 40; SC-262-DOC.
 - SLICE-261: Gate prep R15 SII producción — DEC-089, plan/gate 40, filas 261–267 doc 10; SC-261-DOC.
 - SLICE-260: Cierre gate R14 complementos; SC-260-DOC.
 - SLICE-259: Runbooks activación complementos R14 en tienda; SC-259-OPS.

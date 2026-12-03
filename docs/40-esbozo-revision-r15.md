@@ -1,6 +1,6 @@
 # 40 — Esbozo revisión R15 · Emisión SII producción
 
-**Estado:** **prep abierto** — SLICE-261 (DEC-089); implementación tras gate 40 (SLICE-262+).  
+**Estado:** **gate abierto** — DEC-089 (261) + DEC-090 (262); operación 263–267.  
 **Prerrequisito:** R3 ✅; R13 piloto cert ✅; R14 complementos ✅.  
 **Backlog:** C-3 doc [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md).
 
@@ -27,13 +27,13 @@ Planificar la **activación controlada** de folios y emisión DTE en ambiente **
 
 | Área | Notas |
 |------|--------|
-| `SII_AMBIENTE=prod` | Solo tienda con Gate 0 y DEC-090 |
+| `SII_AMBIENTE=prod` | DEC-090; solo tienda con Gate 0 |
 | CAF producción | Filesystem; nunca en git |
 | Rollback a cert/fake | Paridad con R13 |
 | Evidencia primer folio prod | Plantilla local; sin PII en repo |
 | Cola DTE en prod | Misma semántica DEC-083; observabilidad ops |
 
-## Exclusiones hasta DEC-090 (SLICE-262)
+## Exclusiones vigentes (DEC-090)
 
 - Código que fuerce prod en tests CI.
 - Cambios de contrato API-00x sin ADR.
@@ -41,10 +41,10 @@ Planificar la **activación controlada** de folios y emisión DTE en ambiente **
 
 ## Próximo paso
 
-**SLICE-262** — plan autorizado, DEC-090 frontera y apertura [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md).
+**SLICE-263** — índice runbooks producción. Gate: [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md).
 
 ## Referencias
 
 - Prep: [`40-gate-r15-prep.md`](40-gate-r15-prep.md)  
-- Plan borrador: [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md)  
+- Plan: [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md)  
 - Activación cert: [`../runbooks/r3-activacion-cert-tienda.md`](../runbooks/r3-activacion-cert-tienda.md)

@@ -40,7 +40,7 @@ Cerrar el piloto **emisión certificación SII** con evidencia y rollback, sin a
 
 ## Próximo programa sugerido
 
-1. **SII producción** solo con DEC nueva y gate dedicado (no extender R13).  
+1. **SII producción** — programa R15 [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md) (DEC-089/090; no extender R13).  
 2. Adaptador real **BoletaDeliveryPort** (post DEC-085) si negocio lo pide.  
 3. Backlog marco [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md) — nuevo gate con filas doc 10.
 
