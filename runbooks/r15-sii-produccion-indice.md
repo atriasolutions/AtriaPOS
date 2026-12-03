@@ -15,7 +15,7 @@
 | 3 | Repasar modos gateway | [`r3-dte-gateway-modos.md`](r3-dte-gateway-modos.md) |
 | 4 | Backup SQLite antes de cambio ambiente | [`r10-jornada-piloto.md`](r10-jornada-piloto.md) § backup |
 | 5 | Artefactos **producción** locales | CAF tipo 39 prod + `.pfx` vigente (fuera repo); ver [`sii-cert.md`](sii-cert.md) Fase B adaptada a prod |
-| 6 | Checklist activación (detalle) | **SLICE-265** — `r15-jornada-supervisor-prod.md` (pendiente) |
+| 6 | Jornada supervisor prod | [`r15-jornada-supervisor-prod.md`](r15-jornada-supervisor-prod.md) |
 | 7 | Registrar evidencia R15 | [`r15-piloto-campo-evidencia.md`](r15-piloto-campo-evidencia.md) |
 | 8 | Complementos opcionales post-venta | [`r14-complementos-tienda-indice.md`](r14-complementos-tienda-indice.md) |
 

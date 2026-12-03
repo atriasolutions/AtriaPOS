@@ -1,7 +1,7 @@
 # Evidencia — Piloto R15 producción SII
 
 **Slice:** 266 (cierre campo) · **DEC-090** · **Plantilla:** SLICE-264  
-**Índice:** [`r15-sii-produccion-indice.md`](r15-sii-produccion-indice.md) · **Jornada:** `r15-jornada-supervisor-prod.md` (SLICE-265)
+**Índice:** [`r15-sii-produccion-indice.md`](r15-sii-produccion-indice.md) · **Jornada:** [`r15-jornada-supervisor-prod.md`](r15-jornada-supervisor-prod.md)
 
 ## Estado
 
