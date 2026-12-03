@@ -89,6 +89,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-083 | P1 | Auto-retry cola DTE (resume + debounce 2 min) | ✅ | [ADR](decisiones/DEC-083-dte-auto-retry.md) | SLICE-243 |
 | DEC-084 | P1 | Evento complemento venta emitida (NoOp default) | ✅ | [ADR](decisiones/DEC-084-complement-venta-emitida.md) | SLICE-246 |
 | DEC-085 | P1 | RF-052 BoletaDeliveryPort stub (sin SMTP/WA) | ✅ | [ADR](decisiones/DEC-085-boleta-delivery-stub.md) | SLICE-247 |
+| DEC-086 | P0 | Piloto SII cert R13 (no prod, sin secretos en repo) | ✅ | [ADR](decisiones/DEC-086-piloto-sii-cert.md) | SLICE-249 |
 
 ---
 

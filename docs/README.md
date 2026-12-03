@@ -48,6 +48,7 @@
 | — | [Plan fiscal R3](21-plan-revision-3.md) | Slices 242–248 ✅ cerrado; **no** es el doc 21 Bloque A |
 | 36 | [Gate prep R3](36-gate-r3-prep.md) | Prep cerrado (241–242) |
 | 37 | [Gate R3 fiscal](37-gate-r3.md) | Programa emisión núcleo — **cerrado** |
+| 38 | [Piloto SII cert R13](38-plan-piloto-sii-cert.md) | Gate piloto certificación (`38-gate-piloto-sii-cert.md`, 249–254) |
 | 08b | [Esquema SQLite v1 borrador](08b-esquema-sqlite-v1.md) | DDL pendiente Gate 2 |
 | — | [ADRs](decisiones/README.md) | Plantilla decisiones |
 

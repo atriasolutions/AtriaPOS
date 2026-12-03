@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-249: Gate R13 piloto SII cert — DEC-086, `38-plan`/`38-gate`, filas 249–254 doc 10; SC-249-DOC.
 - SLICE-248: Cierre gate R3 — `37-gate-r3.md`, plan 21 y doc 33 actualizados; SC-248-DOC.
 - SLICE-247: RF-052 `SendSaleBoleta` + UI post-cobro, `BoletaDeliveryPort` stub, DEC-085; SC-247-*.
 - SLICE-246: `SaleEmittedComplementPort`, stub NoOp/recording, DEC-084; SC-246-*.

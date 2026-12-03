@@ -292,8 +292,14 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 246 | SLICE-246 | Adapters | ComplementPort venta emitida (stub Kora) | DEC-084 | SC-246-* ✅ |
 | 247 | SLICE-247 | Core/POS | RF-052 envío boleta | RF-052 | SC-247-* ✅ |
 | 248 | SLICE-248 | Docs | Cierre gate R3 | DEC-082 | SC-248-DOC ✅ |
+| 249 | SLICE-249 | Docs | Gate R13 piloto SII cert + DEC-086 | DEC-086 | SC-249-DOC ✅ |
+| 250 | SLICE-250 | Ops | Índice unificado piloto cert | DEC-086 | SC-250-OPS |
+| 251 | SLICE-251 | Ops | Plantilla evidencia R13 | RF-003 | SC-251-OPS |
+| 252 | SLICE-252 | Docs | Guía jornada supervisor cert | RF-051, RF-052 | SC-252-DOC |
+| 253 | SLICE-253 | Ops | Piloto campo cert (manual) | — | SC-253-PILOT |
+| 254 | SLICE-254 | Docs | Cierre gate R13 | DEC-086 | SC-254-DOC |
 
-Detalle R3: [`21-plan-revision-3.md`](21-plan-revision-3.md). Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Piloto R10: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md). R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.
+Detalle R3: [`21-plan-revision-3.md`](21-plan-revision-3.md). Piloto cert R13: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md). Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Piloto R10: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md). R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.
 
 ## Orden TDD sugerido (semana orientativa)
 

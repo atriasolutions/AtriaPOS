@@ -1,7 +1,7 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
 **Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
-**Cola abierta:** definir siguiente gate (doc 10 + DEC); mantener `ci-local` verde (A-2 ✅). Piloto SII **live** solo vía runbook, no nuevo slice sin DEC. **Companion:** SLICE-234 ✅.  
+**Cola abierta:** **R13 piloto SII cert** (249–254, gate [`38`](38-gate-piloto-sii-cert.md), DEC-086). Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** Transbank live, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -60,7 +60,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 |----|-----|------|
 | C-1 | RF-052 [S] boleta correo/WhatsApp | ✅ SLICE-247 stub DEC-085 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
-| C-3 | RF-003 / cola SII live | R3 núcleo ✅ 242–248; **live** = piloto tienda + runbook |
+| C-3 | RF-003 / cola SII live | R3 ✅; piloto cert **R13** slices 249–254 |
 
 No mezclar en el mismo gate: pinpad live, ticket térmico piloto (227 N/A).
 
@@ -79,9 +79,9 @@ flowchart TB
 
 ## Prioridad (post-R3)
 
-1. Mantener `ci-local` en verde (SLICE-240).  
-2. Piloto certificación / **SII_GATEWAY=live** en tienda (runbooks; sin secretos en repo).  
-3. Backlog marco sin RF fuera de 00/04 — nuevo programa con gate y DEC.
+1. Cerrar **R13** piloto cert (249–254).  
+2. Mantener `ci-local` en verde (SLICE-240).  
+3. Tras R13: producción SII solo con DEC nueva; resto backlog con gate en doc 10.
 
 ## Relación con WinPOS (caja + inventario)
 
@@ -92,4 +92,5 @@ Lo comparable **dentro del marco** es hold, reposición simple y kardex coherent
 - Plan R10 cerrado: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md)  
 - Plan R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md) · gate [`34-gate-r11.md`](34-gate-r11.md) · DEC-075  
 - Plan R12: [`35-esbozo-revision-r12.md`](35-esbozo-revision-r12.md) · gate [`35-gate-r12.md`](35-gate-r12.md) · DEC-077…080  
-- Plan R3: [`21-plan-revision-3.md`](21-plan-revision-3.md) · prep [`36-gate-r3-prep.md`](36-gate-r3-prep.md) · gate [`37-gate-r3.md`](37-gate-r3.md) · DEC-082  
+- Plan R3: [`21-plan-revision-3.md`](21-plan-revision-3.md) · gate [`37-gate-r3.md`](37-gate-r3.md) · DEC-082…085  
+- Piloto cert R13: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md) · gate [`38-gate-piloto-sii-cert.md`](38-gate-piloto-sii-cert.md) · DEC-086  
