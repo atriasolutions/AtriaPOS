@@ -41,7 +41,7 @@ Planificar la **activación controlada** de folios y emisión DTE en ambiente **
 
 ## Próximo paso
 
-**SLICE-264** — plantilla evidencia piloto prod. Índice: [`../runbooks/r15-sii-produccion-indice.md`](../runbooks/r15-sii-produccion-indice.md).
+**SLICE-265** — guía supervisor prod. Evidencia: [`../runbooks/r15-piloto-campo-evidencia.md`](../runbooks/r15-piloto-campo-evidencia.md).
 
 ## Referencias
 

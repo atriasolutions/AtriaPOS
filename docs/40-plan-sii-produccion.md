@@ -40,7 +40,7 @@ flowchart LR
 | 261 | SLICE-261 | Docs | Gate prep R15 + DEC-089 | DEC-089 | SC-261-DOC ✅ |
 | 262 | SLICE-262 | Docs | Plan R15 + apertura gate 40 | DEC-090 | SC-262-DOC ✅ |
 | 263 | SLICE-263 | Ops | Índice runbooks producción | DEC-090 | SC-263-OPS ✅ |
-| 264 | SLICE-264 | Ops | Plantilla evidencia R15 | RF-003 | SC-264-OPS |
+| 264 | SLICE-264 | Ops | Plantilla evidencia R15 | RF-003 | SC-264-OPS ✅ |
 | 265 | SLICE-265 | Docs | Guía jornada supervisor prod | RF-051 | SC-265-DOC |
 | 266 | SLICE-266 | Ops | Piloto campo prod (manual) | — | SC-266-PILOT |
 | 267 | SLICE-267 | Docs | Cierre gate R15 | — | SC-267-DOC |
@@ -66,6 +66,7 @@ flowchart LR
 | Tema | Archivo |
 |------|---------|
 | Índice producción R15 | [`runbooks/r15-sii-produccion-indice.md`](../runbooks/r15-sii-produccion-indice.md) |
+| Plantilla evidencia prod | [`runbooks/r15-piloto-campo-evidencia.md`](../runbooks/r15-piloto-campo-evidencia.md) |
 | Cert (prerrequisito) | [`runbooks/r13-piloto-sii-cert-indice.md`](../runbooks/r13-piloto-sii-cert-indice.md) |
 | Modos gateway | [`runbooks/r3-dte-gateway-modos.md`](../runbooks/r3-dte-gateway-modos.md) |
 

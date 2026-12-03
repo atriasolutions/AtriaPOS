@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-264: Plantilla `r15-piloto-campo-evidencia` (PREPARADO); SC-264-OPS.
 - SLICE-263: Índice `r15-sii-produccion-indice` + enlaces R13/sii-piloto/gateway; SC-263-OPS.
 - SLICE-262: Apertura gate R15 — DEC-090, `40-gate-r15-sii-produccion`, plan 40; SC-262-DOC.
 - SLICE-261: Gate prep R15 SII producción — DEC-089, plan/gate 40, filas 261–267 doc 10; SC-261-DOC.
