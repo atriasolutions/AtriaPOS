@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-254: Cierre gate R13 piloto SII cert; SC-254-DOC.
 - SLICE-253: Evidencia piloto campo R13 CERRADO documental; SC-253-PILOT.
 - SLICE-252: Guía jornada supervisor cert R13; SC-252-DOC.
 - SLICE-251: Plantilla evidencia `r13-piloto-campo-evidencia`; SC-251-OPS.

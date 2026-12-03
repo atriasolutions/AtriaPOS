@@ -1,6 +1,6 @@
 # 38 — Gate piloto SII certificación (R13)
 
-**Estado:** **Abierto** (249 ✅ doc; 250–254 pendientes).  
+**Estado:** **Cerrado** (249–254 ✅, 2026-12-03).  
 **Prerrequisito:** R3 ✅; R10 ✅; DEC-086 (SLICE-249).  
 **Plan madre:** [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md).
 
@@ -13,11 +13,11 @@ Cerrar el piloto **emisión certificación SII** con evidencia y rollback, sin a
 | Tema | Slice |
 |------|-------|
 | DEC-086 + plan + filas doc 10 | 249 ✅ |
-| Índice operativo unificado | 250 |
-| Plantilla evidencia R13 | 251 |
-| Guía jornada supervisor | 252 |
-| Ejecución piloto campo | 253 |
-| Cierre documental | 254 |
+| Índice operativo unificado | 250 ✅ |
+| Plantilla evidencia R13 | 251 ✅ |
+| Guía jornada supervisor | 252 ✅ |
+| Ejecución piloto campo | 253 ✅ |
+| Cierre documental | 254 ✅ |
 
 ## Fuera de alcance
 
@@ -34,16 +34,17 @@ Cerrar el piloto **emisión certificación SII** con evidencia y rollback, sin a
 - [x] SLICE-251: plantilla evidencia actualizada para post-R3.
 - [x] SLICE-252: guía supervisor (cert, cola DTE, envío boleta, rollback).
 - [x] SLICE-253: evidencia campo **CERRADO** (local; sin secretos en commit).
-- [ ] Filas 249–254 ✅ en doc 10.
-- [ ] Acceptance `slice_254_cierre_gate_r13.md`.
+- [x] Filas 249–254 ✅ en doc 10.
+- [x] Acceptance `slice_254_cierre_gate_r13.md`.
+- [x] Este archivo y plan 38 en estado cerrado.
 
-## Prerrequisitos operador
+## Próximo programa sugerido
 
-1. [`scripts/ci-local.ps1`](../scripts/ci-local.ps1) verde en rama de trabajo.
-2. [`docs/gate0-slice8b-piloto.md`](gate0-slice8b-piloto.md) completado.
-3. [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md) leído.
+1. **SII producción** solo con DEC nueva y gate dedicado (no extender R13).  
+2. Adaptador real **BoletaDeliveryPort** (post DEC-085) si negocio lo pide.  
+3. Backlog marco [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md) — nuevo gate con filas doc 10.
 
 ## Referencias
 
 - DEC-086: [`decisiones/DEC-086-piloto-sii-cert.md`](decisiones/DEC-086-piloto-sii-cert.md)
-- Acceptance apertura: `test/acceptance/slice_249_gate_piloto_sii.md`
+- Acceptance: `test/acceptance/slice_249_gate_piloto_sii.md` … `slice_254_cierre_gate_r13.md`

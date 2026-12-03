@@ -1,7 +1,8 @@
 # 33 — Backlog núcleo dentro del marco Atria
 
 **Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
-**Cola abierta:** **R13 piloto SII cert** (249–254, gate [`38`](38-gate-piloto-sii-cert.md), DEC-086). Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
+**Estado R13:** **cerrado** (249–254 ✅, gate [`38`](38-gate-piloto-sii-cert.md), DEC-086).  
+**Cola abierta:** definir siguiente gate (doc 10 + DEC); mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** Transbank live, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -60,7 +61,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 |----|-----|------|
 | C-1 | RF-052 [S] boleta correo/WhatsApp | ✅ SLICE-247 stub DEC-085 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
-| C-3 | RF-003 / cola SII live | R3 ✅; piloto cert **R13** slices 249–254 |
+| C-3 | RF-003 / cola SII live | R3 ✅; piloto cert R13 ✅; **producción SII** → DEC nueva |
 
 No mezclar en el mismo gate: pinpad live, ticket térmico piloto (227 N/A).
 
@@ -77,11 +78,11 @@ flowchart TB
   marco -.-> out
 ```
 
-## Prioridad (post-R3)
+## Prioridad (post-R13)
 
-1. Cerrar **R13** piloto cert (249–254).  
-2. Mantener `ci-local` en verde (SLICE-240).  
-3. Tras R13: producción SII solo con DEC nueva; resto backlog con gate en doc 10.
+1. Mantener `ci-local` en verde (SLICE-240).  
+2. Jornada **live** en tienda repetible con [`r13-piloto-sii-cert-indice.md`](../runbooks/r13-piloto-sii-cert-indice.md) (sin secretos en repo).  
+3. SII **producción** o complementos reales solo con nuevo gate y DEC en doc 10.
 
 ## Relación con WinPOS (caja + inventario)
 

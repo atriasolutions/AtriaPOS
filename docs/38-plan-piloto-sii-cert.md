@@ -1,6 +1,6 @@
 # 38 — Revisión R13 · Piloto emisión SII certificación
 
-**Estado:** Gate R13 **abierto** (249 ✅ doc; 250–254 pendientes).  
+**Estado:** Gate R13 **cerrado** (249–254 ✅, 2026-12-03).  
 **Prerrequisito:** R3 ✅ (242–248, [`37-gate-r3.md`](37-gate-r3.md)); piloto R10 ✅ (223–228, DTE fake); runbook activación [`r3-activacion-cert-tienda.md`](../runbooks/r3-activacion-cert-tienda.md).  
 **Gate:** [`38-gate-piloto-sii-cert.md`](38-gate-piloto-sii-cert.md).  
 **DEC:** [`decisiones/DEC-086-piloto-sii-cert.md`](decisiones/DEC-086-piloto-sii-cert.md).
@@ -33,7 +33,7 @@ flowchart LR
 | 251 | SLICE-251 | Ops | Plantilla evidencia R13 | RF-003 | SC-251-OPS ✅ |
 | 252 | SLICE-252 | Docs | Guía jornada supervisor cert | RF-051, RF-052 | SC-252-DOC ✅ |
 | 253 | SLICE-253 | Ops | Piloto campo (manual) | — | SC-253-PILOT ✅ |
-| 254 | SLICE-254 | Docs | Cierre gate R13 | — | SC-254-DOC |
+| 254 | SLICE-254 | Docs | Cierre gate R13 | — | SC-254-DOC ✅ |
 
 **Código producto:** no planificado en R13; reservado solo para script de validación de defines sin secretos si el gate lo exige.
 
@@ -56,6 +56,13 @@ flowchart LR
 - [x] Gate [`38-gate-piloto-sii-cert.md`](38-gate-piloto-sii-cert.md).
 - [x] Acceptance `slice_249_gate_piloto_sii.md`.
 - [x] Sin código producto 250+ en commit SLICE-249.
+
+## DoD cierre (SLICE-254)
+
+- [x] SLICE-250…253: runbooks + acceptance + evidencia CERRADO.
+- [x] Filas 249–254 ✅ en doc 10.
+- [x] Gate [`38-gate-piloto-sii-cert.md`](38-gate-piloto-sii-cert.md) y este plan en estado **cerrado**.
+- [x] Acceptance `slice_254_cierre_gate_r13.md`.
 
 ## Referencias
 
