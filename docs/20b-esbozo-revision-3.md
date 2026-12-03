@@ -41,4 +41,4 @@ Integrar la **emisión de boletas hacia el SII** como canal **Kora**, complement
 
 ## Próximo paso
 
-Operación / piloto: activación **live** según runbooks SII; próximo programa vía doc 33 y nuevo gate con DEC (sin ampliar R3 en caliente).
+**Producción SII:** programa R15 — [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md) (prep DEC-089, SLICE-261); sin ampliar R3 en caliente. Certificación: runbooks R13.
