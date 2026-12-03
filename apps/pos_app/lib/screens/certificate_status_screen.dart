@@ -135,7 +135,9 @@ class _CertificateStatusScreenState extends State<CertificateStatusScreen> {
                 key: const Key('certificate_pilot_guide'),
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const [
-                  Text('1. Revisar runbook de piloto en documentación interna.'),
+                  Text(
+                    '1. Revisar runbook R3 activación cert en tienda (post-R10).',
+                  ),
                   Text('2. Configurar certificado según runbook SII del equipo.'),
                   Text('3. Registrar una venta de prueba con estado Emitida.'),
                   Text(

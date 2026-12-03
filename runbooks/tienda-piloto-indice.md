@@ -36,7 +36,7 @@ Referencia automatizada: `apps/pos_app/test/sale_flow_e2e_test.dart` (SC-060-01)
 
 ## 5. Piloto certificación SII (fuera R10)
 
-Índice: [`sii-piloto-indice.md`](sii-piloto-indice.md). **Producción fiscal** solo con evidencia SII **CERRADO**.
+Índice: [`sii-piloto-indice.md`](sii-piloto-indice.md). **Activación en caja:** [`r3-activacion-cert-tienda.md`](r3-activacion-cert-tienda.md) (SLICE-245). **Producción fiscal** solo con evidencia SII **CERRADO**.
 
 ## 6. Periféricos ticket / HID (opcional slice 227)
 

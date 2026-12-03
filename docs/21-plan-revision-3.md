@@ -29,7 +29,7 @@ Certificados o contraseñas en git; ERP; Transbank live; emisor Kora obligatorio
 | 242 | SLICE-242 | Docs | Plan R3 + apertura gate | DEC-082 | SC-242-DOC ✅ |
 | 243 | SLICE-243 | Core/POS | Cola DTE: reintentos, estados, UI supervisor | RF-051 | SC-243-* ✅ |
 | 244 | SLICE-244 | Adapters | Gateway `replay` en tests/CI; doc `SII_GATEWAY` tienda | RF-050, DEC-020 | SC-244-* ✅ |
-| 245 | SLICE-245 | Ops | Runbook activación cert en tienda post-R10 | RF-003 | SC-245-OPS |
+| 245 | SLICE-245 | Ops | Runbook activación cert en tienda post-R10 | RF-003 | SC-245-OPS ✅ |
 | 246 | SLICE-246 | Adapters | Evento venta emitida vía `ComplementPort` (stub Kora) | doc 14 | SC-246-* (`complement`) |
 | 247 | SLICE-247 | Core/POS | RF-052 envío boleta | RF-052 | SC-247-* |
 | 248 | SLICE-248 | Docs | Cierre gate R3 | — | SC-248-DOC |
@@ -61,7 +61,7 @@ flowchart LR
 | Evidencia piloto | [`runbooks/sii-cert-pilot-evidence.md`](../runbooks/sii-cert-pilot-evidence.md) |
 | Piloto tienda R10 | [`runbooks/tienda-piloto-indice.md`](../runbooks/tienda-piloto-indice.md) |
 
-SLICE-245 ampliará el procedimiento de activación en tienda (sin secretos en repo).
+Activación en tienda: [`runbooks/r3-activacion-cert-tienda.md`](../runbooks/r3-activacion-cert-tienda.md).
 
 ## DoD apertura (SLICE-242)
 

@@ -6,6 +6,8 @@ Guía operativa para Fase B en ambiente **certificación** (no producción). No 
 
 ## Orden recomendado
 
+**Tienda post-R10:** checklist operativo [`r3-activacion-cert-tienda.md`](r3-activacion-cert-tienda.md) (SLICE-245).
+
 1. **Gate 0 — autorización cliente**  
    Completar [`docs/gate0-slice8b-piloto.md`](../docs/gate0-slice8b-piloto.md) antes de `SII_GATEWAY=live`.
 

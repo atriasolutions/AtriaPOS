@@ -20,7 +20,7 @@ flutter run -d windows
 # Simular emisión con cert válido (desarrollo)
 flutter run -d windows --dart-define=SII_GATEWAY=replay --dart-define=SII_REPLAY_SCENARIO=success
 
-# Certificación SII (solo tras gate0 + runbook sii-piloto)
+# Certificación SII (checklist tienda: runbooks/r3-activacion-cert-tienda.md)
 flutter run -d windows --dart-define=SII_GATEWAY=live --dart-define=SII_AMBIENTE=cert ...
 ```
 
