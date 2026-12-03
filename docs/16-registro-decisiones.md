@@ -82,6 +82,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-075 | P1 | R11 hold / reposición / void+lote (una tienda) | ✅ | [R11 caja](decisiones/DEC-075-r11-caja-inventario.md) | SLICE-229 |
 | DEC-077 | P1 | PLU corto por tienda | ✅ | [ADR](decisiones/DEC-077-plu-corto.md) | SLICE-235 |
 | DEC-078 | P1 | Margen por producto (fórmula y visibilidad costo) | ✅ | [ADR](decisiones/DEC-078-margen-producto.md) | SLICE-236 |
+| DEC-079 | P1 | Clientes habituales factura (lista en cobro) | ✅ | [ADR](decisiones/DEC-079-clientes-habituales-factura.md) | SLICE-237 |
 
 ---
 

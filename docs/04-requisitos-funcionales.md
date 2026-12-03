@@ -352,6 +352,12 @@ Borrador de ingreso o conteo por códigos antes de confirmar stock.
 - Dado factura sin receptor o RUT inválido, entonces `VALIDACION`.
 - Dado plantilla sin factura, entonces `VALIDACION` al elegir factura.
 
+### RF-097 ext. [S] Clientes habituales factura (SLICE-237, R12, DEC-079)
+
+- Dado cajero en cobro con factura, cuando hay receptores guardados en la tienda, entonces puede elegir uno desde lista (sin pantalla admin) y completar el formulario.
+- Sin clientes guardados: solo ingreso manual / autocompletar por RUT al salir del campo.
+- Sin saldo, loyalty ni historial de compras; solo datos de receptor persistidos.
+
 ### RF-098 [M] Companion web LAN (SLICE-95–105, DEC-056…058)
 
 - Dado POS con servidor LAN activo, cuando supervisor muestra QR de flujo (vender/ingreso/conteo), entonces el código permite emparejar un dispositivo.

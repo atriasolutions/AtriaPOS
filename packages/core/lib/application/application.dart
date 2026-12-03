@@ -98,6 +98,7 @@ export 'in_memory_collaborator_repository.dart';
 export 'ports/collaborator_repository.dart';
 export 'ports/invoice_customer_repository.dart';
 export 'in_memory_invoice_customer_repository.dart';
+export 'list_invoice_customers.dart';
 export 'create_cart.dart';
 export 'get_open_shift.dart';
 export 'create_product.dart';

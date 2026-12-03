@@ -64,6 +64,9 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
   bool _combinedUseTerminal = false;
   PaymentMethod _terminalCardHint = PaymentMethod.debito;
   final _cashReceivedController = TextEditingController();
+  List<InvoiceCustomerItemResponse> _savedInvoiceCustomers = const [];
+  bool _loadingInvoiceCustomers = false;
+  String? _selectedSavedCustomerRut;
 
   @override
   void initState() {
@@ -88,6 +91,52 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
         unawaited(_lookupCustomer());
       }
     });
+  }
+
+  Future<void> _loadInvoiceCustomers() async {
+    if (!widget.allowsInvoiceCheckout) return;
+    setState(() => _loadingInvoiceCustomers = true);
+    final result = await widget.composition.saleService.listInvoiceCustomers(
+      widget.composition.requireStoreId,
+    );
+    if (!mounted) return;
+    switch (result) {
+      case ApiSuccess<ListInvoiceCustomersResponse>(data: final data):
+        setState(() {
+          _savedInvoiceCustomers = data.items;
+          _loadingInvoiceCustomers = false;
+        });
+      case ApiFailure<ListInvoiceCustomersResponse>():
+        setState(() {
+          _savedInvoiceCustomers = const [];
+          _loadingInvoiceCustomers = false;
+        });
+    }
+  }
+
+  void _applySavedCustomer(InvoiceCustomerItemResponse customer) {
+    _invoiceRutController.text = customer.rut;
+    _invoiceNameController.text = customer.businessName;
+    _invoiceGiroController.text = customer.giro;
+    _invoiceEmailController.text = customer.email;
+    _invoiceAddressController.text = customer.address;
+    _invoiceCityController.text = customer.city;
+    _invoiceCommuneController.text = customer.commune;
+    _invoicePhoneController.text = customer.phone;
+    setState(() => _selectedSavedCustomerRut = customer.rut);
+  }
+
+  void _onSavedCustomerPicked(String? rut) {
+    if (rut == null) {
+      setState(() => _selectedSavedCustomerRut = null);
+      return;
+    }
+    for (final customer in _savedInvoiceCustomers) {
+      if (customer.rut == rut) {
+        _applySavedCustomer(customer);
+        return;
+      }
+    }
   }
 
   Future<void> _lookupCustomer() async {
@@ -467,7 +516,13 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
             key: const Key('checkout_document_type_segment'),
             enabled: widget.enabled,
             selected: _invoiceSelected,
-            onSelected: (value) => setState(() => _invoiceSelected = value),
+            onSelected: (value) {
+              setState(() {
+                _invoiceSelected = value;
+                if (!value) _selectedSavedCustomerRut = null;
+              });
+              if (value) unawaited(_loadInvoiceCustomers());
+            },
             options: [
               AtriaCheckoutChoiceOption<bool>(
                 value: false,
@@ -487,6 +542,33 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
           ),
           if (_invoiceSelected) ...[
             const SizedBox(height: 12),
+            if (_loadingInvoiceCustomers)
+              const LinearProgressIndicator(
+                key: Key('checkout_invoice_customers_loading'),
+              )
+            else if (_savedInvoiceCustomers.isNotEmpty) ...[
+              DropdownButtonFormField<String?>(
+                key: const Key('checkout_invoice_customer_dropdown'),
+                value: _selectedSavedCustomerRut,
+                decoration: const InputDecoration(
+                  labelText: 'Cliente habitual',
+                  helperText: 'Clientes guardados al facturar antes',
+                ),
+                items: [
+                  const DropdownMenuItem<String?>(
+                    value: null,
+                    child: Text('Ingresar manualmente'),
+                  ),
+                  for (final c in _savedInvoiceCustomers)
+                    DropdownMenuItem<String?>(
+                      value: c.rut,
+                      child: Text('${c.businessName} · ${c.rut}'),
+                    ),
+                ],
+                onChanged: widget.enabled ? _onSavedCustomerPicked : null,
+              ),
+              const SizedBox(height: 12),
+            ],
             TextField(
               key: const Key('checkout_invoice_rut'),
               controller: _invoiceRutController,
@@ -497,6 +579,9 @@ class _CheckoutPanelState extends State<CheckoutPanel> {
               ),
               textCapitalization: TextCapitalization.characters,
               onChanged: (value) {
+                if (_selectedSavedCustomerRut != null) {
+                  setState(() => _selectedSavedCustomerRut = null);
+                }
                 final formatted = RutChile.formatAsUserTypes(value);
                 if (formatted != value) {
                   _invoiceRutController.value = TextEditingValue(

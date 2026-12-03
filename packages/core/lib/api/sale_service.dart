@@ -86,6 +86,9 @@ class SaleService {
         _applyPromotions = ApplyPromotions(carts, sessions),
         _listLowStockAlerts = ListLowStockAlerts(products, sessions),
         invoiceCustomers = invoiceCustomerRepository,
+        _listInvoiceCustomers = invoiceCustomerRepository != null
+            ? ListInvoiceCustomers(invoiceCustomerRepository, sessions)
+            : null,
         _checkout = ConfirmCheckout(
           carts,
           products,
@@ -160,6 +163,7 @@ class SaleService {
   final HoldCart _holdCart;
   final ResumeHeldCart _resumeHeldCart;
   final ListHeldCarts _listHeldCarts;
+  final ListInvoiceCustomers? _listInvoiceCustomers;
 
   Future<ApiResult<CreateCartResponse>> createCart(StoreId storeId) async {
     try {
@@ -533,6 +537,54 @@ class SaleService {
   }
 
   final InvoiceCustomerRepository? invoiceCustomers;
+
+  Future<ApiResult<ListInvoiceCustomersResponse>> listInvoiceCustomers(
+    StoreId storeId,
+  ) async {
+    final list = _listInvoiceCustomers;
+    if (list == null) {
+      return ApiSuccess(
+        const ListInvoiceCustomersResponse(items: []),
+        statusCode: 200,
+      );
+    }
+    try {
+      final items = await list(storeId);
+      return ApiSuccess(
+        ListInvoiceCustomersResponse(
+          items: [
+            for (final r in items)
+              InvoiceCustomerItemResponse(
+                rut: r.rut,
+                businessName: r.businessName,
+                giro: r.giro,
+                email: r.email,
+                address: r.address,
+                city: r.city,
+                commune: r.commune,
+                phone: r.phone,
+              ),
+          ],
+        ),
+        statusCode: 200,
+      );
+    } on CredentialFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    } on ForbiddenFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 403,
+      );
+    } on SessionExpiredFailure catch (e) {
+      return ApiFailure(
+        ApiErrorBody(code: e.code, message: e.message),
+        statusCode: 401,
+      );
+    }
+  }
 
   Future<SaleInvoiceReceiver?> findInvoiceCustomer(
     StoreId storeId,

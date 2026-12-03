@@ -370,6 +370,8 @@ Válido también con `FACTURA` + `invoiceReceiver`. `payments` es lista de 1…n
 
 **SLICE-149–151:** el receptor exige RUT, razón social, giro, correo, dirección, ciudad, comuna y teléfono. Al confirmar, el POS guarda esos datos por RUT y los precarga en el siguiente cobro con factura.
 
+**SLICE-237 (RF-097 ext.):** `GET …/invoice-customers` (in-process `SaleService.listInvoiceCustomers`). Requiere `Permission.vender`. Response `ListInvoiceCustomersResponse` con ítems `InvoiceCustomerItemResponse` (mismos campos que receptor). Orden por razón social. UI: `checkout_invoice_customer_dropdown`. Sin CRUD admin en MVP. Tests SC-237-*.
+
 **Tests comportamiento SLICE-3 (RF-030, RF-031 parcial)**
 
 - Carro vacío checkout → `VALIDACION`.

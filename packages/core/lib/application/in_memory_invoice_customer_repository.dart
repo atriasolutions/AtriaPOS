@@ -10,6 +10,14 @@ class InMemoryInvoiceCustomerRepository implements InvoiceCustomerRepository {
   }
 
   @override
+  Future<List<SaleInvoiceReceiver>> listByStore(StoreId storeId) async {
+    return _byKey.entries
+        .where((e) => e.key.startsWith('$storeId|'))
+        .map((e) => e.value)
+        .toList();
+  }
+
+  @override
   Future<void> save(StoreId storeId, SaleInvoiceReceiver receiver) async {
     _byKey['$storeId|${receiver.rut}'] = receiver;
   }
