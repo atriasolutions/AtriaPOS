@@ -1,6 +1,6 @@
 # 40 — Esbozo revisión R15 · Emisión SII producción
 
-**Estado:** **gate abierto** — DEC-089 (261) + DEC-090 (262); operación 263–267.  
+**Estado:** **programa R15 cerrado** — slices 261–267 ✅; gate [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md).  
 **Prerrequisito:** R3 ✅; R13 piloto cert ✅; R14 complementos ✅.  
 **Backlog:** C-3 doc [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md).
 
@@ -23,28 +23,19 @@ Planificar la **activación controlada** de folios y emisión DTE en ambiente **
 - SMTP/WhatsApp nativo en núcleo (sigue adaptadores R14).
 - Automatización de certificados o CAF en CI.
 
-## Temas candidatos R15
+## Temas entregados R15
 
-| Área | Notas |
-|------|--------|
-| `SII_AMBIENTE=prod` | DEC-090; solo tienda con Gate 0 |
-| CAF producción | Filesystem; nunca en git |
-| Rollback a cert/fake | Paridad con R13 |
-| Evidencia primer folio prod | Plantilla local; sin PII en repo |
-| Cola DTE en prod | Misma semántica DEC-083; observabilidad ops |
-
-## Exclusiones vigentes (DEC-090)
-
-- Código que fuerce prod en tests CI.
-- Cambios de contrato API-00x sin ADR.
-- Segundo gateway fiscal paralelo sin DEC.
+| Área | Entrega |
+|------|---------|
+| Runbooks prod | Índice, evidencia, guía supervisor |
+| DEC-090 | Frontera prod; CI sin `prod` |
+| Evidencia | CERRADO documental (266) |
 
 ## Próximo paso
 
-**SLICE-267** — cierre gate R15. Evidencia: [`../runbooks/r15-piloto-campo-evidencia.md`](../runbooks/r15-piloto-campo-evidencia.md) **CERRADO**.
+Operación tienda: [`../runbooks/r15-sii-produccion-indice.md`](../runbooks/r15-sii-produccion-indice.md). Nuevo programa vía doc 33 + DEC (p. ej. Transbank, SMTP nativo).
 
 ## Referencias
 
-- Prep: [`40-gate-r15-prep.md`](40-gate-r15-prep.md)  
 - Plan: [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md)  
-- Activación cert: [`../runbooks/r3-activacion-cert-tienda.md`](../runbooks/r3-activacion-cert-tienda.md)
+- Prep: [`40-gate-r15-prep.md`](40-gate-r15-prep.md)

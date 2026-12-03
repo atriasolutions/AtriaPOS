@@ -2,8 +2,8 @@
 
 **Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
 **Estado R13:** **cerrado** (249–254 ✅). **R14 complementos:** **cerrado** (255–260 ✅, gate [`39`](39-gate-r14.md), DEC-087–088).  
-**R15 SII prod:** gate **abierto** (261–262 ✅, DEC-089–090); [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md); slices 263–267 en doc 10.  
-**Cola activa:** SLICE-267 (cierre gate R15). Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
+**R15 SII prod:** **cerrado** (261–267 ✅, gate [`40`](40-gate-r15-sii-produccion.md), DEC-089–090).  
+**Cola abierta:** definir siguiente gate (doc 10 + DEC); mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** Transbank live, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -62,7 +62,7 @@ Capas: **A** deuda de comportamiento; **B** extensión natural; **C** RF [S]/[C]
 |----|-----|------|
 | C-1 | RF-052 [S] boleta correo/WhatsApp | Núcleo ✅247; adaptador file/http ✅ R14 257 |
 | C-2 | RF-092 barcode en PDF etiquetas | SLICE-238 ✅ |
-| C-3 | RF-003 / cola SII live | R3 ✅; cert R13 ✅; **producción** → programa R15 (261–267, DEC-089) |
+| C-3 | RF-003 / cola SII live | R3 ✅; cert R13 ✅; prod runbooks R15 ✅ (261–267, DEC-089–090) |
 
 No mezclar en el mismo gate: pinpad live, ticket térmico piloto (227 N/A).
 
@@ -79,12 +79,11 @@ flowchart TB
   marco -.-> out
 ```
 
-## Prioridad (post-R14)
+## Prioridad (post-R15)
 
 1. Mantener `ci-local` en verde (SLICE-240).  
-2. **SLICE-267** — cierre documental gate R15.  
-3. Activación complementos runbook [`r14-activacion-complementos-tienda.md`](../runbooks/r14-activacion-complementos-tienda.md) (opcional).  
-4. SMTP/WA nativo en núcleo → fuera de R15; requiere DEC aparte.
+2. Activación tienda: prod [`r15-sii-produccion-indice.md`](../runbooks/r15-sii-produccion-indice.md) o complementos [`r14-activacion-complementos-tienda.md`](../runbooks/r14-activacion-complementos-tienda.md) (opcional).  
+3. Transbank live o SMTP/WA nativo → nuevo gate + DEC en doc 10.
 
 ## Relación con WinPOS (caja + inventario)
 
@@ -98,4 +97,4 @@ Lo comparable **dentro del marco** es hold, reposición simple y kardex coherent
 - Plan R3: [`21-plan-revision-3.md`](21-plan-revision-3.md) · gate [`37-gate-r3.md`](37-gate-r3.md) · DEC-082…085  
 - Piloto cert R13: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md) · gate [`38-gate-piloto-sii-cert.md`](38-gate-piloto-sii-cert.md) · DEC-086  
 - Complementos R14: [`39-plan-complementos-r14.md`](39-plan-complementos-r14.md) · prep [`39-gate-r14-prep.md`](39-gate-r14-prep.md) · DEC-087  
-- SII prod R15: [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md) · prep [`40-gate-r15-prep.md`](40-gate-r15-prep.md) · DEC-089  
+- SII prod R15: [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md) · gate [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md) · DEC-089…090  

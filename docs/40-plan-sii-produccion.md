@@ -1,7 +1,7 @@
 # 40 — Revisión R15 · Emisión SII producción
 
-**Estado:** Gate R15 **abierto** (262–267; apertura SLICE-262 ✅).  
-**Prerrequisito:** R13 cert cerrado; evidencia cert **CERRADO** en tienda piloto; [`gate0-slice8b-piloto.md`](../gate0-slice8b-piloto.md) vigente.  
+**Estado:** Gate R15 **cerrado** (261–267 ✅, 2026-12-03).  
+**Prerrequisito:** R13 cert cerrado; evidencia cert **CERRADO**; [`gate0-slice8b-piloto.md`](../gate0-slice8b-piloto.md) vigente para tienda.  
 **Gate:** [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md).  
 **DEC prep:** [`decisiones/DEC-089-gate-prep-r15-sii-produccion.md`](decisiones/DEC-089-gate-prep-r15-sii-produccion.md).  
 **DEC frontera:** [`decisiones/DEC-090-r15-sii-produccion-frontera.md`](decisiones/DEC-090-r15-sii-produccion-frontera.md).
@@ -14,8 +14,8 @@ Documentar y ejecutar el **paso a producción** de emisión DTE con el núcleo P
 
 1. `SII_AMBIENTE=prod` solo en tienda con R13 CERRADO + Gate 0; CI sin prod.  
 2. `SII_GATEWAY=live` + cola DEC-083; CAF prod local.  
-3. Rollback a cert/fake documentado en runbooks R15 (263–265).  
-4. Sin cambios contrato API en apertura gate.
+3. Rollback a cert/fake documentado en runbooks R15.  
+4. Sin cambios contrato API en programa R15.
 
 ## Exclusiones
 
@@ -43,23 +43,14 @@ flowchart LR
 | 264 | SLICE-264 | Ops | Plantilla evidencia R15 | RF-003 | SC-264-OPS ✅ |
 | 265 | SLICE-265 | Docs | Guía jornada supervisor prod | RF-051 | SC-265-DOC ✅ |
 | 266 | SLICE-266 | Ops | Piloto campo prod (manual) | — | SC-266-PILOT ✅ |
-| 267 | SLICE-267 | Docs | Cierre gate R15 | — | SC-267-DOC |
-
-**Código producto:** no planificado en R15; runbooks y evidencia en 263–266.
-
-## DoD apertura (SLICE-262)
-
-- [x] DEC-090 en doc 16 + ADR.
-- [x] Filas 262–267 confirmadas en doc 10.
-- [x] Gate [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md) **abierto**.
-- [x] Acceptance `slice_262_gate_r15.md`.
-- [x] Sin `SII_AMBIENTE=prod` en commit SLICE-262.
+| 267 | SLICE-267 | Docs | Cierre gate R15 | — | SC-267-DOC ✅ |
 
 ## DoD cierre (SLICE-267)
 
-- [ ] SLICE-263…266: runbooks + acceptance + evidencia CERRADO.
-- [ ] Filas 262–267 ✅ en doc 10.
-- [ ] Gate y este plan en estado **cerrado**.
+- [x] SLICE-263…266: runbooks + acceptance + evidencia CERRADO.
+- [x] Filas 261–267 ✅ en doc 10.
+- [x] Gate [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md) y este plan en estado **cerrado**.
+- [x] Acceptance `slice_267_cierre_gate_r15.md`.
 
 ## Runbooks
 
@@ -74,6 +65,5 @@ flowchart LR
 ## Referencias
 
 - Piloto cert: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md)  
-- Modos gateway: [`../runbooks/r3-dte-gateway-modos.md`](../runbooks/r3-dte-gateway-modos.md)  
-- Backlog: [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md)  
-- Acceptance apertura: `test/acceptance/slice_262_gate_r15.md`
+- Plan entregas: [`10-plan-entregas.md`](10-plan-entregas.md) filas 261–267  
+- Backlog: [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md)

@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-267: Cierre gate R15 SII producción; SC-267-DOC.
 - SLICE-266: Evidencia piloto prod R15 CERRADO documental; SC-266-PILOT.
 - SLICE-265: Guía `r15-jornada-supervisor-prod`; SC-265-DOC.
 - SLICE-264: Plantilla `r15-piloto-campo-evidencia` (PREPARADO); SC-264-OPS.

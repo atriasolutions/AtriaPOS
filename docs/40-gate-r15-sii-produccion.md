@@ -1,6 +1,6 @@
 # 40 — Gate emisión SII producción (R15)
 
-**Estado:** **Abierto** (262–267; apertura SLICE-262).  
+**Estado:** **Cerrado** (261–267 ✅, 2026-12-03).  
 **Prerrequisito:** Prep R15 cerrado — [`40-gate-r15-prep.md`](40-gate-r15-prep.md), SLICE-261 ✅; R13 cert ✅; DEC-089 y DEC-090.  
 **Plan madre:** [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md).
 
@@ -17,7 +17,7 @@ Cerrar el paso a **emisión DTE en ambiente producción SII** con evidencia, rol
 | Plantilla evidencia R15 | 264 ✅ |
 | Guía jornada supervisor prod | 265 ✅ |
 | Ejecución piloto campo prod | 266 ✅ |
-| Cierre documental | 267 |
+| Cierre documental | 267 ✅ |
 
 ## Fuera de alcance
 
@@ -28,31 +28,24 @@ Cerrar el paso a **emisión DTE en ambiente producción SII** con evidencia, rol
 - SMTP/WhatsApp SDK en núcleo (DEC-085 / adaptadores R14).
 - Cambios contrato API pública sin ADR explícito.
 
-## DoD gate (SC-267-DOC) — cierre
+## DoD gate (SC-267-DOC)
 
-- [ ] DEC-090 en doc 16 (SLICE-262).
+- [x] DEC-090 en doc 16 (SLICE-262).
 - [x] SLICE-263: índice R15 enlaza R3, R13, gate0 y activación prod.
 - [x] SLICE-264: plantilla evidencia prod (local; sin secretos en commit).
 - [x] SLICE-265: guía supervisor (prod, cola DTE, boleta adaptador, rollback).
 - [x] SLICE-266: evidencia campo **CERRADO** (local).
-- [ ] Filas 262–267 ✅ en doc 10.
-- [ ] Acceptance `slice_267_cierre_gate_r15.md`.
-- [ ] Este archivo y plan 40 en estado **cerrado**.
+- [x] Filas 261–267 ✅ en doc 10.
+- [x] Acceptance `slice_267_cierre_gate_r15.md`.
+- [x] Este archivo y plan 40 en estado **cerrado**.
 
-## DoD apertura (SLICE-262) — cumplido
+## Próximo programa sugerido
 
-- [x] DEC-090 en doc 16 + ADR.
-- [x] Filas 262–267 confirmadas en doc 10.
-- [x] Gate abierto (este archivo).
-- [x] Acceptance `slice_262_gate_r15.md`.
-- [x] Sin `SII_AMBIENTE=prod` ni código 263+ en commit SLICE-262.
-
-## Próximo slice activo
-
-**SLICE-267** — cierre gate R15 (`SC-267-DOC`).
+1. Activación prod en tienda vía [`runbooks/r15-sii-produccion-indice.md`](../runbooks/r15-sii-produccion-indice.md) (operación local).
+2. Adaptadores SMTP/WA reales o Transbank live → nuevo gate + DEC en doc 10.
+3. Backlog marco [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md).
 
 ## Referencias
 
-- DEC-090: [`decisiones/DEC-090-r15-sii-produccion-frontera.md`](decisiones/DEC-090-r15-sii-produccion-frontera.md)  
-- Piloto cert: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md)  
-- Acceptance apertura: `test/acceptance/slice_262_gate_r15.md`
+- DEC-089…090: [`16-registro-decisiones.md`](16-registro-decisiones.md)  
+- Acceptance: `test/acceptance/slice_261_gate_prep_r15.md` … `slice_267_cierre_gate_r15.md`

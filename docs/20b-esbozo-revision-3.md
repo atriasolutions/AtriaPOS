@@ -41,4 +41,4 @@ Integrar la **emisión de boletas hacia el SII** como canal **Kora**, complement
 
 ## Próximo paso
 
-**Producción SII:** programa R15 — [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md) (prep DEC-089, SLICE-261); sin ampliar R3 en caliente. Certificación: runbooks R13.
+**Producción SII:** programa R15 **cerrado** — [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md) (261–267, DEC-089–090). Operación tienda: runbooks `r15-*`. Certificación: R13.

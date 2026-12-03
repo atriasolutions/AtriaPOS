@@ -38,7 +38,7 @@ Cerrar adaptadores opcionales post-venta (`BoletaDelivery`, `SaleEmittedCompleme
 ## Próximo programa sugerido
 
 1. Activar complementos en tienda con [`r14-activacion-complementos-tienda.md`](../runbooks/r14-activacion-complementos-tienda.md) (default sigue `noop`).
-2. SII **producción** o adaptadores SMTP/WA reales → nuevo gate + DEC.
+2. SII **producción** → programa R15 cerrado [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md); SMTP/WA real → nuevo gate + DEC.
 3. Backlog marco [`33-backlog-marco-nucleo.md`](33-backlog-marco-nucleo.md).
 
 ## Referencias
