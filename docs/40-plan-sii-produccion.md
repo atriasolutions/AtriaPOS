@@ -42,7 +42,7 @@ flowchart LR
 | 263 | SLICE-263 | Ops | Índice runbooks producción | DEC-090 | SC-263-OPS ✅ |
 | 264 | SLICE-264 | Ops | Plantilla evidencia R15 | RF-003 | SC-264-OPS ✅ |
 | 265 | SLICE-265 | Docs | Guía jornada supervisor prod | RF-051 | SC-265-DOC ✅ |
-| 266 | SLICE-266 | Ops | Piloto campo prod (manual) | — | SC-266-PILOT |
+| 266 | SLICE-266 | Ops | Piloto campo prod (manual) | — | SC-266-PILOT ✅ |
 | 267 | SLICE-267 | Docs | Cierre gate R15 | — | SC-267-DOC |
 
 **Código producto:** no planificado en R15; runbooks y evidencia en 263–266.

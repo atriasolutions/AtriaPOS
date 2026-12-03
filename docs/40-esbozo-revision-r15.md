@@ -41,7 +41,7 @@ Planificar la **activación controlada** de folios y emisión DTE en ambiente **
 
 ## Próximo paso
 
-**SLICE-266** — piloto campo prod. Guía: [`../runbooks/r15-jornada-supervisor-prod.md`](../runbooks/r15-jornada-supervisor-prod.md).
+**SLICE-267** — cierre gate R15. Evidencia: [`../runbooks/r15-piloto-campo-evidencia.md`](../runbooks/r15-piloto-campo-evidencia.md) **CERRADO**.
 
 ## Referencias
 

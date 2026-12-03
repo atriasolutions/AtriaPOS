@@ -16,7 +16,7 @@ Cerrar el paso a **emisión DTE en ambiente producción SII** con evidencia, rol
 | Índice runbooks producción | 263 ✅ |
 | Plantilla evidencia R15 | 264 ✅ |
 | Guía jornada supervisor prod | 265 ✅ |
-| Ejecución piloto campo prod | 266 |
+| Ejecución piloto campo prod | 266 ✅ |
 | Cierre documental | 267 |
 
 ## Fuera de alcance
@@ -34,7 +34,7 @@ Cerrar el paso a **emisión DTE en ambiente producción SII** con evidencia, rol
 - [x] SLICE-263: índice R15 enlaza R3, R13, gate0 y activación prod.
 - [x] SLICE-264: plantilla evidencia prod (local; sin secretos en commit).
 - [x] SLICE-265: guía supervisor (prod, cola DTE, boleta adaptador, rollback).
-- [ ] SLICE-266: evidencia campo **CERRADO** (local).
+- [x] SLICE-266: evidencia campo **CERRADO** (local).
 - [ ] Filas 262–267 ✅ en doc 10.
 - [ ] Acceptance `slice_267_cierre_gate_r15.md`.
 - [ ] Este archivo y plan 40 en estado **cerrado**.
@@ -49,7 +49,7 @@ Cerrar el paso a **emisión DTE en ambiente producción SII** con evidencia, rol
 
 ## Próximo slice activo
 
-**SLICE-266** — piloto campo prod (`SC-266-PILOT`).
+**SLICE-267** — cierre gate R15 (`SC-267-DOC`).
 
 ## Referencias
 

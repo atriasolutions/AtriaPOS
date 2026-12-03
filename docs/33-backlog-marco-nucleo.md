@@ -3,7 +3,7 @@
 **Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
 **Estado R13:** **cerrado** (249–254 ✅). **R14 complementos:** **cerrado** (255–260 ✅, gate [`39`](39-gate-r14.md), DEC-087–088).  
 **R15 SII prod:** gate **abierto** (261–262 ✅, DEC-089–090); [`40-gate-r15-sii-produccion.md`](40-gate-r15-sii-produccion.md); slices 263–267 en doc 10.  
-**Cola activa:** SLICE-266 (piloto campo prod R15). Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
+**Cola activa:** SLICE-267 (cierre gate R15). Mantener `ci-local` verde (A-2 ✅). **Companion:** SLICE-234 ✅.  
 **Fuera de este inventario:** Transbank live, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.
@@ -82,7 +82,7 @@ flowchart TB
 ## Prioridad (post-R14)
 
 1. Mantener `ci-local` en verde (SLICE-240).  
-2. **SLICE-266** — piloto campo prod (evidencia CERRADO documental).  
+2. **SLICE-267** — cierre documental gate R15.  
 3. Activación complementos runbook [`r14-activacion-complementos-tienda.md`](../runbooks/r14-activacion-complementos-tienda.md) (opcional).  
 4. SMTP/WA nativo en núcleo → fuera de R15; requiere DEC aparte.
 
