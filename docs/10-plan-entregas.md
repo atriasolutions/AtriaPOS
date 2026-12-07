@@ -312,6 +312,7 @@ Decisiones en [23c](23c-companion-https-respuestas.md). Cada slice 107–112 se 
 | 266 | SLICE-266 | Ops | Piloto campo prod (manual) | — | SC-266-PILOT ✅ |
 | 267 | SLICE-267 | Docs | Cierre gate R15 | — | SC-267-DOC ✅ |
 | 268 | SLICE-268 | Calidad | Higiene post-R15 + cobertura core | DEC-091 | SC-268-* ✅ |
+| 269 | SLICE-269 | Calidad | Higiene companion_web legacy PWA | — | SC-269-* ✅ |
 
 Detalle R3: [`21-plan-revision-3.md`](21-plan-revision-3.md). Piloto cert R13: [`38-plan-piloto-sii-cert.md`](38-plan-piloto-sii-cert.md). Complementos R14: [`39-plan-complementos-r14.md`](39-plan-complementos-r14.md). SII prod R15: [`40-plan-sii-produccion.md`](40-plan-sii-produccion.md). Detalle R9: [`29-plan-revision-higiene-catalogo.md`](29-plan-revision-higiene-catalogo.md). Piloto R10: [`32-plan-revision-piloto-r10.md`](32-plan-revision-piloto-r10.md). R11: [`34-esbozo-revision-r11.md`](34-esbozo-revision-r11.md). Detalle R8: [`28-plan-revision-operacion-tienda.md`](28-plan-revision-operacion-tienda.md). Detalle R7: [`27-plan-revision-catalogo-barrio.md`](27-plan-revision-catalogo-barrio.md). Detalle R6: [`25-plan-revision-operacion-comercial.md`](25-plan-revision-operacion-comercial.md). **Gates** 169, 176, 183, **190 (R7)**, **210 (R9)**; Olas R6 1–2 en código; **Ola 3** desde 184; código R7 desde 191; R8 Ola 1 cerrada.
 

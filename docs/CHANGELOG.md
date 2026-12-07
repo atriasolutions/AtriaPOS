@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/).
 
 ### Added
 
+- SLICE-269: Higiene companion_web legacy (material_ui, imports); SC-269-*.
 - SLICE-268: Higiene post-R15 (DEC-091), `coverage-core.ps1` umbral 80 % (`ci-local`/GHA); SC-268-*.
 - SLICE-267: Cierre gate R15 SII producción; SC-267-DOC.
 - SLICE-266: Evidencia piloto prod R15 CERRADO documental; SC-266-PILOT.

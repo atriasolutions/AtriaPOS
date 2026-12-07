@@ -3,8 +3,8 @@
 **Estado:** **R12 cerrado** (235–239). **R3 cerrado** (242–248 ✅, gate [`37`](37-gate-r3.md), DEC-082…085). R11 ✅ (229–233).  
 **Estado R13:** **cerrado** (249–254 ✅). **R14 complementos:** **cerrado** (255–260 ✅, gate [`39`](39-gate-r14.md), DEC-087–088).  
 **R15 SII prod:** **cerrado** (261–267 ✅, gate [`40`](40-gate-r15-sii-produccion.md), DEC-089–090).  
-**Higiene:** SLICE-268 ✅ (DEC-091, cobertura core en `ci-local`).  
-**Cola abierta:** siguiente **producto** = Transbank live o SMTP/WA nativo (nuevo gate + DEC); ops tienda R14/R15 opcional. **Companion:** SLICE-234 ✅.  
+**Higiene:** SLICE-268 ✅ (DEC-091, cobertura core); SLICE-269 ✅ (companion_web legacy).  
+**Cola abierta:** siguiente **producto** = Transbank live o SMTP/WA nativo (SLICE-270+ gate + DEC); ops tienda R14/R15 opcional. **Companion canónico:** SLICE-234 `companion_html` ✅.  
 **Fuera de este inventario:** Transbank **live**, ERP, omnicanal.
 
 Benchmark informal (WinPOS-like caja + inventario, **sin IA**): conversación producto 2026-12-02. No copiar marketing de terceros; solo capacidades típicas de mostrador.

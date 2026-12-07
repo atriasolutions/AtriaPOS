@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:core/application/application.dart';
 import 'package:core/domain/domain.dart';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';

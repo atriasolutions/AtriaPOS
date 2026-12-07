@@ -1712,7 +1712,7 @@ Carpeta servida por defecto: **`apps/companion_html`**. Tras el redirect: **auto
 
 Sin `index.html` en el root servido, el POS **no muestra QR** (SLICE-113/199, clave UI `companion_pwa_missing`).
 
-**Legacy PWA:** `apps/companion_web` + `prepare-companion-pwa.ps1` solo con HTTPS / visor live.
+**Legacy PWA:** `apps/companion_web` + `prepare-companion-pwa.ps1` solo con HTTPS / visor live (UI `material_ui`, SLICE-269).
 
 **Tests:** `SC-200-*`, `companion_html_static_test.dart`; `SC-108-*`, `SC-110-*` en `companion_web`; `SC-113-*`, `SC-114-*`, `SC-199-*` en `pos_app`.
 

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+// Legacy PWA (doc 07); UI vía material_ui — canónico LAN: apps/companion_html.
+import 'package:material_ui/material_ui.dart';
 
 import 'companion_home_screen.dart';
 
