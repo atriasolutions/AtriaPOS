@@ -33,11 +33,8 @@ jobs:
             exit 1
           fi
 
-      - name: core — pub get and test
-        working-directory: packages/core
-        run: |
-          dart pub get
-          dart test
+      - name: core — tests + cobertura ≥ 80 %
+        run: pwsh -NoProfile -File scripts/coverage-core.ps1
 
       - name: adapters — pub get and test
         working-directory: packages/adapters

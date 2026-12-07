@@ -1,6 +1,6 @@
 # 08b — Esquema SQLite v1 (productos SLICE-1)
 
-**Estado:** Aprobado para tabla `products` (DEC-016, DEC-017).
+**Estado:** Histórico (SLICE-1 / Gate 2). El esquema operativo vive en Drift (`packages/core`); este archivo no es la fuente de migraciones actuales.
 
 ## `products` (SLICE-1)
 

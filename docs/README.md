@@ -51,7 +51,7 @@
 | 38 | [Piloto SII cert R13](38-plan-piloto-sii-cert.md) | Gate piloto certificación — **cerrado** |
 | 39 | [Complementos R14](39-plan-complementos-r14.md) | Gate complementos — **cerrado** |
 | 40 | [SII producción R15](40-plan-sii-produccion.md) | Gate **cerrado** (261–267) |
-| 08b | [Esquema SQLite v1 borrador](08b-esquema-sqlite-v1.md) | DDL pendiente Gate 2 |
+| 08b | [Esquema SQLite v1](08b-esquema-sqlite-v1.md) | Histórico; esquema vigente en Drift / `packages/core` |
 | — | [ADRs](decisiones/README.md) | Plantilla decisiones |
 
 ## Convención de edición

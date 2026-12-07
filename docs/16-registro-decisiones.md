@@ -94,6 +94,7 @@ Leyenda estado: `⬜ Abierto` | `🔄 En análisis` | `✅ Decidido` | `⏸ Post
 | DEC-088 | P0 | Frontera R14: adaptadores file/http, SaleEmitted | ✅ | [ADR](decisiones/DEC-088-r14-complementos-frontera.md) | SLICE-256 |
 | DEC-089 | P0 | Gate prep R15 SII producción (sin prod en CI) | ✅ | [ADR](decisiones/DEC-089-gate-prep-r15-sii-produccion.md) | SLICE-261 |
 | DEC-090 | P0 | Frontera R15: SII prod tienda, sin prod en CI | ✅ | [ADR](decisiones/DEC-090-r15-sii-produccion-frontera.md) | SLICE-262 |
+| DEC-091 | P1 | Higiene post-R15; umbral cobertura core 80 % | ✅ | [ADR](decisiones/DEC-091-higiene-post-r15-cobertura.md) | SLICE-268 |
 
 ---
 

@@ -11,7 +11,7 @@
 3. **Gate 2:** cerrar DEC P0 en `docs/16-registro-decisiones.md` + `docs/17-cierre-gate-2.md` antes de SLICE-1.
 4. Leer `docs/09-estrategia-tdd.md` antes de cada slice.
 5. Plan definición: `docs/15-plan-definicion-pre-implementacion.md`.
-6. **Revisión 2:** cerrada (SLICE-77). **R5 multi-rubro:** `docs/24`. **R10:** cerrado. **R11:** cerrado (`docs/34`, 229–233). **R3:** cerrado (`docs/37`, 242–248). **R13:** cerrado (`docs/38`, 249–254). **R14 complementos:** cerrado (`docs/39`, 255–260). **R15 SII prod:** cerrado (`docs/40`, 261–267). Esbozo fiscal: `docs/20b-esbozo-revision-3.md`.
+6. **Revisión 2:** cerrada (SLICE-77). **R5 multi-rubro:** `docs/24`. **R10:** cerrado. **R11:** cerrado (`docs/34`, 229–233). **R3:** cerrado (`docs/37`, 242–248). **R13:** cerrado (`docs/38`, 249–254). **R14 complementos:** cerrado (`docs/39`, 255–260). **R15 SII prod:** cerrado (`docs/40`, 261–267). **SLICE-268:** higiene + cobertura core (DEC-091). Esbozo fiscal: `docs/20b-esbozo-revision-3.md`.
 
 ## Orden de lectura
 
@@ -27,7 +27,7 @@
 - Certificados SII / secretos: nunca en repo ni chat.
 - Sin nombres propios en git (DEC-045); roles y `scripts/check-no-person-names.ps1`.
 - Núcleo POS autónomo; Kora solo complementos opcionales (`docs/14-nucleo-y-complementos-kora.md`).
-- Cobertura objetivo ≥ 80 % en `packages/core` (post SLICE-4).
+- Cobertura objetivo ≥ 80 % en `packages/core` (`scripts/coverage-core.ps1`, DEC-091).
 
 ## Stack (propuesto)
 
@@ -38,4 +38,6 @@ Flutter app + `packages/core` (dominio Dart). Ver `docs/06-arquitectura.md`.
 ```bash
 dart test packages/core
 flutter test apps/pos_app
+# umbral 80 % core:
+# powershell -File scripts/coverage-core.ps1
 ```

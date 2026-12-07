@@ -98,17 +98,11 @@ dart pub global run coverage:format_coverage --lcov --in=coverage --out=coverage
 | `lib/domain/chile_datetime_format.dart` | 0 % | Usado más en app que en core tests |
 | `lib/application/ports/trusted_clock.dart` | ~29 % | Puerto; implementaciones fake en tests |
 
-### 3.2 Propuesta de gate CI (no activado)
+### 3.2 Gate CI (SLICE-268, DEC-091)
 
-**Recomendación:** activar en un slice de infra **después** de merge a `main` o con OK explícito del operador (evita bloquear la rama larga por regresión marginal).
+**Activo:** `scripts/coverage-core.ps1` falla si líneas `lib/` &lt; 80 %. Lo invocan `scripts/ci-local.ps1` y `.github/workflows/ci.yml`. `coverage/` sigue en `.gitignore`.
 
-Pasos propuestos:
-
-1. Añadir `scripts/coverage-core.ps1` (espejo de CI) que falle si líneas &lt; 80 %.
-2. Paso opcional en `.github/workflows/ci.yml` tras `dart test`.
-3. Excluir `coverage/` en Git (artefacto local).
-
-**Estado SLICE-36:** solo documentación; **sin** cambio en workflow.
+**Estado SLICE-36:** diagnóstico; **gate** cerrado en SLICE-268.
 
 ---
 

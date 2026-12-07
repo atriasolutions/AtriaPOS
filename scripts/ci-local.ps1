@@ -24,9 +24,8 @@ Invoke-Step 'check-openapi-contract' {
 }
 
 Invoke-Step 'core' {
-    Set-Location (Join-Path $root 'packages\core')
-    dart pub get
-    dart test
+    Set-Location $root
+    & (Join-Path $root 'scripts\coverage-core.ps1')
 }
 
 Invoke-Step 'adapters' {
