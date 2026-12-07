@@ -28,3 +28,9 @@ pubspec.lock
 # OS
 Thumbs.db
 .DS_Store
+
+# Kits release locales (SLICE-224 / SLICE-271)
+/dist/
+
+# Overrides locales (BLE Windows real — ver pubspec_overrides.windows_ble.example.yaml)
+apps/pos_app/pubspec_overrides.yaml

@@ -25,6 +25,8 @@ flutter test
 flutter build windows --release
 ```
 
+**BLE central (opcional):** el repo usa un stub de `flutter_blue_plus_windows` para compilar en macOS. En PC de caja Windows, copiar `pubspec_overrides.windows_ble.example.yaml` a `pubspec_overrides.yaml`, `flutter pub get` y volver a compilar.
+
 Salida: `apps\pos_app\build\windows\x64\runner\Release\` (ejecutable del runner).
 
 ## Empaquetado para tienda (opcional)

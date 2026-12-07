@@ -71,7 +71,14 @@ abstract final class CompanionLanConfig {
 
   static Directory? _resolveBesideExecutable() {
     try {
-      var dir = File(Platform.resolvedExecutable).parent;
+      final exe = File(Platform.resolvedExecutable);
+      var dir = exe.parent;
+      if (Platform.isMacOS) {
+        final resources = Directory(
+          '${dir.path}${Platform.pathSeparator}..${Platform.pathSeparator}Resources${Platform.pathSeparator}companion_html',
+        );
+        if (_isValidWebBuild(resources)) return resources;
+      }
       for (var i = 0; i < 10; i++) {
         final html = Directory(
           '${dir.path}${Platform.pathSeparator}apps${Platform.pathSeparator}companion_html',

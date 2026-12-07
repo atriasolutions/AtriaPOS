@@ -506,7 +506,8 @@ class PosComposition {
   }
 
   static bool _useLanCompanionDefault() {
-    return !kIsWeb && Platform.isWindows && lanCompanionDefault;
+    if (kIsWeb || !lanCompanionDefault) return false;
+    return Platform.isWindows || Platform.isMacOS;
   }
 
   static CompanionLanServer _createCompanionLanServer(

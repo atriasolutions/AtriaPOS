@@ -1,0 +1,7 @@
+name: flutter_blue_plus_windows
+description: Stub sin win_ble para builds macOS/Linux; ver runbook macOS demo.
+version: 1.26.1
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"

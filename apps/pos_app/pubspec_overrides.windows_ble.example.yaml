@@ -1,0 +1,8 @@
+# Copiar a apps/pos_app/pubspec_overrides.yaml en PC de caja Windows (BLE central).
+# No commitear pubspec_overrides.yaml con rutas locales salvo política del equipo.
+dependency_overrides:
+  flutter_blue_plus_windows:
+    hosted:
+      name: flutter_blue_plus_windows
+      url: https://pub.dev
+    version: 1.26.1

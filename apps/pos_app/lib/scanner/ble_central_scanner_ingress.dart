@@ -4,8 +4,9 @@ import 'dart:math';
 import 'package:core/scanner/companion_pairing_match.dart';
 import 'package:core/scanner/scan_payload_codec.dart';
 import 'package:core/scanner/scanner_ble_constants.dart';
-import 'package:flutter_blue_plus/flutter_blue_plus.dart' hide FlutterBluePlus;
-import 'package:flutter_blue_plus_windows/flutter_blue_plus_windows.dart';
+import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+
+import 'fbp_windows_adapter.dart';
 
 import 'scanner_connection_state.dart';
 import 'scanner_ingress.dart';
@@ -61,6 +62,7 @@ class BleCentralScannerIngress implements ScannerIngress {
     _emit(ScannerConnectionState.scanning);
     if (!enableRadio) return;
     await stop();
+    registerFlutterBluePlusWindows();
     try {
       final serviceGuid = Guid(ScannerBleConstants.serviceUuid);
       await FlutterBluePlus.startScan(
